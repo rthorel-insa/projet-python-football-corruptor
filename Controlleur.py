@@ -9,6 +9,40 @@ class Controlleur :
         
         self.largeur_vue = largeur_vue
         self.hauteur_vue = hauteur_vue
+        self.dico_equipe = {}
     
     def lie_vue(self, vue) :
+        """
+        Permet de lier la fenetre avec le controlleur
+
+        Parameters
+        ----------
+        vue : Fenetre tkinter
+
+        Returns
+        -------
+        None.
+
+        """
+        
         self.vue = vue 
+        
+    def ajouter_equipe(self, equipe) :
+        """
+        Permet d'ajouter les équipes dans le controlleur
+
+        Parameters
+        ----------
+        equipe : TYPE
+            DESCRIPTION.
+
+        Returns
+        -------
+        None.
+
+        """
+        
+        self.dico_equipe[equipe.nom] = equipe
+        
+        
+        

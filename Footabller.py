@@ -5,6 +5,6 @@ class Footballer :
         self.nom = nom
         self.attaque = attaque
         self.defense = defense
-        self.perf_max = (self.attaque + self.defense) / 2
+        
         
         

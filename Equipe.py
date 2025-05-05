@@ -2,10 +2,12 @@
 class Equipe :
     
     #coucou la team
-    def __init__(self, nom_equipe) :
+    def __init__(self, nom_equipe, budget, profil) :
         
         self.nom = nom_equipe
         self.dico_equipe = {}
+        self.budget = budget
+        self.profil = profil
         
     def ajouter_joueur(self, footballer) :
         """

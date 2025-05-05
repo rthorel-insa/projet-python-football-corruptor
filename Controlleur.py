@@ -1,7 +1,10 @@
 #Ici se feront tous les imports
 
+import Equipe
+import 
 
-#%%
+# Ici la définition de la classe
+
 
 class Controlleur :
     
@@ -44,5 +47,28 @@ class Controlleur :
         
         self.dico_equipes[equipe.nom] = equipe
         
+    def triche(self) : # A COMPLETER
+        """
+        Permet de gerer les actions de triche avec la vue
         
+        
+        """
+    
+    
+    def sponsoring(self) : # A COMPLETER
+        """
+        Permet de gérer les actions de sponsoring avec la vue et le dictionnaire des sponsors
+
+        Returns
+        -------
+        None.
+
+        """
+        
+    
+    
+    
+    
+    
+    
         

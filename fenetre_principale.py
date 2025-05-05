@@ -115,36 +115,29 @@ class FenetreEquipe:
             widget.destroy()
 
         # Affichage de la nouvelle interface
-        label_nom = tk.Label(self.root, text=f"Nom de l'équipe : {nom}", font=("Helvetica", 16, "bold"))
-        label_nom.pack(pady=20)
+        self.label_nom = tk.Label(self.root, text=f"Nom de l'équipe : {nom}", font=("Helvetica", 16, "bold"))
+        self.label_nom.pack(pady=20)
 
-        label_niveau = tk.Label(self.root, text=f"Niveau sélectionné : {niveau.capitalize()}", font=("Helvetica", 14))
-        label_niveau.pack(pady=10)
+        self.label_niveau = tk.Label(self.root, text=f"Niveau sélectionné : {niveau.capitalize()}", font=("Helvetica", 14))
+        self.label_niveau.pack(pady=10)
 
 
-
-        """
-        #creation de l'image pour l'aide
-        image_aide = Image.open("Images/aide_point_interrogation.png")
-        image_aide = image_aide.resize((100, 100))
-        photo_aide = ImageTk.PhotoImage(image_aide)
-        
-        # Création d'un bouton avec l'image d'aide
-        bouton_aide = tk.Button(root, image=photo_aide)
-        bouton_aide.image = photo_aide
-        bouton_aide.pack(pady=20)
-        """
         
         #creation de l'image pour l'aide
-        image_aide = Image.open("Images/aide_point_interrogation.png")
-        image_aide = image_aide.resize((100, 100))
-        photo_aide = ImageTk.PhotoImage(image_aide)
-        
+        self.image_aide = Image.open("Images/aide_point_interrogation.png")
+        self.image_aide = self.image_aide.resize((100, 100))
+        self.photo_aide = ImageTk.PhotoImage(self.image_aide)
         # Création d'un bouton avec l'image d'aide
-        bouton_aide = tk.Button(root, image=photo_aide)
-        bouton_aide.image = photo_aide
-        bouton_aide.pack(pady=20)
-
+        self.bouton_aide = tk.Button(root, image=self.photo_aide)
+        self.bouton_aide.image = self.photo_aide
+        self.bouton_aide.pack(pady=20)
+        self.bouton_aide.bind('<Button-1>', self.aide)
+        
+        
+    def aide(self, event):
+        #messagebox
+        
+        
 
 #test rendu :
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 import numpy as np
 
-#%%
+
 
 def calcul_perf_aleatoires(perf_moy, ecart_type, liste_joueur) :
     # Génération des performances aléatoires

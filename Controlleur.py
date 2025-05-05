@@ -9,7 +9,7 @@ class Controlleur :
         
         self.largeur_vue = largeur_vue
         self.hauteur_vue = hauteur_vue
-        self.dico_equipe = {}
+        self.dico_equipes = {}
     
     def lie_vue(self, vue) :
         """
@@ -42,7 +42,7 @@ class Controlleur :
 
         """
         
-        self.dico_equipe[equipe.nom] = equipe
+        self.dico_equipes[equipe.nom] = equipe
         
         
         

@@ -15,7 +15,7 @@ class FenetreEquipe:
     def __init__(self, root):
         self.root = root
         self.root.title("Fenetre principale")
-        self.root.geometry("1000x1000")
+        self.root.geometry("1500x1200")
         
         self.nom_equipe = tk.StringVar(value="Nom par défaut")
         self.niveau = tk.StringVar(value="facile")
@@ -29,11 +29,11 @@ class FenetreEquipe:
         # Mot de bienvenue
         self.label_bienvenu = tk.Label(self.root, text="Bienvenu dans Football Corruptor ! ", font=("Helvetica", 20, "bold"), bg="lightblue")
         self.label_bienvenu.pack(pady=40,side=tk.TOP,fill=tk.X)
-        self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", wraplength=850)
+        self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", font=("Helvetica", 12), wraplength=1200)
         self.label_intro.pack(pady=50,side=tk.TOP)
         
         #Etiquette de nom d'equipe
-        self.label_nom_equipe = tk.Label(self.root, text="Choisissez votre nom d'équipe : ", font=("Helvetica", 12,"bold"))
+        self.label_nom_equipe = tk.Label(self.root, text="Choisissez votre nom d'équipe : ", font=("Helvetica", 15,"bold"))
         self.label_nom_equipe.pack(pady=20, padx=40, anchor=tk.W)
 
         #zone de choix du nom
@@ -41,7 +41,7 @@ class FenetreEquipe:
         self.entry_nom.pack(pady=20)
 
         #etiquette de choix de niveau
-        self.label_niveau = tk.Label(self.root, text="Choisissez un niveau :", font=("Helvetica", 12, "bold"))
+        self.label_niveau = tk.Label(self.root, text="Choisissez un niveau :", font=("Helvetica", 15, "bold"))
         self.label_niveau.pack(pady=30, padx=40, anchor=tk.W)
 
         # radiobutton pour le coix du niveau
@@ -70,50 +70,72 @@ class FenetreEquipe:
             widget.destroy()
 
         ####################### Affichage de la nouvelle interface ##################################"
-        # A COMPLETER
-        #Decomposition en frames
         
-        #Frame du haut
-        top_frame = tk.Frame(root, bg="lightblue", height=100)
-        top_frame.pack(side="top", fill="x")
+        #######################  Decomposition en frames
+        
+        #Frame haut
+        self.frame_haut = tk.Frame(root, bg="lightblue", height=150)
+        self.frame_haut.pack(side="top", fill="x")
+        
+        #Frame bas
+        self.frame_bas = tk.Frame(root, bg="lightblue",height=150)
+        self.frame_bas.pack(side="bottom", fill="x")
 
-        #Frame de gauche
-        left_frame = tk.Frame(root, bg="lightgreen", width=200)
-        left_frame.pack(side="left", fill="y")
+        #Frame gauche
+        self.frame_gauche = tk.Frame(root, bg="lightgrey", width=300)
+        self.frame_gauche.pack(side="left", fill="y")
 
-        #Frame principale (droite)
-        right_frame = tk.Frame(root, bg="lightcoral")
-        right_frame.pack(side="right", fill="both", expand=True)
+        #Frame droite
+        self.frame_droite = tk.Frame(root, bg="lightgrey",width=300)
+        self.frame_droite.pack(side="right", fill="y")
         
         
-        self.label_nom = tk.Label(self.root, text=f"Nom de l'équipe : {nom}", font=("Helvetica", 16, "bold"))
-        self.label_nom.pack(pady=20)
-
-        self.label_niveau = tk.Label(self.root, text=f"Niveau sélectionné : {niveau.capitalize()}", font=("Helvetica", 14))
-        self.label_niveau.pack(pady=10)
-
-
+        #######################  Widgets du frame du haut
         
         #creation de l'image pour l'aide
         self.image_aide = Image.open("Images/aide_point_interrogation.png")
         self.image_aide = self.image_aide.resize((100, 100))
         self.photo_aide = ImageTk.PhotoImage(self.image_aide)
         # Création d'un bouton avec l'image d'aide
-        self.bouton_aide = tk.Button(root, image=self.photo_aide)
+        self.bouton_aide = tk.Button(self.frame_haut, image=self.photo_aide, bg="lightblue")
         self.bouton_aide.image = self.photo_aide
-        self.bouton_aide.pack(pady=20)
+        self.bouton_aide.pack(side="right", pady=20)
         self.bouton_aide.bind('<Button-1>', self.aide)
+        
+        #en tete de la page : nom du jeu et nom d'equipe
+        self.label_nom = tk.Label(self.frame_haut, text=f"Football Corruptor - {nom}", font=("Helvetica", 20, "bold"),bg="lightblue")
+        self.label_nom.pack(pady=20)
+        
+        
+        #######################  Widgets du frame de gauche
+
+        self.label_niveau = tk.Label(self.frame_gauche, text=f"Niveau : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.label_niveau.pack(pady=30, padx=30)
+        
+        self.label_argent = tk.Label(self.frame_gauche, text=f"Argent : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.label_argent.pack(pady=30, padx=30)
+        
+        self.label_fame = tk.Label(self.frame_gauche, text=f"Fame : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.label_fame.pack(pady=30, padx=30)
+        
+        self.label_attaque = tk.Label(self.frame_gauche, text=f"Attaque : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.label_attaque.pack(pady=30, padx=30)
+        
+        self.label_defense = tk.Label(self.frame_gauche, text=f"Defense : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.label_defense.pack(pady=30, padx=30)
+
+        #######################  Widgets du frame de droite
+        
+        self.label_classement = tk.Label(self.frame_droite, text=f"Classement : ", font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.label_classement.pack(pady=30, padx=30)
+        
+        
         
         
         
         #Decomposition en frames #A COMPLETER
         """
 
-    
-
-        
-
-        # Tu peux maintenant ajouter des widgets dans chaque frame
         tk.Label(top_frame, text="Haut").pack(pady=10)
         tk.Button(left_frame, text="Bouton gauche").pack(pady=10)
         tk.Entry(right_frame).pack(pady=10)

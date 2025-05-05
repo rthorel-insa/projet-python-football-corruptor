@@ -1,6 +1,6 @@
 class Footballer :
     
-    def __init(self, nom, attaque, defense) :
+    def __init__(self, nom, attaque, defense) :
         
         self.nom = nom
         self.attaque = attaque

@@ -1,7 +1,7 @@
 #Ici se feront tous les imports
 
 import Equipe
-import 
+import Mercato
 
 # Ici la définition de la classe
 
@@ -64,7 +64,18 @@ class Controlleur :
         None.
 
         """
+    
+    def execute_choix_action(self) : # A COMPLETER
         
+    
+    def creer_interface_action(self) : # A COMPLETER
+        
+    
+    
+    def lance_match(self) : # A COMPLETER
+    
+    
+    def test_fin_de_partie(self) : # A COMPLETER
     
     
     

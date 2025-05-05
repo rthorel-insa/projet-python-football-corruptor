@@ -6,6 +6,7 @@ Created on Thu Apr 17 09:06:12 2025
 """
 
 import tkinter as tk
+from PIL import Image, ImageTk
 from tkinter import scrolledtext
 """
 class VuePrincipale(tk.Tk):
@@ -110,7 +111,7 @@ class FenetreEquipe:
         niveau = self.niveau.get()
 
         # Suppression des anciens widgets (de la fenetre de depart)
-        for widget in self.root.winfo_children():
+        for widget in self.root.winfo_children() :
             widget.destroy()
 
         # Affichage de la nouvelle interface
@@ -120,10 +121,29 @@ class FenetreEquipe:
         label_niveau = tk.Label(self.root, text=f"Niveau sélectionné : {niveau.capitalize()}", font=("Helvetica", 14))
         label_niveau.pack(pady=10)
 
-        # Exemple de nouveaux widgets (tu peux les adapter)
-        label_info = tk.Label(self.root, text="Voici la suite de l'application...", font=("Helvetica", 12))
-        label_info.pack(pady=20)
 
+
+        """
+        #creation de l'image pour l'aide
+        image_aide = Image.open("Images/aide_point_interrogation.png")
+        image_aide = image_aide.resize((100, 100))
+        photo_aide = ImageTk.PhotoImage(image_aide)
+        
+        # Création d'un bouton avec l'image d'aide
+        bouton_aide = tk.Button(root, image=photo_aide)
+        bouton_aide.image = photo_aide
+        bouton_aide.pack(pady=20)
+        """
+        
+        #creation de l'image pour l'aide
+        image_aide = Image.open("Images/aide_point_interrogation.png")
+        image_aide = image_aide.resize((100, 100))
+        photo_aide = ImageTk.PhotoImage(image_aide)
+        
+        # Création d'un bouton avec l'image d'aide
+        bouton_aide = tk.Button(root, image=photo_aide)
+        bouton_aide.image = photo_aide
+        bouton_aide.pack(pady=20)
 
 
 #test rendu :

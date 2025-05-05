@@ -1,6 +1,7 @@
 
 class Equipe :
     
+    #coucou la team
     def __init__(self, nom_equipe) :
         
         self.nom = nom_equipe

@@ -2,6 +2,7 @@
 
 import Equipe
 import Mercato
+import Fenetre_secondaire
 
 # Ici la définition de la classe
 
@@ -65,12 +66,29 @@ class Controlleur :
 
         """
     
+    def creer_interface_action(self, event) : # A COMPLETER
+        """
+        Cette interface se créer en fonction des radiobuttons de choix de l'interface principale
+        Il faut qu'elle puisse en creer trois différents pour les choix : 
+        - Triche
+        - Achat 
+        - Sponsoring
+        """
+    
+        choix = get(self.vue.choix_action) # On recupere la valeur du radiobutton
+        
+        if choix == 'Triche' :
+            Fenetre_secondaire('Triche')
+    
+        if choix == 'Sponsoring' :
+            Fenetre_secondaire('Sponsoring')
+        
+        if choix == 'Achat' :
+            Fentre_secondaire('Achat')
+    
+    
     def execute_choix_action(self) : # A COMPLETER
         
-    
-    def creer_interface_action(self) : # A COMPLETER
-        
-    
     
     def lance_match(self) : # A COMPLETER
     

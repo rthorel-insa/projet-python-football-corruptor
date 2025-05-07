@@ -28,7 +28,6 @@ class Controlleur :
         None.
 
         """
-        
         self.vue = vue 
         
     def ajouter_equipe(self, equipe) :
@@ -45,7 +44,6 @@ class Controlleur :
         None.
 
         """
-        
         self.dico_equipes[equipe.nom] = equipe
         
     def triche(self) : # A COMPLETER

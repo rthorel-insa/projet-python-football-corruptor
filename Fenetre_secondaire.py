@@ -1,8 +1,7 @@
 import tkinter as tk 
 
 
-class Fenetre_secondaire(tk.Tk) :
-    
+class Fenetre_secondaire(tk.Tkoplevel)
     def __init__(self, titre) :
         super().__init__()
         self.title(titre)
@@ -20,3 +19,8 @@ class Fenetre_secondaire(tk.Tk) :
         
         if self.titre == 'Achat' :
             self.fenetre_achat()
+    
+    def fenetre_triche(self) :
+
+        self.geometry("750x600")
+        

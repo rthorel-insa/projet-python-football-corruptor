@@ -14,7 +14,7 @@ from tkinter import scrolledtext
 class FenetreEquipe:
     def __init__(self, root):
         self.root = root
-        self.root.title("Fenetre principale")
+        self.root.title("Fenetre principale - Football Corruptor - Best game ever")
         self.root.geometry("1500x1200")
         
         self.nom_equipe = tk.StringVar(value="Nom par défaut")

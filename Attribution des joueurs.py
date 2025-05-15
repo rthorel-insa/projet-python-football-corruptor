@@ -28,19 +28,20 @@ def fusion_triee(l1, l2, attribut):
     i = 0
     j = 0
     l = []
-    if attribut == "eq":
-        a = l1[i].budget
-        b = l2[j].budget
-    elif attribut == "j":
-        a = l1[i].valeur
-        b = l2[j].valeur
-    # Tant nous n’avons pas atteint la fin de l’un des tableaux
+    # Tant que nous n’avons pas atteint la fin de l’un des tableaux
     while i < len(l1) and j < len(l2):
-        # Comparer les éléments actuels des deux tableaux (T1[i] et T2[j])
+        if attribut == "eq":
+            a = l1[i].budget
+            b = l2[j].budget
+        elif attribut == "j":
+            a = l1[i].valeur
+            b = l2[j].valeur
+        else:
+            raise ValueError("Attribut inconnu")
+
+        # Comparer les éléments actuels des deux tableaux
         if a < b:
-            # Copiez l’élément le plus petit dans le tableau trié
             l.append(l1[i])
-            # Déplacer le pointeur de l’élément contenant un élément plus petit
             i += 1
         else:
             l.append(l2[j])
@@ -54,7 +55,7 @@ def fusion_triee(l1, l2, attribut):
     while j < len(l2):
         l.append(l2[j])
         j += 1
-    
+
     return l
     
   
@@ -130,63 +131,82 @@ def attribution_adversaire(liste_equipes, liste_joueur):
     à modifier, je penses que pour que chaque équipe se retrouve avec des joueurs il
     faut que les équipes avec le moins de budget commencent
     """
-    nb_j_equipe = 2                                   # nombre de joueurs par équipe
-    for club in liste_equipes:                   # on parcourt le dico des équipes
-        if club.dico_equipe == {}:                      # on vérifie que le club a pas déjà une équipe
-            l_j_club = []                             # on initialise la liste joueurs à vide         
+    nb_j_equipe = 2                                
+    for club in liste_equipes:                  
+        if club.dico_equipe == {}:
+            
+            l_j_club = [] 
+            i_joueur_depart = 0
+            
+            while i_joueur_depart < len(liste_joueur) and len(l_j_club) < nb_j_equipe:                           
+                if liste_joueur[i_joueur_depart].valeur < club.budget: #Mettre une condition si liste_joueur est plus grande que le nombre de joueurs joués
+                    l_j_club.append(liste_joueur[i_joueur_depart])
+                    club.budget -= liste_joueur[i_joueur_depart].valeur
+                    liste_joueur.pop(i_joueur_depart) 
+                i_joueur_depart += 1
+     
             for i in range(len(liste_joueur)):   
-                if len(l_j_club) != nb_j_equipe:  # si l'équipe a pas assez de joueurs alors on met un joueur par défaut
-                    l_j_club.append(liste_joueur[i])
-                else:
-                    if club.budget > liste_joueur[i].valeur:
-                            if club.profil == "défensif": 
-                            # A COMPLETER fonction qui trouve quel joueur à la stat défensive ou offensive la plus basse
-                                i_joueur = cherche_min(l_j_club, "défensif")
-                                if liste_joueur[i].defense > l_j_club[i_joueur].defense:
+                if club.budget > liste_joueur[i].valeur:
+                    
+                        if club.profil == "défensif": 
+                            i_joueur = cherche_min(l_j_club, "défensif")
+                            
+                            if liste_joueur[i].defense > l_j_club[i_joueur].defense:
+                                l_j_club.append(liste_joueur[i])
+                                club.budget -= liste_joueur[i].valeur
+                                liste_joueur[i] = l_j_club[i_joueur]
+                                club.budget += l_j_club[i_joueur].valeur
+                                l_j_club.pop(i_joueur)
 
-                                    l_j_club.pop(i_joueur)
-                                    l_j_club.append(liste_joueur[i])
-                                    liste_joueur.pop(i)
-                                    liste_joueur.append(l_j_club[i_joueur])
-                            elif club.profil == "offensif":
-                                i_joueur = cherche_min(l_j_club, "offensif")
-                                if liste_joueur[i].attaque > l_j_club[i_joueur].attaque:
-
-                                    l_j_club.pop(i_joueur)
-                                    l_j_club.append(liste_joueur[i])
-                                    liste_joueur.pop(i)
-                                    liste_joueur.append(l_j_club[i_joueur])
+                                
+                        elif club.profil == "offensif":
+                            i_joueur = cherche_min(l_j_club, "offensif")
+                            
+                            if liste_joueur[i].attaque > l_j_club[i_joueur].attaque:
+                                l_j_club.append(liste_joueur[i])
+                                club.budget -= liste_joueur[i].valeur
+                                liste_joueur[i] = l_j_club[i_joueur]
+                                club.budget += l_j_club[i_joueur].valeur
+                                l_j_club.pop(i_joueur)                              
+                                
             for joueur in l_j_club:
                 club.dico_equipe[joueur.nom] = joueur
-                club.budget -= joueur.valeur
+                
     return liste_equipes
 
 
-j1 = Footballer("Jean Fred",10,10)
-j2 = Footballer("Albert O",10,10)
+j1 = Footballer("Jean Fred",90,15)
+j2 = Footballer("Albert O",15,90)
 j3 = Footballer("Valentin moyen",50,50)
-j4 = Footballer("Lucas Stassin",10,10)
-j5 = Footballer("Robert Robert",10,10)
-j6 = Footballer("Titouan Dony",10,10)
-j7 = Footballer("Iuiuiui ljfiebfe",10,10)
-j8 = Footballer("Lil maz",10,30)
+j4 = Footballer("Lil Ganjamaz",90,30)
+j5 = Footballer("Robert Robert",25,90)
+j6 = Footballer("Titouan Dony",69,40)
+j7 = Footballer("Iuiuiui ljfiebfe",94,10)
+j8 = Footballer("Lucas Stassin",90,50)
+j9 = Footballer("Gabin Claude", 95, 70)
 
-Nantes = Equipe("Fc Nantes", 5e5, "défensif")
-Montpellier = Equipe("Montpellier SHC", 2e5, "offensif")
+Nantes = Equipe("Fc Nantes", 10e5, "défensif")
+Montpellier = Equipe("Montpellier SHC", 7e5, "offensif")
 Caen = Equipe("Sm Caen", 3e5, "défensif")
-Mayotte = Equipe("Fc Mayotte", 2e5, "offensif")
+Foudre_2000 = Equipe("Foudre 2000", 2e5, "offensif")
 
-liste_joueur = [j1, j2, j3, j4, j5, j6, j7, j8]
-liste_equipes = [Montpellier, Caen, Mayotte,Nantes]
+liste_joueur = [j1, j2, j3, j4, j5, j6, j7, j8, j9]
+liste_equipes = [Montpellier, Caen, Foudre_2000, Nantes]
 
 
 liste_equipes = tri(liste_equipes, "eq")
 liste_joueur = tri(liste_joueur, "j")
 
-print(test_base_de_donnees(liste_equipes, liste_joueur))
+for i in range(len(liste_equipes)):
+    print(liste_equipes[i].nom)
+    print(liste_equipes[i].budget)
 
-liste_equipes = attrib_aleatoire(liste_equipes, Nantes, liste_joueur)
-liste_equipes = attribution_adversaire(liste_equipes, liste_joueur)
+correct = test_base_de_donnees(liste_equipes, liste_joueur)
+
+#liste_equipes = attrib_aleatoire(liste_equipes, Nantes, liste_joueur)
+
+if correct:
+ liste_equipes = attribution_adversaire(liste_equipes, liste_joueur)
 
 for equipe in liste_equipes:
     print(equipe.nom)

@@ -37,7 +37,7 @@ class FenetreEquipe:
         self.label_nom_equipe.pack(pady=20, padx=40, anchor=tk.W)
 
         #zone de choix du nom
-        self.entry_nom = tk.Entry(self.root, textvariable=self.nom_equipe)
+        self.entry_nom = tk.Entry(self.root, textvariable=self.nom_equipe, font=("Helvetica", 10))
         self.entry_nom.pack(pady=20)
 
         #etiquette de choix de niveau
@@ -45,12 +45,12 @@ class FenetreEquipe:
         self.label_niveau.pack(pady=30, padx=40, anchor=tk.W)
 
         # radiobutton pour le coix du niveau
-        self.radio_facile = tk.Radiobutton(self.root, text="Facile", variable=self.niveau, value="facile")
-        self.radio_moyen = tk.Radiobutton(self.root, text="Moyen", variable=self.niveau, value="moyen")
-        self.radio_difficile = tk.Radiobutton(self.root, text="Difficile", variable=self.niveau, value="difficile")
-        self.radio_facile.pack()
-        self.radio_moyen.pack()
-        self.radio_difficile.pack()
+        self.radio_facile = tk.Radiobutton(self.root, text="Facile", font=("Helvetica", 10), variable=self.niveau, value="facile")
+        self.radio_moyen = tk.Radiobutton(self.root, text="Moyen", font=("Helvetica", 10), variable=self.niveau, value="moyen")
+        self.radio_difficile = tk.Radiobutton(self.root, text="Difficile", font=("Helvetica", 10), variable=self.niveau, value="difficile")
+        self.radio_facile.pack(pady=20)
+        self.radio_moyen.pack(pady=20)
+        self.radio_difficile.pack(pady=20)
 
         #bouton du lancement du jeu
         self.bouton_lancer = tk.Button(self.root, text="Lancer", font=("Helvetica", 16, "bold"), bg="lightblue")
@@ -194,19 +194,22 @@ class FenetreEquipe:
         
         #######################  Widgets du frame du milieu bas (action)
 
-        self.label_classement = tk.Label(self.root, text="Actions : ", font=("Helvetica", 15, "bold"))
-        self.label_classement.pack(side="top", pady=20, padx=40)
+        self.label_actions = tk.Label(self.root, text="Actions : ", font=("Helvetica", 15, "bold"))
+        self.label_actions.pack(side="top", pady=20, padx=40)
         
         
         # RadioButtons du choix des actions
         self.choix_action = tk.StringVar()
         self.choix_action.set("Non")
 
-        self.Label(self, text="Choisissez une action :", font='Helvetica 10 bold').pack()
-        self.Radiobutton(self.root, text="Pas d'action", variable=self.choix_action, value="Non").pack()
-        self.Radiobutton(self.root, text="Sponsoring", variable=self.choix_action, value="Sponsoring").pack()
-        self.Radiobutton(self.root, text="Achat joueur", variable=self.choix_action, value="Achat").pack()
-        self.Radiobutton(self.root, text="Triche - Corruption", variable=self.choix_action, value="Triche").pack()
+        self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 10), variable=self.choix_action, value="Non")
+        self.radio1.pack(pady=20)
+        self.radio2 = tk.Radiobutton(self.root, text="Sponsoring", font=("Helvetica", 10), variable=self.choix_action, value="Sponsoring")
+        self.radio2.pack(pady=20)
+        self.radio3 = tk.Radiobutton(self.root, text="Achat joueur", font=("Helvetica", 10), variable=self.choix_action, value="Achat")
+        self.radio3.pack(pady=20)
+        self.radio4 = tk.Radiobutton(self.root, text="Triche", font=("Helvetica", 10), variable=self.choix_action, value="Triche")
+        self.radio4.pack(pady=20)
         
         
         #######################  Widgets du frame du bas

@@ -164,12 +164,6 @@ class FenetreEquipe:
         self.label_classement.pack(pady=30, padx=50)
         
         
-        #######################  Widgets du frame du bas
-        
-        self.bouton_prochain_tour = tk.Button(self.frame_bas,text="Prochain tour",font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
-        self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
-        
         
         #######################  Widgets du frame du milieu haut (logos equipes)
         
@@ -198,13 +192,37 @@ class FenetreEquipe:
         self.label_image.pack(pady=100, padx=30)
         
         
+        #######################  Widgets du frame du milieu bas (action)
+
+        self.label_classement = tk.Label(self.root, text="Actions : ", font=("Helvetica", 15, "bold"))
+        self.label_classement.pack(side="top", pady=20, padx=40)
         
+        
+        # RadioButtons du choix des actions
+        self.choix_action = tk.StringVar()
+        self.choix_action.set("Non")
+
+        self.Label(self, text="Choisissez une action :", font='Helvetica 10 bold').pack()
+        self.Radiobutton(self.root, text="Pas d'action", variable=self.choix_action, value="Non").pack()
+        self.Radiobutton(self.root, text="Sponsoring", variable=self.choix_action, value="Sponsoring").pack()
+        self.Radiobutton(self.root, text="Achat joueur", variable=self.choix_action, value="Achat").pack()
+        self.Radiobutton(self.root, text="Triche - Corruption", variable=self.choix_action, value="Triche").pack()
+        
+        
+        #######################  Widgets du frame du bas
+        
+        self.bouton_prochain_tour = tk.Button(self.frame_bas,text="Prochain tour",font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
+        self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
+        self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
+        
+
         
     def aide(self, event):
         tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la page principale de FOOTBALL CORRUPTOR, appelez Romain Thorel au 07 67 08 87 41")#A COMPLETER
         
       
     def lancer_tour(self,event):
+        #Doit reuperer le choix d'action
         tk.messagebox.showinfo("Besoin d'aide ?" , "A COMPLETER")#A COMPLETER
 
         

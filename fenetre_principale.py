@@ -61,11 +61,21 @@ class FenetreEquipe:
     def lancer(self, event):
         """ recupere les choix de l'utilisateur quant au nom et au niveau et modifie la fenetre en supprimant
         les anciens widgets et ajoutant des nouveaux widgets de l'interface de jeu"""
-        # Récupération des choix de l'utilisateur
+        
+        ##### Récupération des choix de l'utilisateur
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
+        
+        """
+        #Recuperation des informations
+        argent = #A COMPLETER
+        fame = #A COMPLETER
+        attaque = #A COMPLETER
+        defense = #A COMPLETER
+        nom_next_equipe_adverse  = 
+        """
 
-        # Suppression des anciens widgets (de la fenetre de depart)
+        ##### Suppression des anciens widgets (de la fenetre de depart)
         for widget in self.root.winfo_children() :
             widget.destroy()
 
@@ -77,17 +87,41 @@ class FenetreEquipe:
         self.frame_haut = tk.Frame(root, bg="lightblue", height=150)
         self.frame_haut.pack(side="top", fill="x")
         
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(root, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
+        
         #Frame bas
         self.frame_bas = tk.Frame(root, bg="lightblue",height=150)
         self.frame_bas.pack(side="bottom", fill="x")
+        
+        #Frame separation bas
+        self.frame_separation_bas = tk.Frame(root, bg="black", height=5)
+        self.frame_separation_bas.pack(side="bottom", fill="x")
 
         #Frame gauche
         self.frame_gauche = tk.Frame(root, bg="lightgrey", width=300)
         self.frame_gauche.pack(side="left", fill="y")
+        
+        #Frame separation gauche
+        self.frame_separation_gauche = tk.Frame(root, bg="black", width=5)
+        self.frame_separation_gauche.pack(side="left", fill="y")
 
         #Frame droite
         self.frame_droite = tk.Frame(root, bg="lightgrey",width=300)
         self.frame_droite.pack(side="right", fill="y")
+        
+        #Frame separation droite
+        self.frame_separation_droite = tk.Frame(root, bg="black", width=5)
+        self.frame_separation_droite.pack(side="right", fill="y")
+        
+        #Frame milieu haut (logo equipes)
+        self.frame_milieu_haut = tk.Frame(root, bg="white", height=450)
+        self.frame_milieu_haut.pack(side="top", fill="x")
+        
+        #Frame separation milieu 
+        self.frame_separation_milieux = tk.Frame(root, bg="black", height=5)
+        self.frame_separation_milieux.pack(side="top", fill="x")
         
         
         #######################  Widgets du frame du haut
@@ -103,52 +137,79 @@ class FenetreEquipe:
         self.bouton_aide.bind('<Button-1>', self.aide)
         
         #en tete de la page : nom du jeu et nom d'equipe
-        self.label_nom = tk.Label(self.frame_haut, text=f"Football Corruptor - {nom}", font=("Helvetica", 20, "bold"),bg="lightblue")
+        self.label_nom = tk.Label(self.frame_haut, text=f"Football Corruptor - {nom}", font=("Georgia", 23, "bold"),bg="lightblue")
         self.label_nom.pack(pady=20)
         
         
         #######################  Widgets du frame de gauche
 
         self.label_niveau = tk.Label(self.frame_gauche, text=f"Niveau : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_niveau.pack(pady=30, padx=30)
+        self.label_niveau.pack(pady=30, padx=50)
         
         self.label_argent = tk.Label(self.frame_gauche, text=f"Argent : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_argent.pack(pady=30, padx=30)
+        self.label_argent.pack(pady=30, padx=50)
         
         self.label_fame = tk.Label(self.frame_gauche, text=f"Fame : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_fame.pack(pady=30, padx=30)
+        self.label_fame.pack(pady=30, padx=50)
         
         self.label_attaque = tk.Label(self.frame_gauche, text=f"Attaque : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_attaque.pack(pady=30, padx=30)
+        self.label_attaque.pack(pady=30, padx=50)
         
         self.label_defense = tk.Label(self.frame_gauche, text=f"Defense : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_defense.pack(pady=30, padx=30)
+        self.label_defense.pack(pady=30, padx=50)
 
         #######################  Widgets du frame de droite
         
-        self.label_classement = tk.Label(self.frame_droite, text=f"Classement : ", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_classement.pack(pady=30, padx=30)
+        self.label_classement = tk.Label(self.frame_droite, text="Classement : ", font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.label_classement.pack(pady=30, padx=50)
         
         
+        #######################  Widgets du frame du bas
+        
+        self.bouton_prochain_tour = tk.Button(self.frame_bas,text="Prochain tour",font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
+        self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
+        self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
         
         
+        #######################  Widgets du frame du milieu haut (logos equipes)
         
-        #Decomposition en frames #A COMPLETER
-        """
-
-        tk.Label(top_frame, text="Haut").pack(pady=10)
-        tk.Button(left_frame, text="Bouton gauche").pack(pady=10)
-        tk.Entry(right_frame).pack(pady=10)
-
-        """
+        self.label_classement = tk.Label(self.frame_milieu_haut, text="Prochain match : ", font=("Helvetica", 15, "bold"), bg="white")
+        self.label_classement.pack(side="top", pady=20, padx=40)
+        
+        #logo de notre equipe
+        self.image_equipe = Image.open("Images/logo_insa.png")
+        self.image_equipe = self.image_equipe.resize((250, 200))  
+        self.photo_equipe = ImageTk.PhotoImage(self.image_equipe)
+        self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_equipe)
+        self.label_image.pack(side="left", pady=50, padx=50)
+        
+        #logo equipe adverse
+        self.image_adverse = Image.open("Images/OM.png")
+        self.image_adverse = self.image_adverse.resize((250, 200))  
+        self.photo_adverse = ImageTk.PhotoImage(self.image_adverse)
+        self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_adverse, bg="white")
+        self.label_image.pack(side="right", pady=50, padx=50)
+        
+        #logo vs
+        self.image_vs = Image.open("Images/vs.png")
+        self.image_vs = self.image_vs.resize((100, 100))  
+        self.photo_vs = ImageTk.PhotoImage(self.image_vs)
+        self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_vs, bg="white")
+        self.label_image.pack(pady=100, padx=30)
+        
         
         
         
     def aide(self, event):
-        tk.messagebox.showinfo("Besoin d'aide ?", "Bienvenu dans la page principale de FOOTBALL CORRUPTOR, zzjcbhdehhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh")#A COMPLETER
+        tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la page principale de FOOTBALL CORRUPTOR, appelez Romain Thorel au 07 67 08 87 41")#A COMPLETER
         
-       
+      
+    def lancer_tour(self,event):
+        tk.messagebox.showinfo("Besoin d'aide ?" , "A COMPLETER")#A COMPLETER
 
+        
+        
+        
 #test rendu :
 if __name__ == "__main__":
     root = tk.Tk()

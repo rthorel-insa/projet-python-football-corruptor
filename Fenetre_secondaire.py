@@ -1,7 +1,7 @@
 import tkinter as tk 
 
 
-class Fenetre_secondaire(tk.Tkoplevel)
+class Fenetre_secondaire(tk.Tkoplevel) :
     def __init__(self, titre) :
         super().__init__()
         self.title(titre)
@@ -120,7 +120,7 @@ class Fenetre_secondaire(tk.Tkoplevel)
         self.petite.pack(side = tk.RIGHT)
 
         self.bout_choix = tk.Button(self, text = 'Choix')
-        self.bout_choix.pack(side = tk.TOP).
+        self.bout_choix.pack(side = tk.TOP)
         self.bout_choix.bind('<Button-1>', self.choix_sponsoring)
 
 

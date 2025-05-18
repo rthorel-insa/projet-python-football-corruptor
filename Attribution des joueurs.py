@@ -5,7 +5,6 @@ Created on Thu Apr 17 09:03:40 2025
 @author: thore
 """
 
-#PROBLEME SUR ATTRIBUTION DES JOUEURS A VERIFIER (J'AI PAS ENCORE CHERCHE)
 
 import random as rd
 from Equipe import Equipe

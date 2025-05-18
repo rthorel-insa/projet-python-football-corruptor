@@ -1,7 +1,188 @@
-
-
+from Equipe import Equipe
+from Footballer import Footballer
+import random as rd
+import csv
 
 class Mercato :
     
-    def __init__(self) :
+    def __init__(self, nb_j_equipe) :
+        
+        self.liste_equipes = []
+        self.liste_joueurs = []
+        self.nb_j_equipe = nb_j_equipe
+        
+        self.recup_liste_joueurs()
+        self.recup_liste_equipes()
+
+        self.attribution_joueurs_par_equipe()
+        
+    def recup_liste_joueurs(self):
+        liste_prenoms = []
+        liste_noms    = []
+        with open("data/prenoms.csv", 'r', encoding= 'utf-8') as f:
+            csvReader = csv.reader(f, delimiter=',') #interprête le fichier comme un csv avec délimiteur
+            for row in csvReader:
+                liste_prenoms.append(row[0])
+        with open("data/noms.csv", 'r', encoding= 'utf-8') as f:
+            csvReader = csv.reader(f, delimiter=',')
+            for row in csvReader:
+                liste_noms.append(row[0])
+        
+        for i in range(200):
+            rd_prenom = rd.randint(0, len(liste_prenoms)-1)
+            rd_nom    = rd.randint(0, len(liste_noms)-1)
+            prenom_nom = liste_prenoms[rd_prenom] + " " + liste_noms[rd_nom]
+            joueur = Footballer(prenom_nom, rd.randint(0, 100), rd.randint(0, 100))
+            self.liste_joueurs.append(joueur)
+                
+    def recup_liste_equipes(self):
+        while self.test_base_de_donnees() != True:
+            self.liste_joueurs = []
+            self.recup_liste_joueurs()
+        with open("data/equipes.csv", 'r', encoding= 'utf-8') as f:
+            csvReader = csv.reader(f, delimiter=',')
+            for row in csvReader:
+                equipe = Equipe(row[0], int(row[1]), row[2])
+                self.liste_equipes.append(equipe)
+        
+
+    def test_base_de_donnees(self):
+        """
+        vérifie que la base de données (liste_joueur) fonctionne (que chaque équipe puisse acheter assez de joueurs avec son budget)
+        prend les listes de joueurs et d'équipes déjà triée
+        return true ou false
+        """
+        base_correcte = True
+        for i_eq in range(len(self.liste_equipes)):
+            if self.liste_joueur[2 * i_eq].valeur + self.liste_joueur[(2 * i_eq) + 1].valeur > self.liste_equipes[i_eq].budget:
+                base_correcte = False 
+        return base_correcte   
+
+    def fusion_triee(self, l1, l2, attribut):
+        i = 0
+        j = 0
+        l = []
+        # Tant que nous n’avons pas atteint la fin de l’un des tableaux
+        while i < len(l1) and j < len(l2):
+            if attribut == "eq":
+                a = l1[i].budget
+                b = l2[j].budget
+            elif attribut == "j":
+                a = l1[i].valeur
+                b = l2[j].valeur
+            else:
+                raise ValueError("Attribut inconnu")
+
+            # Comparer les éléments actuels des deux tableaux
+            if a < b:
+                l.append(l1[i])
+                i += 1
+            else:
+                l.append(l2[j])
+                j += 1
+
+        # Copiez tous les éléments restants du tableau non vide
+        while i < len(l1):
+            l.append(l1[i])
+            i += 1
+
+        while j < len(l2):
+            l.append(l2[j])
+            j += 1
+
+        return l
+    
+    def tri_fusion(self, l, debut, fin, attribut):
+        # Par défaut, la liste résultat contient l’unique élément T[debut]
+        resultat = [l[debut]]
+
+        # Si la liste a plus qu’un seul élément (cas récursif)
+        if fin > debut:
+            # Trouvez le point milieu pour diviser le tableau en deux morceaux
+            milieu = (fin + debut) // 2
+            # Appelez triFusion pour la première partie du tableau:
+            l1 = self.tri_fusion(l, debut, milieu, attribut)
+            # Appelez triFusion pour la deuxième partie du tableau:
+            l2 = self.tri_fusion(l, milieu + 1, fin, attribut)
+            # Fusionnez les deux morceaux
+            resultat = self.fusion_triee(l1, l2, attribut)
+
+        # retourner le résultat
+        return resultat
+
+    def tri(self, l, attribut):
+        return self.tri_fusion(l, 0, len(l) - 1, attribut)
+    
+    def cherche_min(self, liste, profil):
+        mini_def = float('inf')
+        mini_att = float('inf')
+        for i in range(len(liste)):
+            if liste[i].defense < mini_def:
+                mini_def = liste[i].defense
+                i_min_def = i
+            if liste[i].attaque < mini_att:
+                mini_att = liste[i].attaque
+                i_min_att = i
+                
+        if profil == "défensif" :
+            return i_min_def
+        else:
+            return i_min_att
+        
+    def attribution_joueurs_par_equipe(self):
+        """
+        fais le truc du prof
+        à modifier, je penses que pour que chaque équipe se retrouve avec des joueurs il
+        faut que les équipes avec le moins de budget commencent
+        """                              
+        for club in self.liste_equipes:                  
+            if club.dico_equipe == {}:
+                
+                l_j_club = [] 
+                i_joueur_depart = 0
+                
+                while i_joueur_depart < len(self.liste_joueurs) and len(l_j_club) < self.nb_j_equipe:                           
+                    if self.liste_joueurs[i_joueur_depart].valeur < club.budget: #Mettre une condition si liste_joueur est plus grande que le nombre de joueurs joués
+                        l_j_club.append(self.liste_joueurs[i_joueur_depart])
+                        club.budget -= self.liste_joueurs[i_joueur_depart].valeur
+                        self.liste_joueurs.pop(i_joueur_depart) 
+                    i_joueur_depart += 1
+         
+                for i in range(len(self.liste_joueurs)):   
+                    if club.budget > self.liste_joueurs[i].valeur:
+                        
+                            if club.profil == "défensif": 
+                                i_joueur = self.cherche_min(l_j_club, "défensif")
+                                
+                                if self.liste_joueurs[i].defense > l_j_club[i_joueur].defense:
+                                    l_j_club.append(self.liste_joueurs[i])
+                                    club.budget -= self.liste_joueurs[i].valeur
+                                    self.liste_joueurs[i] = l_j_club[i_joueur]
+                                    club.budget += l_j_club[i_joueur].valeur
+                                    l_j_club.pop(i_joueur)
+
+                                    
+                            elif club.profil == "offensif":
+                                i_joueur = self.cherche_min(l_j_club, "offensif")
+                                
+                                if self.liste_joueur[i].attaque > l_j_club[i_joueur].attaque:
+                                    l_j_club.append(self.liste_joueur[i])
+                                    club.budget -= self.liste_joueur[i].valeur
+                                    self.liste_joueur[i] = l_j_club[i_joueur]
+                                    club.budget += l_j_club[i_joueur].valeur
+                                    l_j_club.pop(i_joueur)                              
+                                    
+                for joueur in l_j_club:
+                    club.dico_equipe[joueur.nom] = joueur
+                    
+        return self.liste_equipes
+    
+
+mercato = Mercato(5)
+for equipe in mercato.liste_equipes:
+    print(equipe.nom)
+    print(equipe.budget)
+    for joueur in equipe.dico_equipe.values():
+        print(f'{joueur.nom}, attaque : {joueur.attaque}, défense : {joueur.defense}')
+    print()
         

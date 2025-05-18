@@ -1,4 +1,5 @@
 from Performance_aleatoire import calcul_perf_aleatoires
+import random
 
 class match:
     def __init__(self, domicile, exterieur):
@@ -19,5 +20,9 @@ class match:
         perf_att_exterieur = calcul_perf_aleatoires(self.exterieur["perf_attaque"], self.exterieur["s_attaque"], self.liste_joueurs_exterieur)
         perf_def_exterieur = calcul_perf_aleatoires(self.exterieur["perf_defense"], self.exterieur["s_defense"], self.liste_joueurs_exterieur)
         
-        
+        if random.random() < perf_att_domicile/(perf_att_domicile + perf_def_exterieur):
+            self.score[0] += 1
+            
+        if random.random() < perf_att_exterieur/(perf_att_exterieur + perf_def_domicile):
+            self.score[1] += 1
         

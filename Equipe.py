@@ -69,7 +69,7 @@ class Equipe :
             som_ecart_def += (joueur.defense - self.perf_defense) ** 2
             
         self.s_attaque = (som_ecart_att / len(self.dico_equipe)) ** (1/2) # Ecart type sur l'attaque
-        self.s_attaque = (som_ecart_def / len(self.dico_equipe)) ** (1/2) # Ecart type sur la défense
+        self.s_defense = (som_ecart_def / len(self.dico_equipe)) ** (1/2) # Ecart type sur la défense
         
         
         

@@ -10,14 +10,17 @@ from PIL import Image, ImageTk
 from tkinter import scrolledtext
 
 from Fenetre_secondaire import Fenetre_secondaire
+from Controlleur import Controlleur
 
         
 
 class FenetreEquipe:
-    def __init__(self, root):
+    def __init__(self, root, controlleur):
         self.root = root
         self.root.title("Fenetre principale - Football Corruptor - Best game ever")
         self.root.geometry("1500x1200")
+        
+        self.controlleur = controlleur
         
         self.nom_equipe = tk.StringVar(value="Nom par défaut")
         self.niveau = tk.StringVar(value="facile")
@@ -227,7 +230,7 @@ class FenetreEquipe:
         self.bouton_choix.bind('<Button-1>', self.creer_fenetre_secondaire)
         
     
-    def creer_fenetre_secondaire(self, event) : # Il faut voir comment on recupère la valeur du choix fait dans la fenetre secondaire
+    def creer_fenetre_secondaire(self, event) : # Ca va peut être plutot dans le controlleur...
         choix = self.choix_action.get()
         
         self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
@@ -246,6 +249,22 @@ class FenetreEquipe:
         
 #test rendu :
 if __name__ == "__main__":
+    controlleur = Controlleur(1500, 1200)
+    
     root = tk.Tk()
-    app = FenetreEquipe(root)
+    app = FenetreEquipe(root, controlleur)
+    controlleur.lie_vue(app)
+    
+    
     root.mainloop()
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    

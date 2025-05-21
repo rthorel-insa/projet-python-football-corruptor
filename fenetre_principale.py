@@ -9,6 +9,8 @@ import tkinter as tk
 from PIL import Image, ImageTk
 from tkinter import scrolledtext
 
+from Fenetre_secondaire import Fenetre_secondaire
+
         
 
 class FenetreEquipe:
@@ -21,6 +23,7 @@ class FenetreEquipe:
         self.niveau = tk.StringVar(value="facile")
 
         self.creer_widgets_depart()
+        
 
     def creer_widgets_depart(self):
         """ Implemente les widgets de debut de jeu pour que l'utilisateur choissise le 
@@ -218,7 +221,17 @@ class FenetreEquipe:
         self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
         self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
         
-
+        # A voir si on le met là
+        self.bouton_choix = tk.Button(self.frame_bas, text = "Choix", font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
+        self.bouton_choix.pack(side = "left", pady=20, padx=30)
+        self.bouton_choix.bind('<Button-1>', self.creer_fenetre_secondaire)
+        
+    
+    def creer_fenetre_secondaire(self, event) : # Il faut voir comment on recupère la valeur du choix fait dans la fenetre secondaire
+        choix = self.choix_action.get()
+        
+        self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
+    
         
     def aide(self, event):
         tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la page principale de FOOTBALL CORRUPTOR, appelez Romain Thorel au 07 67 08 87 41")#A COMPLETER

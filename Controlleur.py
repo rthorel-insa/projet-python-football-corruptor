@@ -9,11 +9,15 @@ from Fenetre_secondaire import Fenetre_secondaire
 
 class Controlleur :
     
-    def __init__(self, largeur_vue, hauteur_vue) :
+    def __init__(self, largeur_vue, hauteur_vue, argent, fame) :
         
         self.largeur_vue = largeur_vue
         self.hauteur_vue = hauteur_vue
         self.dico_equipes = {}
+        self.argent = argent # défini par le niveau de difficulté
+        self.fame = fame     # défini par le niveau de difficulté
+        self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
+        
     
     def lie_vue(self, vue) :
         """
@@ -52,6 +56,7 @@ class Controlleur :
         
         
         """
+        # très lié avec les classes de matchs
     
     
     def sponsoring(self) : # A COMPLETER
@@ -63,7 +68,14 @@ class Controlleur :
         None.
 
         """
-      
+        # Si on considère qu'un sponsor rapporte de 1) l'argent 2) de la fame 3) a un temps de fin 4) Une probabilité 5) d'un évènement aléatoire
+        
+        # Si sponsor = grosse marque
+        self.argent += 1000 # valeur au pif
+        self.fame   += 10   # valeur au pif
+        
+        
+        
     
     
     def execute_choix_action(self) : # A COMPLETER
@@ -73,6 +85,9 @@ class Controlleur :
     
     
     def test_fin_de_partie(self) : # A COMPLETER
+    
+    def tour_suivant(self):
+        self.tours += 1
     
     
     

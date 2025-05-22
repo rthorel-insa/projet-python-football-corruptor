@@ -9,18 +9,24 @@ import tkinter as tk
 from PIL import Image, ImageTk
 from tkinter import scrolledtext
 
+from Fenetre_secondaire import Fenetre_secondaire
+from Controlleur import Controlleur
+
         
 
 class FenetreEquipe:
-    def __init__(self, root):
+    def __init__(self, root, controlleur):
         self.root = root
-        self.root.title("Fenetre principale")
+        self.root.title("Fenetre principale - Football Corruptor - Best game ever")
         self.root.geometry("1500x1200")
+        
+        self.controlleur = controlleur
         
         self.nom_equipe = tk.StringVar(value="Nom par défaut")
         self.niveau = tk.StringVar(value="facile")
 
         self.creer_widgets_depart()
+        
 
     def creer_widgets_depart(self):
         """ Implemente les widgets de debut de jeu pour que l'utilisateur choissise le 
@@ -218,7 +224,17 @@ class FenetreEquipe:
         self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
         self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
         
-
+        # A voir si on le met là
+        self.bouton_choix = tk.Button(self.frame_bas, text = "Choix", font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
+        self.bouton_choix.pack(side = "left", pady=20, padx=30)
+        self.bouton_choix.bind('<Button-1>', self.creer_fenetre_secondaire)
+        
+    
+    def creer_fenetre_secondaire(self, event) : # Ca va peut être plutot dans le controlleur...
+        choix = self.choix_action.get()
+        
+        self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
+    
         
     def aide(self, event):
         tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la page principale de FOOTBALL CORRUPTOR, appelez Romain Thorel au 07 67 08 87 41")#A COMPLETER
@@ -233,6 +249,22 @@ class FenetreEquipe:
         
 #test rendu :
 if __name__ == "__main__":
+    controlleur = Controlleur(1500, 1200)
+    
     root = tk.Tk()
-    app = FenetreEquipe(root)
+    app = FenetreEquipe(root, controlleur)
+    controlleur.lie_vue(app)
+    
+    
     root.mainloop()
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    

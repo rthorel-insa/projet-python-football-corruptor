@@ -18,7 +18,7 @@ class FenetreEquipe:
     def __init__(self, root, controlleur):
         self.root = root
         self.root.title("Fenetre principale - Football Corruptor - Best game ever")
-        self.root.geometry("1500x1200")
+        self.root.geometry("1000x800")
         
         self.controlleur = controlleur
         
@@ -34,9 +34,9 @@ class FenetreEquipe:
         
         # Mot de bienvenue
         self.label_bienvenu = tk.Label(self.root, text="Bienvenu dans Football Corruptor ! ", font=("Helvetica", 20, "bold"), bg="lightblue")
-        self.label_bienvenu.pack(pady=40,side=tk.TOP,fill=tk.X)
-        self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", font=("Helvetica", 12), wraplength=1200)
-        self.label_intro.pack(pady=50,side=tk.TOP)
+        self.label_bienvenu.pack(pady=30,side=tk.TOP,fill=tk.X)
+        self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", font=("Helvetica", 12), wraplength=800)
+        self.label_intro.pack(pady=30,side=tk.TOP)
         
         #Etiquette de nom d'equipe
         self.label_nom_equipe = tk.Label(self.root, text="Choisissez votre nom d'équipe : ", font=("Helvetica", 15,"bold"))
@@ -54,13 +54,13 @@ class FenetreEquipe:
         self.radio_facile = tk.Radiobutton(self.root, text="Facile", font=("Helvetica", 10), variable=self.niveau, value="facile")
         self.radio_moyen = tk.Radiobutton(self.root, text="Moyen", font=("Helvetica", 10), variable=self.niveau, value="moyen")
         self.radio_difficile = tk.Radiobutton(self.root, text="Difficile", font=("Helvetica", 10), variable=self.niveau, value="difficile")
-        self.radio_facile.pack(pady=20)
-        self.radio_moyen.pack(pady=20)
-        self.radio_difficile.pack(pady=20)
+        self.radio_facile.pack(pady=10)
+        self.radio_moyen.pack(pady=10)
+        self.radio_difficile.pack(pady=10)
 
         #bouton du lancement du jeu
         self.bouton_lancer = tk.Button(self.root, text="Lancer", font=("Helvetica", 16, "bold"), bg="lightblue")
-        self.bouton_lancer.pack(pady=60)
+        self.bouton_lancer.pack(pady=30)
         self.bouton_lancer.bind('<Button-1>', self.lancer)
 
 
@@ -90,7 +90,7 @@ class FenetreEquipe:
         #######################  Decomposition en frames
         
         #Frame haut
-        self.frame_haut = tk.Frame(root, bg="lightblue", height=150)
+        self.frame_haut = tk.Frame(root, bg="lightblue", height=100)
         self.frame_haut.pack(side="top", fill="x")
         
         #Frame separation haut
@@ -134,12 +134,12 @@ class FenetreEquipe:
         
         #creation de l'image pour l'aide
         self.image_aide = Image.open("Images/aide_point_interrogation.png")
-        self.image_aide = self.image_aide.resize((100, 100))
+        self.image_aide = self.image_aide.resize((60, 60))
         self.photo_aide = ImageTk.PhotoImage(self.image_aide)
         # Création d'un bouton avec l'image d'aide
         self.bouton_aide = tk.Button(self.frame_haut, image=self.photo_aide, bg="lightblue")
         self.bouton_aide.image = self.photo_aide
-        self.bouton_aide.pack(side="right", pady=20)
+        self.bouton_aide.pack(side="right", pady=5)
         self.bouton_aide.bind('<Button-1>', self.aide)
         
         #en tete de la page : nom du jeu et nom d'equipe
@@ -178,24 +178,24 @@ class FenetreEquipe:
         
         #logo de notre equipe
         self.image_equipe = Image.open("Images/logo_insa.png")
-        self.image_equipe = self.image_equipe.resize((250, 200))  
+        self.image_equipe = self.image_equipe.resize((150, 150))  
         self.photo_equipe = ImageTk.PhotoImage(self.image_equipe)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_equipe)
-        self.label_image.pack(side="left", pady=50, padx=50)
+        self.label_image.pack(side="left", pady=5, padx=5)
         
         #logo equipe adverse
         self.image_adverse = Image.open("Images/OM.png")
-        self.image_adverse = self.image_adverse.resize((250, 200))  
+        self.image_adverse = self.image_adverse.resize((150, 150))  
         self.photo_adverse = ImageTk.PhotoImage(self.image_adverse)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_adverse, bg="white")
-        self.label_image.pack(side="right", pady=50, padx=50)
+        self.label_image.pack(side="right", pady=5, padx=5)
         
         #logo vs
         self.image_vs = Image.open("Images/vs.png")
-        self.image_vs = self.image_vs.resize((100, 100))  
+        self.image_vs = self.image_vs.resize((70, 70))  
         self.photo_vs = ImageTk.PhotoImage(self.image_vs)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_vs, bg="white")
-        self.label_image.pack(pady=100, padx=30)
+        self.label_image.pack(pady=30, padx=30)
         
         
         #######################  Widgets du frame du milieu bas (action)

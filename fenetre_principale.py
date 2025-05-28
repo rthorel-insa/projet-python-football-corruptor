@@ -72,13 +72,16 @@ class FenetreEquipe:
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
         
+        
+        #self.classement= #A COMPLETER
+        #nom_next_equipe_adverse  = 
+        
         """
         #Recuperation des informations
         argent = #A COMPLETER
         fame = #A COMPLETER
         attaque = #A COMPLETER
         defense = #A COMPLETER
-        nom_next_equipe_adverse  = 
         """
 
         ##### Suppression des anciens widgets (de la fenetre de depart)
@@ -170,6 +173,9 @@ class FenetreEquipe:
         self.label_classement.pack(pady=30, padx=50)
         
         
+        txt_classement=""
+        for i in range(len(self.classement)):
+            txt_classement += f"{i} : {self.classement[i]}"
         
         #######################  Widgets du frame du milieu haut (logos equipes)
         

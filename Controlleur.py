@@ -76,7 +76,7 @@ class Controlleur :
         
         
         
-    
+    """
     
     def execute_choix_action(self) : # A COMPLETER
         
@@ -89,7 +89,7 @@ class Controlleur :
     def tour_suivant(self):
         self.tours += 1
     
-    
+    """
     
     
     

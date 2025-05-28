@@ -42,7 +42,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.blessure =  tk.Radiobutton(self, text = "Blesser un joueur adverse", variable = self.choix, value= "blessure", font=("Helvetica", 10))
         self.blessure.pack(side = tk.TOP)
 
-        self.bout_triche = tk.Button(self, text = 'Choix', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white", font=("Helvetica", 10))
+        self.bout_triche = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 10))
         self.bout_triche.pack(side = tk.TOP)
         self.bout_triche.bind('<Button-1>', self.choix_triche)
         
@@ -136,7 +136,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.petite = tk.Radiobutton(self, text = 'Petite marque', variable = self.choix, value = 'Petite marque', font=("Helvetica", 10))
         self.petite.pack(side = tk.TOP)
 
-        self.bout_choix = tk.Button(self, text = 'Choix', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white", font=("Helvetica", 10))
+        self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 10))
         self.bout_choix.pack(side = tk.TOP)
         self.bout_choix.bind('<Button-1>', self.choix_sponsoring)
 

@@ -223,17 +223,6 @@ class FenetreEquipe:
         self.bouton_prochain_tour = tk.Button(self.frame_bas,text="Prochain tour",font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
         self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
         self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
-        
-        # A voir si on le met là
-        self.bouton_choix = tk.Button(self.frame_bas, text = "Choix", font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.bouton_choix.pack(side = "left", pady=20, padx=30)
-        self.bouton_choix.bind('<Button-1>', self.creer_fenetre_secondaire)
-        
-    
-    def creer_fenetre_secondaire(self, event) : # Ca va peut être plutot dans le controlleur...
-        choix = self.choix_action.get()
-        
-        self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
     
         
     def aide(self, event):
@@ -242,14 +231,15 @@ class FenetreEquipe:
       
     def lancer_tour(self,event):
         #Doit reuperer le choix d'action
-        tk.messagebox.showinfo("Besoin d'aide ?" , "A COMPLETER")#A COMPLETER
-
+        choix = self.choix_action.get()
+        
+        self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
         
         
         
 #test rendu :
 if __name__ == "__main__":
-    controlleur = Controlleur(1500, 1200)
+    controlleur = Controlleur(1500, 1200, 500, 500)
     
     root = tk.Tk()
     app = FenetreEquipe(root, controlleur)

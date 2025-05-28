@@ -18,7 +18,7 @@ class FenetreEquipe:
     def __init__(self, root, controlleur):
         self.root = root
         self.root.title("Fenetre principale - Football Corruptor - Best game ever")
-        self.root.geometry("1000x800")
+        self.root.geometry("1000x700")
         
         self.controlleur = controlleur
         
@@ -181,14 +181,14 @@ class FenetreEquipe:
         self.image_equipe = self.image_equipe.resize((150, 150))  
         self.photo_equipe = ImageTk.PhotoImage(self.image_equipe)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_equipe)
-        self.label_image.pack(side="left", pady=5, padx=5)
+        self.label_image.pack(side="left", pady=5, padx=30)
         
         #logo equipe adverse
         self.image_adverse = Image.open("Images/OM.png")
         self.image_adverse = self.image_adverse.resize((150, 150))  
         self.photo_adverse = ImageTk.PhotoImage(self.image_adverse)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_adverse, bg="white")
-        self.label_image.pack(side="right", pady=5, padx=5)
+        self.label_image.pack(side="right", pady=5, padx=15)
         
         #logo vs
         self.image_vs = Image.open("Images/vs.png")
@@ -209,13 +209,13 @@ class FenetreEquipe:
         self.choix_action.set("Non")
 
         self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 10), variable=self.choix_action, value="Non")
-        self.radio1.pack(pady=20)
+        self.radio1.pack(pady=10)
         self.radio2 = tk.Radiobutton(self.root, text="Sponsoring", font=("Helvetica", 10), variable=self.choix_action, value="Sponsoring")
-        self.radio2.pack(pady=20)
+        self.radio2.pack(pady=10)
         self.radio3 = tk.Radiobutton(self.root, text="Achat joueur", font=("Helvetica", 10), variable=self.choix_action, value="Achat")
-        self.radio3.pack(pady=20)
+        self.radio3.pack(pady=10)
         self.radio4 = tk.Radiobutton(self.root, text="Triche", font=("Helvetica", 10), variable=self.choix_action, value="Triche")
-        self.radio4.pack(pady=20)
+        self.radio4.pack(pady=10)
         
         
         #######################  Widgets du frame du bas

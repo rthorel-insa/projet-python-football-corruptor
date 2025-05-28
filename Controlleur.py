@@ -1,19 +1,20 @@
 #Ici se feront tous les imports
 
 import Equipe
-#import Mercato
+from Mercato import Mercato
 from Fenetre_secondaire import Fenetre_secondaire
-
+import random as rd
 # Ici la définition de la classe
 
 
 class Controlleur :
     
-    def __init__(self, largeur_vue, hauteur_vue, argent, fame) :
+    def __init__(self, largeur_vue, hauteur_vue, mercato, argent, fame) :
         
         self.largeur_vue = largeur_vue
         self.hauteur_vue = hauteur_vue
         self.dico_equipes = {}
+        self.mercato = mercato
         self.argent = argent # défini par le niveau de difficulté
         self.fame = fame     # défini par le niveau de difficulté
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
@@ -74,9 +75,30 @@ class Controlleur :
         self.argent += 1000 # valeur au pif
         self.fame   += 10   # valeur au pif
         
+    def achat_joueur(self):
+        liste_joueurs_libres = self.mercato.liste_joueurs   
+        l_choix_joueurs = []
+        equipe_joueur = self.mercato.liste_equipes[0]
+        defense_max = self.mercato.liste_equipes[0].cherche_max(equipe_joueur, "défensif")
+        attaque_max = self.mercato.liste_equipes[0].cherche_max(equipe_joueur, "offensif")
+        
+        i_joueur = 0
+        joueur_offensif_trouve = False
+        joueur_defensif_trouve = False
+        while i_joueur < len(liste_joueurs_libres) and not joueur_offensif_trouve and not joueur_defensif_trouve:
+            if liste_joueurs_libres[i_joueur].attaque > attaque_max and not joueur_offensif_trouve:
+                l_choix_joueurs.append(liste_joueurs_libres[i_joueur])
+                joueur_offensif_trouve = True
+            elif liste_joueurs_libres[i_joueur].defense > defense_max and not joueur_defensif_trouve:
+                l_choix_joueurs.append(liste_joueurs_libres[i_joueur])
+                joueur_defensif_trouve = True         
+            i_joueur += 1
+        
+        for i in range(3-len(l_choix_joueurs)):
+            numero = rd.randint(0, len(liste_joueurs_libres))
+            l_choix_joueurs.append(liste_joueurs_libres[numero])
         
         
-    
     
     def execute_choix_action(self) : # A COMPLETER
         

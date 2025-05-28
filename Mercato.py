@@ -5,11 +5,13 @@ import csv
 
 class Mercato :
     
-    def __init__(self, nb_j_equipe) :
+    def __init__(self, nb_j_equipe, choix_difficulte, nom_equipe_joueur) :
         
         self.liste_equipes = []
         self.liste_joueurs = []
         self.nb_j_equipe = nb_j_equipe
+        self.choix_difficulte = choix_difficulte
+        self.nom_equipe_joueur = nom_equipe_joueur
         
         self.recup_liste_joueurs()
         self.recup_liste_equipes()
@@ -39,6 +41,19 @@ class Mercato :
         while self.test_base_de_donnees() != True:
             self.liste_joueurs = []
             self.recup_liste_joueurs()
+            
+        # Création de l'équipe des joueurs
+        attribut = "offensif"
+        if self.choix_difficulte == "facile":
+            budget_equipe = 15000000
+        elif self.choix_difficulte == "moyen":
+            budget_equipe = 10000000
+        else:
+            budget_equipe = 500000
+            
+        equipe_joueur = Equipe(self.nom_equipe_joueur, budget_equipe, attribut)
+        self.liste_equipes.append(equipe_joueur)
+        
         with open("data/equipes.csv", 'r', encoding= 'utf-8') as f:
             csvReader = csv.reader(f, delimiter=',')
             for row in csvReader:
@@ -128,6 +143,22 @@ class Mercato :
             return i_min_def
         else:
             return i_min_att
+        
+    def cherche_max(self, liste, profil):
+        maxi_def = -float('inf')
+        maxi_att = -float('inf')
+        for i in range(len(liste)):
+            if liste[i].defense > maxi_def:
+                maxi_def = liste[i].defense
+                i_max_def = i
+            if liste[i].attaque > maxi_att:
+                maxi_att = liste[i].attaque
+                i_max_att = i
+        
+        if profil == "défensif":
+            return i_max_def
+        else:
+            return i_max_att
         
     def attribution_joueurs_par_equipe(self):
         """

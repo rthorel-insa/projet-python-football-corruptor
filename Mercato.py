@@ -208,10 +208,7 @@ class Mercato :
                     
         return self.liste_equipes
     
-<<<<<<< HEAD
 
-"""
-=======
     def recup_liste_achat(self):
         self.l_choix_joueurs = []
         liste_indice = []
@@ -248,7 +245,7 @@ class Mercato :
         return self.liste_equipes[0]
         
         
->>>>>>> main
+"""
 mercato = Mercato(5)
 for equipe in mercato.liste_equipes:
     print(equipe.nom)

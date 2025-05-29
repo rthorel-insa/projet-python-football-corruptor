@@ -6,7 +6,7 @@ class Championnat :
         self.liste_equipes = liste_equipes
         self.points = dict()
         self.classement = list() #on remplira le classement à l'issu de la première journée de championnat
-        self.journée_championnat = 0
+        self.journée_championnat = 1
     
         #on initialise les points de toutes les équipes à 0
         for i in range(len(liste_equipes)):
@@ -57,7 +57,7 @@ class Championnat :
             #on intègre les résultats du match du joueur
             else:
                 self.calendrier[self.journée_championnat][i]["vainqueur"] = vainqueur_match_joueur
-                self.points[self.calendrier[self.journée_championnat][i]["vainqueur"]] += 3
+                self.points[vainqueur_match_joueur] += 3
          
         while len(equipes) > 1:
             meilleur_reste = 0
@@ -65,6 +65,8 @@ class Championnat :
                 if self.points[equipes[i]] > max_points:
                     meilleur_reste = i
             self.classement.append(equipes.pop(meilleur_reste))
+        
+        self.journée_championnat += 1
             
             
                 

@@ -208,7 +208,42 @@ class Mercato :
                     
         return self.liste_equipes
     
-
+    def recup_liste_achat(self):
+        self.l_choix_joueurs = []
+        liste_indice = []
+        equipe_joueur = self.liste_equipes[0]
+        defense_max = equipe_joueur.cherche_max(equipe_joueur, "défensif")
+        attaque_max = equipe_joueur.cherche_max(equipe_joueur, "offensif")
+        
+        i_joueur = 0
+        joueur_offensif_trouve = False
+        joueur_defensif_trouve = False
+        while i_joueur < len(self.liste_joueurs) and not joueur_offensif_trouve and not joueur_defensif_trouve:
+            if self.liste_joueurs[i_joueur].attaque > attaque_max and not joueur_offensif_trouve:
+                self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])
+                joueur_offensif_trouve = True
+                liste_indice.append(i_joueur)
+            elif self.liste_joueurs[i_joueur].defense > defense_max and not joueur_defensif_trouve:
+                self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])
+                joueur_defensif_trouve = True
+                liste_indice.append(i_joueur)
+            i_joueur += 1
+            
+        for i in range(3-len(self.l_choix_joueurs)):
+            numero = rd.randint(0, len(self.liste_joueurs)-1)
+            self.l_choix_joueurs.append(self.liste_joueurs[numero]) 
+            liste_indice.append(i_joueur)
+            
+        return self.l_choix_joueurs, liste_indice
+    
+    def transfert(self, i_change, nv_joueur, i_joueur_dans_liste):
+        self.liste_joueurs.append(self.liste_equipes[0][i_change]) # On retire le joueur de notre l'équipe et on l'envoie dans la liste des joueurs libres
+        self.liste_equipes[0].append(nv_joueur) # On met le nouveau joueur dans l'équipe
+        self.liste_joueurs.pop(i_joueur_dans_liste) # On retire le nouveau joueur de la liste des joueurs libres
+        
+        return self.liste_equipes[0]
+        
+        
 mercato = Mercato(5)
 for equipe in mercato.liste_equipes:
     print(equipe.nom)

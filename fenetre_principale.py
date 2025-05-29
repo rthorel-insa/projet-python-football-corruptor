@@ -18,7 +18,7 @@ class FenetreEquipe:
     def __init__(self, root, controlleur):
         self.root = root
         self.root.title("Fenetre principale - Football Corruptor - Best game ever")
-        self.root.geometry("1500x1200")
+        self.root.geometry("1000x700")
         
         self.controlleur = controlleur
         
@@ -34,9 +34,9 @@ class FenetreEquipe:
         
         # Mot de bienvenue
         self.label_bienvenu = tk.Label(self.root, text="Bienvenu dans Football Corruptor ! ", font=("Helvetica", 20, "bold"), bg="lightblue")
-        self.label_bienvenu.pack(pady=40,side=tk.TOP,fill=tk.X)
-        self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", font=("Helvetica", 12), wraplength=1200)
-        self.label_intro.pack(pady=50,side=tk.TOP)
+        self.label_bienvenu.pack(pady=30,side=tk.TOP,fill=tk.X)
+        self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", font=("Helvetica", 12), wraplength=800)
+        self.label_intro.pack(pady=30,side=tk.TOP)
         
         #Etiquette de nom d'equipe
         self.label_nom_equipe = tk.Label(self.root, text="Choisissez votre nom d'équipe : ", font=("Helvetica", 15,"bold"))
@@ -54,13 +54,13 @@ class FenetreEquipe:
         self.radio_facile = tk.Radiobutton(self.root, text="Facile", font=("Helvetica", 10), variable=self.niveau, value="facile")
         self.radio_moyen = tk.Radiobutton(self.root, text="Moyen", font=("Helvetica", 10), variable=self.niveau, value="moyen")
         self.radio_difficile = tk.Radiobutton(self.root, text="Difficile", font=("Helvetica", 10), variable=self.niveau, value="difficile")
-        self.radio_facile.pack(pady=20)
-        self.radio_moyen.pack(pady=20)
-        self.radio_difficile.pack(pady=20)
+        self.radio_facile.pack(pady=10)
+        self.radio_moyen.pack(pady=10)
+        self.radio_difficile.pack(pady=10)
 
         #bouton du lancement du jeu
         self.bouton_lancer = tk.Button(self.root, text="Lancer", font=("Helvetica", 16, "bold"), bg="lightblue")
-        self.bouton_lancer.pack(pady=60)
+        self.bouton_lancer.pack(pady=30)
         self.bouton_lancer.bind('<Button-1>', self.lancer)
 
 
@@ -72,13 +72,16 @@ class FenetreEquipe:
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
         
+        
+        #self.classement= #A COMPLETER
+        #nom_next_equipe_adverse  = 
+        
         """
         #Recuperation des informations
         argent = #A COMPLETER
         fame = #A COMPLETER
         attaque = #A COMPLETER
         defense = #A COMPLETER
-        nom_next_equipe_adverse  = 
         """
 
         ##### Suppression des anciens widgets (de la fenetre de depart)
@@ -90,7 +93,7 @@ class FenetreEquipe:
         #######################  Decomposition en frames
         
         #Frame haut
-        self.frame_haut = tk.Frame(root, bg="lightblue", height=150)
+        self.frame_haut = tk.Frame(root, bg="lightblue", height=100)
         self.frame_haut.pack(side="top", fill="x")
         
         #Frame separation haut
@@ -134,12 +137,12 @@ class FenetreEquipe:
         
         #creation de l'image pour l'aide
         self.image_aide = Image.open("Images/aide_point_interrogation.png")
-        self.image_aide = self.image_aide.resize((100, 100))
+        self.image_aide = self.image_aide.resize((60, 60))
         self.photo_aide = ImageTk.PhotoImage(self.image_aide)
         # Création d'un bouton avec l'image d'aide
         self.bouton_aide = tk.Button(self.frame_haut, image=self.photo_aide, bg="lightblue")
         self.bouton_aide.image = self.photo_aide
-        self.bouton_aide.pack(side="right", pady=20)
+        self.bouton_aide.pack(side="right", pady=5)
         self.bouton_aide.bind('<Button-1>', self.aide)
         
         #en tete de la page : nom du jeu et nom d'equipe
@@ -170,6 +173,9 @@ class FenetreEquipe:
         self.label_classement.pack(pady=30, padx=50)
         
         
+        txt_classement=""
+        for i in range(len(self.classement)):
+            txt_classement += f"{i} : {self.classement[i]}"
         
         #######################  Widgets du frame du milieu haut (logos equipes)
         
@@ -178,24 +184,24 @@ class FenetreEquipe:
         
         #logo de notre equipe
         self.image_equipe = Image.open("Images/logo_insa.png")
-        self.image_equipe = self.image_equipe.resize((250, 200))  
+        self.image_equipe = self.image_equipe.resize((150, 150))  
         self.photo_equipe = ImageTk.PhotoImage(self.image_equipe)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_equipe)
-        self.label_image.pack(side="left", pady=50, padx=50)
+        self.label_image.pack(side="left", pady=5, padx=30)
         
         #logo equipe adverse
         self.image_adverse = Image.open("Images/OM.png")
-        self.image_adverse = self.image_adverse.resize((250, 200))  
+        self.image_adverse = self.image_adverse.resize((150, 150))  
         self.photo_adverse = ImageTk.PhotoImage(self.image_adverse)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_adverse, bg="white")
-        self.label_image.pack(side="right", pady=50, padx=50)
+        self.label_image.pack(side="right", pady=5, padx=15)
         
         #logo vs
         self.image_vs = Image.open("Images/vs.png")
-        self.image_vs = self.image_vs.resize((100, 100))  
+        self.image_vs = self.image_vs.resize((70, 70))  
         self.photo_vs = ImageTk.PhotoImage(self.image_vs)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_vs, bg="white")
-        self.label_image.pack(pady=100, padx=30)
+        self.label_image.pack(pady=30, padx=30)
         
         
         #######################  Widgets du frame du milieu bas (action)
@@ -209,13 +215,13 @@ class FenetreEquipe:
         self.choix_action.set("Non")
 
         self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 10), variable=self.choix_action, value="Non")
-        self.radio1.pack(pady=20)
+        self.radio1.pack(pady=10)
         self.radio2 = tk.Radiobutton(self.root, text="Sponsoring", font=("Helvetica", 10), variable=self.choix_action, value="Sponsoring")
-        self.radio2.pack(pady=20)
+        self.radio2.pack(pady=10)
         self.radio3 = tk.Radiobutton(self.root, text="Achat joueur", font=("Helvetica", 10), variable=self.choix_action, value="Achat")
-        self.radio3.pack(pady=20)
+        self.radio3.pack(pady=10)
         self.radio4 = tk.Radiobutton(self.root, text="Triche", font=("Helvetica", 10), variable=self.choix_action, value="Triche")
-        self.radio4.pack(pady=20)
+        self.radio4.pack(pady=10)
         
         
         #######################  Widgets du frame du bas
@@ -223,17 +229,6 @@ class FenetreEquipe:
         self.bouton_prochain_tour = tk.Button(self.frame_bas,text="Prochain tour",font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
         self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
         self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
-        
-        # A voir si on le met là
-        self.bouton_choix = tk.Button(self.frame_bas, text = "Choix", font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.bouton_choix.pack(side = "left", pady=20, padx=30)
-        self.bouton_choix.bind('<Button-1>', self.creer_fenetre_secondaire)
-        
-    
-    def creer_fenetre_secondaire(self, event) : # Ca va peut être plutot dans le controlleur...
-        choix = self.choix_action.get()
-        
-        self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
     
         
     def aide(self, event):
@@ -242,14 +237,15 @@ class FenetreEquipe:
       
     def lancer_tour(self,event):
         #Doit reuperer le choix d'action
-        tk.messagebox.showinfo("Besoin d'aide ?" , "A COMPLETER")#A COMPLETER
-
+        choix = self.choix_action.get()
+        
+        self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
         
         
         
 #test rendu :
 if __name__ == "__main__":
-    controlleur = Controlleur(1500, 1200)
+    controlleur = Controlleur(1500, 1200, 500, 500)
     
     root = tk.Tk()
     app = FenetreEquipe(root, controlleur)

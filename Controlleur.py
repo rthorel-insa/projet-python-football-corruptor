@@ -4,17 +4,21 @@ import Equipe
 from Mercato import Mercato
 from Fenetre_secondaire import Fenetre_secondaire
 import random as rd
+from Sponsoring import Sponsoring
 # Ici la définition de la classe
 
 
 class Controlleur :
     
-    def __init__(self, largeur_vue, hauteur_vue, mercato, argent, fame) :
+    def __init__(self, largeur_vue, hauteur_vue, mercato, argent, fame, choix_diff, nom_equipe_joueur) :
         
         self.largeur_vue = largeur_vue
         self.hauteur_vue = hauteur_vue
         self.dico_equipes = {}
-        self.mercato = mercato
+        self.gestion_sponsors = Sponsoring()
+        self.mercato = mercato(5, choix_diff, nom_equipe_joueur)
+        self.equipe_joueur = self.mercato.liste_equipes[0] # Pour pouvoir l'afficher sur l'interface
+        
         self.argent = argent # défini par le niveau de difficulté
         self.fame = fame     # défini par le niveau de difficulté
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
@@ -60,45 +64,73 @@ class Controlleur :
         # très lié avec les classes de matchs
     
     
-    def sponsoring(self) : # A COMPLETER
+    def donnees_fenetre_sponsors(self) : # A COMPLETER
         """
-        Permet de gérer les actions de sponsoring avec la vue et le dictionnaire des sponsors
+        récupère les données pour que la fenêtre puisse afficher
 
         Returns
         -------
         None.
 
         """
-        # Si on considère qu'un sponsor rapporte de 1) l'argent 2) de la fame 3) a un temps de fin 4) Une probabilité 5) d'un évènement aléatoire
+        grande_m, moy_m, petite_m = self.gestion_sponsors.get_sponsors()
+        # fonction qui ouvre la fenêtre avec les données
         
-        # Si sponsor = grosse marque
-        self.argent += 1000 # valeur au pif
-        self.fame   += 10   # valeur au pif
-        
-    def achat_joueur(self):
-        liste_joueurs_libres = self.mercato.liste_joueurs   
-        l_choix_joueurs = []
-        equipe_joueur = self.mercato.liste_equipes[0]
-        defense_max = self.mercato.liste_equipes[0].cherche_max(equipe_joueur, "défensif")
-        attaque_max = self.mercato.liste_equipes[0].cherche_max(equipe_joueur, "offensif")
-        
-        i_joueur = 0
-        joueur_offensif_trouve = False
-        joueur_defensif_trouve = False
-        while i_joueur < len(liste_joueurs_libres) and not joueur_offensif_trouve and not joueur_defensif_trouve:
-            if liste_joueurs_libres[i_joueur].attaque > attaque_max and not joueur_offensif_trouve:
-                l_choix_joueurs.append(liste_joueurs_libres[i_joueur])
-                joueur_offensif_trouve = True
-            elif liste_joueurs_libres[i_joueur].defense > defense_max and not joueur_defensif_trouve:
-                l_choix_joueurs.append(liste_joueurs_libres[i_joueur])
-                joueur_defensif_trouve = True         
-            i_joueur += 1
-        
-        for i in range(3-len(l_choix_joueurs)):
-            numero = rd.randint(0, len(liste_joueurs_libres))
-            l_choix_joueurs.append(liste_joueurs_libres[numero])
+    def confirmation_sponsors(self):
+        """
+        On avait dit que le sponsor pouvait refuser donc on va s'en occuper dans cette fonction
+
+        Returns
+        -------
+        None.
+
+        """
+        # recup le choix de sponsor dans la variable sponso
+        sponsor_signe = self.gestion_sponsors.signature(self.fame, sponso.note)
+        if sponsor_signe:
+            # Afficher Bravo
+            self.argent += sponso.argent
+            self.fame += sponso.fame
+        else:
+            # Afficher que non pas de sponso
         
         
+        
+    def donnees_fenetre_achat_joueur(self): # A COMPLETER
+        """
+        récupère les données pour que la fenêtre puisse afficher
+        """
+        liste_joueurs_achat, self.liste_indice_achat = self.mercato.recup_liste_achat()
+        # fonction qui ouvre la fenêtre avec les données
+        
+    def confirmation_transfert(self): # A COMPLETER
+        """
+        vérifie si le transfert est possible
+        """
+        transfert_accepte = False        
+        #recup un choix entre 1, 2 ou 3 dans i_choix_joueurs
+        if liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.budget:
+            transfert_accepte = True
+        
+        if transfert_accepte:
+            # fonction qui envoie vers une fenêtre (peut-être la même que précedemment) où tu choisis le numéro du joueur avec lequel tu veux échanger
+    
+    def remplacement_joueur(self, joueur, i_joueur): # A COMPLETER
+        """
+        Remplace le joueur d'une équipe par celui acheté
+        
+        Le paramètre joueur est un objet de la classe Footballeur qui correspond à celui acheté
+        i_joueur est l'indice du nouveau joueur dans liste_joueurs
+        
+        pb comment avoir i_joueur
+
+        """
+        # fonction qui recup le choix du joueur entre 0 et 4 à échanger dans une variable i_changement
+        while i_changement != "0" or i_changement != "1" or i_changement != "2" or i_changement != "3" or i_changement != "4":
+            # renvoie la fonction où on demande un numéro
+            
+        self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
+            
     
     def execute_choix_action(self) : # A COMPLETER
         
@@ -111,7 +143,7 @@ class Controlleur :
     def tour_suivant(self):
         self.tours += 1
     
-    
+  
     
     
     

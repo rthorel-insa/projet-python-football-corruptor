@@ -7,10 +7,7 @@ from Championnat import Championnat
 
 if __name__ == "__main__":
     controlleur = Controlleur(1500, 1200)
-   
-    Championnat(mercato.liste_equipes, mercato.liste_equipes[0])
-    
-    
+
     root = tk.Tk()
     app = FenetreEquipe(root, controlleur)
     controlleur.lie_vue(app)

@@ -2,7 +2,7 @@ from Match import Match
 
 class Championnat :
 
-    def __init__(self, liste_equipes, equipe_joueur, match):
+    def __init__(self, liste_equipes, equipe_joueur):
         
         #définition des variables de la classe
         self.equipe_joueur = equipe_joueur
@@ -14,8 +14,16 @@ class Championnat :
         #on initialise les points de toutes les équipes à 0
         for i in range(len(liste_equipes)):
             self.points[liste_equipes[i]] = 0
-            
+        
         self.calendrier = self.programmation_championnat()
+        self.etablir_classement_init()
+        
+    def etablir_classement_init(self) :
+        for equipe in self.liste_equipes :
+            self.classement.append([equipe.nom, 0]) #de la forme [nom equipe, nbr points]
+            
+
+  
   
     def programmation_championnat(self):
         #on définit toutes les journees de championnat à l'avance

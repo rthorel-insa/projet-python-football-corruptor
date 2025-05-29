@@ -63,13 +63,13 @@ class Mercato :
 
     def test_base_de_donnees(self):
         """
-        vérifie que la base de données (liste_joueur) fonctionne (que chaque équipe puisse acheter assez de joueurs avec son budget)
+        vérifie que la base de données (liste_joueurs) fonctionne (que chaque équipe puisse acheter assez de joueurs avec son budget)
         prend les listes de joueurs et d'équipes déjà triée
         return true ou false
         """
         base_correcte = True
         for i_eq in range(len(self.liste_equipes)):
-            if self.liste_joueur[2 * i_eq].valeur + self.liste_joueur[(2 * i_eq) + 1].valeur > self.liste_equipes[i_eq].budget:
+            if self.liste_joueurs[2 * i_eq].valeur + self.liste_joueurs[(2 * i_eq) + 1].valeur > self.liste_equipes[i_eq].budget:
                 base_correcte = False 
         return base_correcte   
 
@@ -173,7 +173,7 @@ class Mercato :
                 i_joueur_depart = 0
                 
                 while i_joueur_depart < len(self.liste_joueurs) and len(l_j_club) < self.nb_j_equipe:                           
-                    if self.liste_joueurs[i_joueur_depart].valeur < club.budget: #Mettre une condition si liste_joueur est plus grande que le nombre de joueurs joués
+                    if self.liste_joueurs[i_joueur_depart].valeur < club.budget: #Mettre une condition si liste_joueurs est plus grande que le nombre de joueurs joués
                         l_j_club.append(self.liste_joueurs[i_joueur_depart])
                         club.budget -= self.liste_joueurs[i_joueur_depart].valeur
                         self.liste_joueurs.pop(i_joueur_depart) 
@@ -196,10 +196,10 @@ class Mercato :
                             elif club.profil == "offensif":
                                 i_joueur = self.cherche_min(l_j_club, "offensif")
                                 
-                                if self.liste_joueur[i].attaque > l_j_club[i_joueur].attaque:
-                                    l_j_club.append(self.liste_joueur[i])
-                                    club.budget -= self.liste_joueur[i].valeur
-                                    self.liste_joueur[i] = l_j_club[i_joueur]
+                                if self.liste_joueurs[i].attaque > l_j_club[i_joueur].attaque:
+                                    l_j_club.append(self.liste_joueurs[i])
+                                    club.budget -= self.liste_joueurs[i].valeur
+                                    self.liste_joueurs[i] = l_j_club[i_joueur]
                                     club.budget += l_j_club[i_joueur].valeur
                                     l_j_club.pop(i_joueur)                              
                                     

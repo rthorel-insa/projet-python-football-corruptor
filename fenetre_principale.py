@@ -70,11 +70,10 @@ class FenetreEquipe:
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
         
-        self.controlleur.diffulte = niveau
+        self.controlleur.difficulte = niveau
         self.controlleur.valeur_selon_diff(nom)
         
         
-        #self.classement= #A COMPLETER
         #nom_next_equipe_adverse  = 
         
         """
@@ -175,8 +174,8 @@ class FenetreEquipe:
         
         
         txt_classement=""
-        for i in range(len(self.classement)):
-            txt_classement += f"{i} : {self.classement[i]}"
+        for i in range(len(self.controlleur.championnat.classement)):
+            txt_classement += f"{i} : {self.controlleur.championnat.classement[i]}"
         
         #######################  Widgets du frame du milieu haut (logos equipes)
         

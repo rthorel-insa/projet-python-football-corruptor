@@ -5,6 +5,7 @@ from Mercato import Mercato
 from Fenetre_secondaire import Fenetre_secondaire
 import random as rd
 from Sponsoring import Sponsoring
+from Championnat import Championnat
 # Ici la définition de la classe
 
 
@@ -26,23 +27,28 @@ class Controlleur :
     
     def valeur_selon_diff(self, nom_equipe_joueur) : # A COMPLETER
         
-        if self.difficulte == 'Facile' :
+        if self.difficulte == 'facile' :
+            print('a')
             self.argent = None # défini par le niveau de difficulté
             self.fame = None
             self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
             self.equipe_joueur = self.mercato.liste_equipes[0]
+            self.championnat = Championnat(self.mercato.liste_equipes, self.mercato.liste_equipes[0])
+            print(self.championnat.classement)
         
-        if self.difficulte == 'Moyen' :
+        if self.difficulte == 'moyen' :
             self.argent = None # défini par le niveau de difficulté
             self.fame = None
             self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
             self.equipe_joueur = self.mercato.liste_equipes[0]
+            self.championnat = Championnat(self.mercato.liste_equipes, self.mercato.liste_equipes[0])
     
-        if self.difficulte == 'Difficile' :
+        if self.difficulte == 'difficile' :
             self.argent = None # défini par le niveau de difficulté
             self.fame = None
             self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
             self.equipe_joueur = self.mercato.liste_equipes[0]
+            self.championnat = Championnat(self.mercato.liste_equipes, self.mercato.liste_equipes[0])
     
     def lie_vue(self, vue) :
         """
@@ -173,8 +179,5 @@ class Controlleur :
 
     """
 
-    
-    
-    
     
         

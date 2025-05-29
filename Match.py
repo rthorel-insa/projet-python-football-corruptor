@@ -1,7 +1,7 @@
 from Performance_aleatoire import calcul_perf_aleatoires
 import random
 
-class match:
+class Match:
     def __init__(self, domicile, exterieur, equipe_joueur):
         self.domicile = domicile
         self.exterieur = exterieur
@@ -49,9 +49,10 @@ class match:
         nb_tour = 0
         while nb_tour < 10:
             self.match.tour()
-            
+                
         if self.score[0] == self.score[1]:
             vainqueur = random.randint(0, 1)
             self.score[vainqueur] += 1
             
-            
+        return self.score
+                

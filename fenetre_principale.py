@@ -10,9 +10,7 @@ from PIL import Image, ImageTk
 from tkinter import scrolledtext
 
 from Fenetre_secondaire import Fenetre_secondaire
-from Controlleur import Controlleur
 
-        
 
 class FenetreEquipe:
     def __init__(self, root, controlleur):
@@ -93,43 +91,43 @@ class FenetreEquipe:
         #######################  Decomposition en frames
         
         #Frame haut
-        self.frame_haut = tk.Frame(root, bg="lightblue", height=100)
+        self.frame_haut = tk.Frame(self.root, bg="lightblue", height=100)
         self.frame_haut.pack(side="top", fill="x")
         
         #Frame separation haut
-        self.frame_separation_haut = tk.Frame(root, bg="black", height=5)
+        self.frame_separation_haut = tk.Frame(self.root, bg="black", height=5)
         self.frame_separation_haut.pack(side="top", fill="x")
         
         #Frame bas
-        self.frame_bas = tk.Frame(root, bg="lightblue",height=150)
+        self.frame_bas = tk.Frame(self.root, bg="lightblue",height=150)
         self.frame_bas.pack(side="bottom", fill="x")
         
         #Frame separation bas
-        self.frame_separation_bas = tk.Frame(root, bg="black", height=5)
+        self.frame_separation_bas = tk.Frame(self.root, bg="black", height=5)
         self.frame_separation_bas.pack(side="bottom", fill="x")
 
         #Frame gauche
-        self.frame_gauche = tk.Frame(root, bg="lightgrey", width=300)
+        self.frame_gauche = tk.Frame(self.root, bg="lightgrey", width=300)
         self.frame_gauche.pack(side="left", fill="y")
         
         #Frame separation gauche
-        self.frame_separation_gauche = tk.Frame(root, bg="black", width=5)
+        self.frame_separation_gauche = tk.Frame(self.root, bg="black", width=5)
         self.frame_separation_gauche.pack(side="left", fill="y")
 
         #Frame droite
-        self.frame_droite = tk.Frame(root, bg="lightgrey",width=300)
+        self.frame_droite = tk.Frame(self.root, bg="lightgrey",width=300)
         self.frame_droite.pack(side="right", fill="y")
         
         #Frame separation droite
-        self.frame_separation_droite = tk.Frame(root, bg="black", width=5)
+        self.frame_separation_droite = tk.Frame(self.root, bg="black", width=5)
         self.frame_separation_droite.pack(side="right", fill="y")
         
         #Frame milieu haut (logo equipes)
-        self.frame_milieu_haut = tk.Frame(root, bg="white", height=450)
+        self.frame_milieu_haut = tk.Frame(self.root, bg="white", height=450)
         self.frame_milieu_haut.pack(side="top", fill="x")
         
         #Frame separation milieu 
-        self.frame_separation_milieux = tk.Frame(root, bg="black", height=5)
+        self.frame_separation_milieux = tk.Frame(self.root, bg="black", height=5)
         self.frame_separation_milieux.pack(side="top", fill="x")
         
         
@@ -242,21 +240,8 @@ class FenetreEquipe:
         self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
         
         
-        
-#test rendu :
-if __name__ == "__main__":
-    controlleur = Controlleur(1500, 1200, 500, 500)
-    
-    root = tk.Tk()
-    app = FenetreEquipe(root, controlleur)
-    controlleur.lie_vue(app)
-    
-    
-    root.mainloop()
-    
-    
-    
-    
+ 
+  
     
     
     

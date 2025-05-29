@@ -5,11 +5,13 @@ import csv
 
 class Mercato :
     
-    def __init__(self, nb_j_equipe) :
+    def __init__(self, nb_j_equipe, choix_difficulte, nom_equipe_joueur) :
         
         self.liste_equipes = []
         self.liste_joueurs = []
         self.nb_j_equipe = nb_j_equipe
+        self.choix_difficulte = choix_difficulte
+        self.nom_equipe_joueur = nom_equipe_joueur
         
         self.recup_liste_joueurs()
         self.recup_liste_equipes()
@@ -39,6 +41,19 @@ class Mercato :
         while self.test_base_de_donnees() != True:
             self.liste_joueurs = []
             self.recup_liste_joueurs()
+            
+        # Création de l'équipe des joueurs
+        attribut = "offensif"
+        if self.choix_difficulte == "facile":
+            budget_equipe = 15000000
+        elif self.choix_difficulte == "moyen":
+            budget_equipe = 10000000
+        else:
+            budget_equipe = 500000
+            
+        equipe_joueur = Equipe(self.nom_equipe_joueur, budget_equipe, attribut)
+        self.liste_equipes.append(equipe_joueur)
+        
         with open("data/equipes.csv", 'r', encoding= 'utf-8') as f:
             csvReader = csv.reader(f, delimiter=',')
             for row in csvReader:
@@ -129,6 +144,22 @@ class Mercato :
         else:
             return i_min_att
         
+    def cherche_max(self, liste, profil):
+        maxi_def = -float('inf')
+        maxi_att = -float('inf')
+        for i in range(len(liste)):
+            if liste[i].defense > maxi_def:
+                maxi_def = liste[i].defense
+                i_max_def = i
+            if liste[i].attaque > maxi_att:
+                maxi_att = liste[i].attaque
+                i_max_att = i
+        
+        if profil == "défensif":
+            return i_max_def
+        else:
+            return i_max_att
+        
     def attribution_joueurs_par_equipe(self):
         """
         fais le truc du prof
@@ -177,8 +208,47 @@ class Mercato :
                     
         return self.liste_equipes
     
+<<<<<<< HEAD
 
 """
+=======
+    def recup_liste_achat(self):
+        self.l_choix_joueurs = []
+        liste_indice = []
+        equipe_joueur = self.liste_equipes[0]
+        defense_max = equipe_joueur.cherche_max(equipe_joueur, "défensif")
+        attaque_max = equipe_joueur.cherche_max(equipe_joueur, "offensif")
+        
+        i_joueur = 0
+        joueur_offensif_trouve = False
+        joueur_defensif_trouve = False
+        while i_joueur < len(self.liste_joueurs) and not joueur_offensif_trouve and not joueur_defensif_trouve:
+            if self.liste_joueurs[i_joueur].attaque > attaque_max and not joueur_offensif_trouve:
+                self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])
+                joueur_offensif_trouve = True
+                liste_indice.append(i_joueur)
+            elif self.liste_joueurs[i_joueur].defense > defense_max and not joueur_defensif_trouve:
+                self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])
+                joueur_defensif_trouve = True
+                liste_indice.append(i_joueur)
+            i_joueur += 1
+            
+        for i in range(3-len(self.l_choix_joueurs)):
+            numero = rd.randint(0, len(self.liste_joueurs)-1)
+            self.l_choix_joueurs.append(self.liste_joueurs[numero]) 
+            liste_indice.append(i_joueur)
+            
+        return self.l_choix_joueurs, liste_indice
+    
+    def transfert(self, i_change, nv_joueur, i_joueur_dans_liste):
+        self.liste_joueurs.append(self.liste_equipes[0][i_change]) # On retire le joueur de notre l'équipe et on l'envoie dans la liste des joueurs libres
+        self.liste_equipes[0].append(nv_joueur) # On met le nouveau joueur dans l'équipe
+        self.liste_joueurs.pop(i_joueur_dans_liste) # On retire le nouveau joueur de la liste des joueurs libres
+        
+        return self.liste_equipes[0]
+        
+        
+>>>>>>> main
 mercato = Mercato(5)
 for equipe in mercato.liste_equipes:
     print(equipe.nom)

@@ -96,6 +96,7 @@ class Controlleur :
         
         
         
+
     def donnees_fenetre_achat_joueur(self): # A COMPLETER
         """
         récupère les données pour que la fenêtre puisse afficher
@@ -131,6 +132,9 @@ class Controlleur :
             
         self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
             
+
+    """
+
     
     def execute_choix_action(self) : # A COMPLETER
         
@@ -143,7 +147,10 @@ class Controlleur :
     def tour_suivant(self):
         self.tours += 1
     
-  
+
+
+    """
+
     
     
     

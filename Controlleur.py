@@ -10,19 +10,39 @@ from Sponsoring import Sponsoring
 
 class Controlleur :
     
-    def __init__(self, largeur_vue, hauteur_vue, mercato, argent, fame, choix_diff, nom_equipe_joueur) :
+    def __init__(self, largeur_vue, hauteur_vue) :
         
         self.largeur_vue = largeur_vue
         self.hauteur_vue = hauteur_vue
         self.dico_equipes = {}
         self.gestion_sponsors = Sponsoring()
-        self.mercato = mercato(5, choix_diff, nom_equipe_joueur)
-        self.equipe_joueur = self.mercato.liste_equipes[0] # Pour pouvoir l'afficher sur l'interface
+         # Pour pouvoir l'afficher sur l'interface
         
-        self.argent = argent # défini par le niveau de difficulté
-        self.fame = fame     # défini par le niveau de difficulté
+        self.difficulte = None
+        self.argent = None # défini par le niveau de difficulté
+        self.fame = None     # défini par le niveau de difficulté
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
         
+    
+    def valeur_selon_diff(self, nom_equipe_joueur) : # A COMPLETER
+        
+        if self.difficulte == 'Facile' :
+            self.argent = None # défini par le niveau de difficulté
+            self.fame = None
+            self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
+            self.equipe_joueur = self.mercato.liste_equipes[0]
+        
+        if self.difficulte == 'Moyen' :
+            self.argent = None # défini par le niveau de difficulté
+            self.fame = None
+            self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
+            self.equipe_joueur = self.mercato.liste_equipes[0]
+    
+        if self.difficulte == 'Difficile' :
+            self.argent = None # défini par le niveau de difficulté
+            self.fame = None
+            self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
+            self.equipe_joueur = self.mercato.liste_equipes[0]
     
     def lie_vue(self, vue) :
         """
@@ -93,9 +113,8 @@ class Controlleur :
             self.fame += sponso.fame
         else:
             # Afficher que non pas de sponso
-        
-        
-        
+            a = "a completer"
+
 
     def donnees_fenetre_achat_joueur(self): # A COMPLETER
         """
@@ -115,6 +134,8 @@ class Controlleur :
         
         if transfert_accepte:
             # fonction qui envoie vers une fenêtre (peut-être la même que précedemment) où tu choisis le numéro du joueur avec lequel tu veux échanger
+            a = "a completer"
+    
     
     def remplacement_joueur(self, joueur, i_joueur): # A COMPLETER
         """
@@ -127,10 +148,11 @@ class Controlleur :
 
         """
         # fonction qui recup le choix du joueur entre 0 et 4 à échanger dans une variable i_changement
+        i_changement = 0
         while i_changement != "0" or i_changement != "1" or i_changement != "2" or i_changement != "3" or i_changement != "4":
             # renvoie la fonction où on demande un numéro
             
-        self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
+            self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
             
 
     """

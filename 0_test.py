@@ -1,14 +1,13 @@
 from Controlleur import Controlleur
 from fenetre_principale import FenetreEquipe
 import tkinter as tk
-from Mercato import Mercato
 from Championnat import Championnat
 
 
 
 if __name__ == "__main__":
-    controlleur = Controlleur(1500, 1200, 500, 500)
-    mercato = Mercato(5)
+    controlleur = Controlleur(1500, 1200)
+   
     Championnat(mercato.liste_equipes, mercato.liste_equipes[0])
     
     

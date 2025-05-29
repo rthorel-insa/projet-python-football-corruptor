@@ -70,6 +70,9 @@ class FenetreEquipe:
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
         
+        self.controlleur.diffulte = niveau
+        self.controlleur.valeur_selon_diff(nom)
+        
         
         #self.classement= #A COMPLETER
         #nom_next_equipe_adverse  = 

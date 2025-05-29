@@ -245,7 +245,10 @@ class Mercato :
         return self.liste_equipes[0]
         
         
+
 """
+=======
+>>>>>>> main
 mercato = Mercato(5)
 for equipe in mercato.liste_equipes:
     print(equipe.nom)

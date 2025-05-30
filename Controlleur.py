@@ -6,6 +6,7 @@ from Fenetre_secondaire import Fenetre_secondaire
 import random as rd
 from Sponsoring import Sponsoring
 from Championnat import Championnat
+import csv
 # Ici la définition de la classe
 
 
@@ -24,32 +25,39 @@ class Controlleur :
         self.argent = None # défini par le niveau de difficulté
         self.fame = None     # défini par le niveau de difficulté
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
-        
+       
+        self.nb_triches = 0
+        self.attaque_equipe = None
+        self.defense_equipe = None
+        self.niveau_equipe = None
     
     def valeur_selon_diff(self, nom_equipe_joueur) : # A COMPLETER
         
         if self.difficulte == 'facile' :
             print('a')
-            self.argent = None # défini par le niveau de difficulté
-            self.fame = None
+            self.argent = 150000 # défini par le niveau de difficulté
+            self.fame = 50
             self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
             self.equipe_joueur = self.mercato.liste_equipes[0]
             self.championnat = Championnat(self.mercato.liste_equipes, self.mercato.liste_equipes[0])
+            self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
             print(self.championnat.classement)
         
         if self.difficulte == 'moyen' :
-            self.argent = None # défini par le niveau de difficulté
-            self.fame = None
+            self.argent = 100000 # défini par le niveau de difficulté
+            self.fame = 30
             self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
             self.equipe_joueur = self.mercato.liste_equipes[0]
             self.championnat = Championnat(self.mercato.liste_equipes, self.mercato.liste_equipes[0])
+            self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
     
         if self.difficulte == 'difficile' :
-            self.argent = None # défini par le niveau de difficulté
-            self.fame = None
+            self.argent = 50000 # défini par le niveau de difficulté
+            self.fame = 10
             self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
             self.equipe_joueur = self.mercato.liste_equipes[0]
             self.championnat = Championnat(self.mercato.liste_equipes, self.mercato.liste_equipes[0])
+            self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
     
     def lie_vue(self, vue) :
         """
@@ -89,6 +97,7 @@ class Controlleur :
         
         """
         # très lié avec les classes de matchs
+        self.nb_triches += 1 # Pour le comptage de points final
     
     
     def donnees_fenetre_sponsors(self) : # A COMPLETER
@@ -101,9 +110,10 @@ class Controlleur :
 
         """
         grande_m, moy_m, petite_m = self.gestion_sponsors.get_sponsors()
+        self.liste_sponsors = [grande_m, moy_m, petite_m]
         # fonction qui ouvre la fenêtre avec les données
         
-    def confirmation_sponsors(self):
+    def confirmation_sponsors(self, i_sponsor):
         """
         On avait dit que le sponsor pouvait refuser donc on va s'en occuper dans cette fonction
 
@@ -112,7 +122,7 @@ class Controlleur :
         None.
 
         """
-        # recup le choix de sponsor dans la variable sponso
+        sponso = self.liste_sponsors[i_sponsor]
         sponsor_signe = self.gestion_sponsors.signature(self.fame, sponso.note)
         if sponsor_signe:
             # Afficher Bravo
@@ -160,6 +170,7 @@ class Controlleur :
             # renvoie la fonction où on demande un numéro
             
             self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
+            self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
 
     
     def execute_choix_action(self) : # A COMPLETER
@@ -168,16 +179,13 @@ class Controlleur :
             tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
             
             if self.action_joueur == 'Grosse marque' :
-                #voir comment faire le calcul (la marque peut refuser) et les modif de fame et tout
-                print('Calcul de fame et tout à faire')
+                self.confirmation_sponsors(0)
             
             if self.action_joueur == 'Moyenne marque' :
-                #voir comment faire le calcul (la marque peut refuser) et les modif de fame et tout
-                print('Calcul de fame et tout à faire')
+                self.confirmation_sponsors(1)
             
             if self.action_joueur == 'Petite marque' :
-                #voir comment faire le calcul et les modif de fame (la fame peut baisser) et tout
-                print('Calcul de fame et tout à faire')
+                self.confirmation_sponsors(2)
                 
         
         if self.action_joueur == ('arbitre' or 'sabotage' or 'blessure') :
@@ -196,11 +204,47 @@ class Controlleur :
                 print('Modif de triche a faire')
                 
         if self.action_joueur == 'achat joueur' :
-            print("Il faut juste modifer les équipes en fonction de ça")
+            self.confirmation_transfert()
             
         if self.action_joueur == None :
             print("lancer le prochain mathc sans changer quoi que ce soit")
       
+    def test_fin_de_partie(self):
+        fin = False
+        if self.tours == 20: #Valeur au hasard à completer
+            fin = True
+        return fin
+    
+    def fin_de_partie(self):
+        smm_points = 0
+        pts_niveau = self.niveau_equipe * 0.1
+        pts_argent = (self.argent + self.mercato.valeur_equipe_du_joueur()) * 1e-5
+        pts_fame = self.fame * 0.1
+        pts_championnat =  * 0.7 # A COMPLETER Comment avoir les points de l'équipe
+        smm_points = pts_niveau + pts_argent + pts_fame + pts_championnat
+        
+        # BONUS
+        if self.championnat.classement[0] == self.mercato.liste_equipes[0]:
+            smm_points += 15
+        if self.fame > 99:
+            smm_points += 15
+        if self.nb_triches == 0:
+            smm_points += 10
+        if self.difficulte == 'moyen':
+            smm_points += 5
+        if self.difficulte == 'difficile':
+            smm_points += 10
+        if """points de l'équipe == 54 le max je crois""": # A COMPLETER
+            smm_points += 20
+        
+        resultats = []
+        resultats.append([nom_equipe_joueur, smm_points]) # A COMPLETER Faudra récupérer le nom de l'équipe quelque part
+        with open("data/score.csv", "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerows(resultats) 
+        
+        
+
 """
     def lance_match(self) : # A COMPLETER
     

@@ -242,7 +242,26 @@ class Mercato :
         self.liste_joueurs.pop(i_joueur_dans_liste) # On retire le nouveau joueur de la liste des joueurs libres
         
         return self.liste_equipes[0]
+    
+    def infos_equipe_du_joueur(self):
+        defense_equipe = 0
+        attaque_equipe = 0
+        niveau_equipe = 0
+        for joueur in self.liste_equipes[0]:
+            defense_equipe += joueur.defense
+            attaque_equipe += joueur.attaque
+        niveau_equipe = (attaque_equipe + defense_equipe) / 2
+        defense_equipe /= self.nb_j_equipe
+        attaque_equipe /= self.nb_j_equipe
+        niveau_equipe /= self.nb_j_equipe
         
+        return niveau_equipe, attaque_equipe, defense_equipe
+        
+    def valeur_equipe_du_joueur(self):
+        valeur = 0
+        for joueur in self.liste_equipes[0]:
+            valeur += joueur.valeur
+        return valeur
         
 """
 mercato = Mercato(5)

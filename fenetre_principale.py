@@ -251,8 +251,15 @@ class FenetreEquipe(tk.Tk):
         self.controlleur.execute_choix_action()
         
       
-        
-        
+if __name__ == "__main__":
+    controlleur = Controlleur(1500, 1200)
+
+    root = tk.Tk()
+    app = FenetreEquipe(root, controlleur)
+    controlleur.lie_vue(app)
+    
+    
+    root.mainloop()
  
   
     

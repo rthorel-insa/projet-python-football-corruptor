@@ -220,7 +220,7 @@ class Controlleur :
         pts_niveau = self.niveau_equipe * 0.1
         pts_argent = (self.argent + self.mercato.valeur_equipe_du_joueur()) * 1e-5
         pts_fame = self.fame * 0.1
-        pts_championnat =  * 0.7 # A COMPLETER Comment avoir les points de l'équipe
+        pts_championnat =  1* 0.7 # A COMPLETER Comment avoir les points de l'équipe
         smm_points = pts_niveau + pts_argent + pts_fame + pts_championnat
         
         # BONUS

@@ -19,6 +19,7 @@ class Controlleur :
         self.gestion_sponsors = Sponsoring()
          # Pour pouvoir l'afficher sur l'interface
         
+        self.action_joueur = None
         self.difficulte = None
         self.argent = None # défini par le niveau de difficulté
         self.fame = None     # défini par le niveau de difficulté
@@ -159,14 +160,15 @@ class Controlleur :
             # renvoie la fonction où on demande un numéro
             
             self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
-            
-
-    """
 
     
     def execute_choix_action(self) : # A COMPLETER
         
-    
+        print(f'{self.action_joueur} du controlleur')
+
+
+      
+"""
     def lance_match(self) : # A COMPLETER
     
     

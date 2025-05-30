@@ -3,17 +3,18 @@ import tkinter as tk
 
 class Fenetre_secondaire(tk.Toplevel) :
     
-    def __init__(self, vue_principale, titre) :
-        super().__init__(vue_principale)
+    def __init__(self, controlleur, titre) :
+        super().__init__()
         self.title(titre)
         self.titre = titre
+        self.controlleur = controlleur
         
         self.creer_selon_choix()
         
-        self.action = None # variable que l'on renverra au controlleur pour qu'il effectue le choix demandé
+        self.action_joueur = None # variable que l'on renverra au controlleur pour qu'il effectue le choix demandé
         
     def creer_selon_choix(self) :
-        
+    
         if self.titre == 'Triche' :
             self.fenetre_triche()
             
@@ -24,7 +25,6 @@ class Fenetre_secondaire(tk.Toplevel) :
             self.fenetre_achat()
     
     def fenetre_triche(self) : #A COMPLETER
-
         self.geometry("750x600")
 
         self.gros_titre = tk.Label(self, text = "Football Corrupteur - Triche", font=("Helvetica", 20, "bold"), bg = 'lightblue')
@@ -219,8 +219,9 @@ class Fenetre_secondaire(tk.Toplevel) :
 
     def accepter(self, event) : #A COMPLETER
         
-        self.action = self.choix
- 
+        self.controlleur.action_joueur = self.choix.get() #permet de donner au controlleur le résultat du choix
+        
+        self.destroy()
     
     def retour(self, event) :
         for widget in self.winfo_children() :

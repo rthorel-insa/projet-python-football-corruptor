@@ -12,11 +12,14 @@ from tkinter import scrolledtext
 from Fenetre_secondaire import Fenetre_secondaire
 
 
-class FenetreEquipe:
+class FenetreEquipe(tk.Tk):
     def __init__(self, root, controlleur):
         self.root = root
         self.root.title("Fenetre principale - Football Corruptor - Best game ever")
         self.root.geometry("1000x700")
+        
+        self.test = 'test'
+        
         
         self.controlleur = controlleur
         
@@ -237,9 +240,16 @@ class FenetreEquipe:
       
     def lancer_tour(self,event):
         #Doit reuperer le choix d'action
-        choix = self.choix_action.get()
+        choix = self.choix_action.get() #choix de l'action (triche, sponso, etc)
         
-        self.fenetre_secondaire = Fenetre_secondaire(self.root, choix)
+        
+        fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
+        fenetre_secondaire.mainloop()
+        
+
+        self.controlleur.execute_choix_action()
+        
+      
         
         
  

@@ -34,8 +34,8 @@ class FenetreEquipe(tk.Tk):
         nom de son equipe et le niveau du jeu (facile/moyen/difficile)"""
         
         # Mot de bienvenue
-        self.label_bienvenu = tk.Label(self.root, text="Bienvenu dans Football Corruptor ! ", font=("Helvetica", 20, "bold"), bg="lightblue")
-        self.label_bienvenu.pack(pady=30,side=tk.TOP,fill=tk.X)
+        self.label_bienvenu = tk.Label(self.root, text="Bienvenu dans Football Corruptor ! ", font=("Georgia", 23, "bold"), bg="lightblue")
+        self.label_bienvenu.pack(pady=20,side=tk.TOP,fill=tk.X)
         self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", font=("Helvetica", 12), wraplength=800)
         self.label_intro.pack(pady=30,side=tk.TOP)
         
@@ -44,7 +44,7 @@ class FenetreEquipe(tk.Tk):
         self.label_nom_equipe.pack(pady=20, padx=40, anchor=tk.W)
 
         #zone de choix du nom
-        self.entry_nom = tk.Entry(self.root, textvariable=self.nom_equipe, font=("Helvetica", 10))
+        self.entry_nom = tk.Entry(self.root, textvariable=self.nom_equipe, font=("Helvetica", 12))
         self.entry_nom.pack(pady=20)
 
         #etiquette de choix de niveau
@@ -52,15 +52,15 @@ class FenetreEquipe(tk.Tk):
         self.label_niveau.pack(pady=30, padx=40, anchor=tk.W)
 
         # radiobutton pour le coix du niveau
-        self.radio_facile = tk.Radiobutton(self.root, text="Facile", font=("Helvetica", 10), variable=self.niveau, value="facile")
-        self.radio_moyen = tk.Radiobutton(self.root, text="Moyen", font=("Helvetica", 10), variable=self.niveau, value="moyen")
-        self.radio_difficile = tk.Radiobutton(self.root, text="Difficile", font=("Helvetica", 10), variable=self.niveau, value="difficile")
+        self.radio_facile = tk.Radiobutton(self.root, text="Facile", font=("Helvetica", 12), variable=self.niveau, value="facile")
+        self.radio_moyen = tk.Radiobutton(self.root, text="Moyen", font=("Helvetica", 12), variable=self.niveau, value="moyen")
+        self.radio_difficile = tk.Radiobutton(self.root, text="Difficile", font=("Helvetica", 12), variable=self.niveau, value="difficile")
         self.radio_facile.pack(pady=10)
         self.radio_moyen.pack(pady=10)
         self.radio_difficile.pack(pady=10)
 
         #bouton du lancement du jeu
-        self.bouton_lancer = tk.Button(self.root, text="Lancer", font=("Helvetica", 16, "bold"), bg="lightblue")
+        self.bouton_lancer = tk.Button(self.root, text="Lancer", font=("Helvetica", 25, "bold"), bg="lightblue")
         self.bouton_lancer.pack(pady=30)
         self.bouton_lancer.bind('<Button-1>', self.lancer)
 
@@ -77,15 +77,15 @@ class FenetreEquipe(tk.Tk):
         self.controlleur.valeur_selon_diff(nom)
         
         
-        #nom_next_equipe_adverse  = 
+        #nom_next_equipe_adverse  = #A COMPLETER
         
-        """
-        #Recuperation des informations
-        argent = #A COMPLETER
-        fame = #A COMPLETER
-        attaque = #A COMPLETER
-        defense = #A COMPLETER
-        """
+        #Recuperation des informations :
+        argent = self.controlleur.argent
+        fame = self.controlleur.fame
+        attaque = self.controlleur.attaque_equipe
+        defense = self.controlleur.defense_equipe
+        niveau_equipe=self.controlleur.niveau_equipe
+        
 
         ##### Suppression des anciens widgets (de la fenetre de depart)
         for widget in self.root.winfo_children() :
@@ -155,20 +155,27 @@ class FenetreEquipe(tk.Tk):
         
         #######################  Widgets du frame de gauche
 
-        self.label_niveau = tk.Label(self.frame_gauche, text=f"Niveau : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_niveau.pack(pady=30, padx=50)
+        self.label_varibles = tk.Label(self.frame_gauche, text="Variables de jeu : ", font=("Helvetica", 15, "bold"), bg="lightgrey")
+        self.label_varibles.pack(side="top", pady=20, padx=10)
+
+
+        self.label_niveau = tk.Label(self.frame_gauche, text=f"Difficulté choisie : \n{niveau.capitalize()}", font=("Helvetica", 12), bg="lightgrey")
+        self.label_niveau.pack(pady=15, padx=25)
         
-        self.label_argent = tk.Label(self.frame_gauche, text=f"Argent : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_argent.pack(pady=30, padx=50)
+        self.label_argent = tk.Label(self.frame_gauche, text=f"Argent : \n{argent} €", font=("Helvetica", 12), bg="lightgrey")
+        self.label_argent.pack(pady=15, padx=25)
         
-        self.label_fame = tk.Label(self.frame_gauche, text=f"Fame : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_fame.pack(pady=30, padx=50)
+        self.label_fame = tk.Label(self.frame_gauche, text=f"Popularité : \n{fame} %", font=("Helvetica", 12), bg="lightgrey")
+        self.label_fame.pack(pady=15, padx=25)
         
-        self.label_attaque = tk.Label(self.frame_gauche, text=f"Attaque : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_attaque.pack(pady=30, padx=50)
+        self.label_attaque = tk.Label(self.frame_gauche, text=f"Points d'attaque : \n{attaque} %", font=("Helvetica", 12), bg="lightgrey")
+        self.label_attaque.pack(pady=15, padx=25)
         
-        self.label_defense = tk.Label(self.frame_gauche, text=f"Defense : {niveau.capitalize()}", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_defense.pack(pady=30, padx=50)
+        self.label_defense = tk.Label(self.frame_gauche, text=f"Points de défense : \n{defense} %", font=("Helvetica", 12), bg="lightgrey")
+        self.label_defense.pack(pady=15, padx=25)
+        
+        self.label_defense = tk.Label(self.frame_gauche, text=f"Niveau d'équipe : \n{niveau_equipe} %", font=("Helvetica", 12), bg="lightgrey")
+        self.label_defense.pack(pady=15, padx=25)
 
         #######################  Widgets du frame de droite
         
@@ -178,14 +185,14 @@ class FenetreEquipe(tk.Tk):
         
         txt_classement=""
         for i in range(len(self.controlleur.championnat.classement)):
-            txt_classement += f"{i} : {self.controlleur.championnat.classement[i][0]}\nPoints : {self.controlleur.championnat.classement[i][1]} \n\n"
+            txt_classement += f"   {i} : {self.controlleur.championnat.classement[i][0]}\n        Points : {self.controlleur.championnat.classement[i][1]} \n\n"
             
         
-        self.scrolled_classement_ordre = scrolledtext.ScrolledText(self.frame_droite, width=30,font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.scrolled_classement_ordre = scrolledtext.ScrolledText(self.frame_droite, width=30,font=("Helvetica", 10), bg="lightgrey")
         self.scrolled_classement_ordre.insert(tk.INSERT,txt_classement)
         self.scrolled_classement_ordre.config(state='disabled') #bloque les modifications depuis la fenetre de jeu
         
-        self.scrolled_classement_ordre.pack(pady=5, padx=5)
+        self.scrolled_classement_ordre.pack(pady=5, padx=15)
         
         #######################  Widgets du frame du milieu haut (logos equipes)
         
@@ -224,13 +231,13 @@ class FenetreEquipe(tk.Tk):
         self.choix_action = tk.StringVar()
         self.choix_action.set("Non")
 
-        self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 10), variable=self.choix_action, value=None)
+        self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 12), variable=self.choix_action, value=None)
         self.radio1.pack(pady=10)
-        self.radio2 = tk.Radiobutton(self.root, text="Sponsoring", font=("Helvetica", 10), variable=self.choix_action, value="Sponsoring")
+        self.radio2 = tk.Radiobutton(self.root, text="Sponsoring", font=("Helvetica", 12), variable=self.choix_action, value="Sponsoring")
         self.radio2.pack(pady=10)
-        self.radio3 = tk.Radiobutton(self.root, text="Achat joueur", font=("Helvetica", 10), variable=self.choix_action, value="Achat")
+        self.radio3 = tk.Radiobutton(self.root, text="Achat joueur", font=("Helvetica", 12), variable=self.choix_action, value="Achat")
         self.radio3.pack(pady=10)
-        self.radio4 = tk.Radiobutton(self.root, text="Triche", font=("Helvetica", 10), variable=self.choix_action, value="Triche")
+        self.radio4 = tk.Radiobutton(self.root, text="Triche", font=("Helvetica", 12), variable=self.choix_action, value="Triche")
         self.radio4.pack(pady=10)
         
         
@@ -242,7 +249,13 @@ class FenetreEquipe(tk.Tk):
     
         
     def aide(self, event):
-        tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la page principale de FOOTBALL CORRUPTOR, appelez Romain Thorel au 07 67 08 87 41")#A COMPLETER
+        tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la fenetre principale de FOOTBALL CORRUPTOR !\n\n"
+                                   "A gauche vous avez vos variables de jeu (argent, popularité, niveaux).\n"
+                                   "A droite s'affiche le classement du championnat en cours\nAu centre en haut vous trouverez les logos de votre équipe (a gauche) et celui de votre prochaine equipe adverse (a droite).\n"
+                                   "Au centre en bas vous pouvez choisir l'action à effectuer pour le prochain tour.\n"
+                                   "Enfin, vous pouvez passer au prochain tour avec le bouton dédié en bas à droite !\n\n"
+                                   "Besoin de plus d'aide ? Appelez Romain Thorel au 07 67 08 87 41 (il sait pas que j'ai mit son numero ici, il sera content de vous répondre :)\n\n"
+                                   "\n\nBon jeu !")
         
       
     def lancer_tour(self,event):
@@ -258,15 +271,6 @@ class FenetreEquipe(tk.Tk):
         self.controlleur.execute_choix_action()
         
       
-if __name__ == "__main__":
-    controlleur = Controlleur(1500, 1200)
-
-    root = tk.Tk()
-    app = FenetreEquipe(root, controlleur)
-    controlleur.lie_vue(app)
-    
-    
-    root.mainloop()
  
   
     

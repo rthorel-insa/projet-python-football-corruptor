@@ -172,18 +172,25 @@ class FenetreEquipe(tk.Tk):
 
         #######################  Widgets du frame de droite
         
-        self.label_classement = tk.Label(self.frame_droite, text="Classement : ", font=("Helvetica", 10, "bold"), bg="lightgrey")
-        self.label_classement.pack(pady=30, padx=50)
+        self.label_classement = tk.Label(self.frame_droite, text="Classement : ", font=("Helvetica", 15, "bold"), bg="lightgrey")
+        self.label_classement.pack(pady=20, padx=50)
         
         
         txt_classement=""
         for i in range(len(self.controlleur.championnat.classement)):
-            txt_classement += f"{i} : {self.controlleur.championnat.classement[i]}"
+            txt_classement += f"{i} : {self.controlleur.championnat.classement[i][0]}\nPoints : {self.controlleur.championnat.classement[i][1]} \n\n"
+            
+        
+        self.scrolled_classement_ordre = scrolledtext.ScrolledText(self.frame_droite, width=30,font=("Helvetica", 10, "bold"), bg="lightgrey")
+        self.scrolled_classement_ordre.insert(tk.INSERT,txt_classement)
+        self.scrolled_classement_ordre.config(state='disabled') #bloque les modifications depuis la fenetre de jeu
+        
+        self.scrolled_classement_ordre.pack(pady=5, padx=5)
         
         #######################  Widgets du frame du milieu haut (logos equipes)
         
-        self.label_classement = tk.Label(self.frame_milieu_haut, text="Prochain match : ", font=("Helvetica", 15, "bold"), bg="white")
-        self.label_classement.pack(side="top", pady=20, padx=40)
+        self.label_prochain_match = tk.Label(self.frame_milieu_haut, text="Prochain match : ", font=("Helvetica", 15, "bold"), bg="white")
+        self.label_prochain_match.pack(side="top", pady=20, padx=40)
         
         #logo de notre equipe
         self.image_equipe = Image.open("Images/logo_insa.png")

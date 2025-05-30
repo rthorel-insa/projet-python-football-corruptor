@@ -1,5 +1,5 @@
 #Ici se feront tous les imports
-
+import tkinter as tk
 import Equipe
 from Mercato import Mercato
 from Fenetre_secondaire import Fenetre_secondaire
@@ -164,9 +164,42 @@ class Controlleur :
     
     def execute_choix_action(self) : # A COMPLETER
         
-        print(f'{self.action_joueur} du controlleur')
-
-
+        if self.action_joueur == ('Grosse marque' or 'Moyenne marque' or 'Petite marque') :
+            tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
+            
+            if self.action_joueur == 'Grosse marque' :
+                #voir comment faire le calcul (la marque peut refuser) et les modif de fame et tout
+                print('Calcul de fame et tout à faire')
+            
+            if self.action_joueur == 'Moyenne marque' :
+                #voir comment faire le calcul (la marque peut refuser) et les modif de fame et tout
+                print('Calcul de fame et tout à faire')
+            
+            if self.action_joueur == 'Petite marque' :
+                #voir comment faire le calcul et les modif de fame (la fame peut baisser) et tout
+                print('Calcul de fame et tout à faire')
+                
+        
+        if self.action_joueur == ('arbitre' or 'sabotage' or 'blessure') :
+            tk.messagebox.showinfo('Triche', message = "Vous avez choisi de tricher.\nJ'espère que vous n'allez pas vous faire prendre.")
+            
+            if self.action_joueur == 'arbitre' :
+                #voir si la triche fonctionne
+                print('Modif de triche a faire')
+            
+            if self.action_joueur == 'sabotage' :
+                #baisser les perfs de toute l'équipe
+                print('Modif de triche a faire')
+            
+            if self.action_joueur == 'blessure' :
+                #baisser les perfs d'un joueur
+                print('Modif de triche a faire')
+                
+        if self.action_joueur == 'achat joueur' :
+            print("Il faut juste modifer les équipes en fonction de ça")
+            
+        if self.action_joueur == None :
+            print("lancer le prochain mathc sans changer quoi que ce soit")
       
 """
     def lance_match(self) : # A COMPLETER

@@ -247,7 +247,7 @@ class Mercato :
         defense_equipe = 0
         attaque_equipe = 0
         niveau_equipe = 0
-        for joueur in self.liste_equipes[0]:
+        for joueur in self.liste_equipes[0].dico_equipe.values():
             defense_equipe += joueur.defense
             attaque_equipe += joueur.attaque
         niveau_equipe = (attaque_equipe + defense_equipe) / 2
@@ -259,7 +259,7 @@ class Mercato :
         
     def valeur_equipe_du_joueur(self):
         valeur = 0
-        for joueur in self.liste_equipes[0]:
+        for joueur in self.liste_equipes[0].dico_equipe.values():
             valeur += joueur.valeur
         return valeur
         

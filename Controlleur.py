@@ -266,7 +266,7 @@ class Controlleur :
         while tour < 6:
             match_joueur.tour(self.action_joueur)  #!!!! ATTENTION ICI FAUT METTRE LA TRICHE SI Y EN A MAIS JSP OU ELLE EST
             tour += 1
-        
+"""        
         #but en or en cas d'égalité
         if match_joueur["score"][0] == match_joueur["score"][1]:
 <<<<<<< HEAD
@@ -285,14 +285,14 @@ class Controlleur :
         #ici on fait tourner tout le championnat
         self.championnat.simule_journee_match(match_joueur["vainqueur"], match_joueur["score"])
         
-        
+"""      
 """  
     def test_fin_de_partie(self) : # A COMPLETER
     
     def tour_suivant(self):
         self.tours += 1
     
-
+"""
 
 
    

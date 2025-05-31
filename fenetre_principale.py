@@ -210,7 +210,7 @@ class FenetreEquipe(tk.Tk):
         
         #logo equipe adverse
         txt_adverse="Images/" + str(nom_adversaire_suivant) + ".png"
-        self.image_adverse = Image.open(txt_adverse)#a remplacer par txt_adverse
+        self.image_adverse = Image.open(txt_adverse)
         self.image_adverse = self.image_adverse.resize((150, 150))  
         self.photo_adverse = ImageTk.PhotoImage(self.image_adverse)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_adverse, bg="white")
@@ -232,7 +232,7 @@ class FenetreEquipe(tk.Tk):
         
         # RadioButtons du choix des actions
         self.choix_action = tk.StringVar()
-        self.choix_action.set("Non")
+        self.choix_action.set("None")
 
         self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 12), variable=self.choix_action, value=None)
         self.radio1.pack(pady=10)

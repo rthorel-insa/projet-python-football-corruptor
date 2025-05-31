@@ -269,7 +269,11 @@ class Controlleur :
         
         #but en or en cas d'égalité
         if match_joueur["score"][0] == match_joueur["score"][1]:
+<<<<<<< HEAD
             gagnant = rd.randint(0, 1)
+=======
+            gagnant = random.randint(0, 1)
+>>>>>>> main
             match_joueur["score"][gagnant] += 1
         
         #on détermine le vainqueur
@@ -290,7 +294,6 @@ class Controlleur :
     
 
 
-    """
 
    
         

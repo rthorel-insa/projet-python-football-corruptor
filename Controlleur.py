@@ -239,7 +239,7 @@ class Controlleur :
             smm_points += 20
         
         resultats = []
-        resultats.append([nom_equipe_joueur, smm_points]) # A COMPLETER Faudra récupérer le nom de l'équipe quelque part
+        resultats.append([self.equipe_joueur, smm_points]) # A COMPLETER Faudra récupérer le nom de l'équipe quelque part
         with open("data/score.csv", "w", newline="") as f:
             writer = csv.writer(f)
             writer.writerows(resultats) 
@@ -250,16 +250,16 @@ class Controlleur :
         #on cherche d'abord le match exact à simuler pour le joueur dans calendrier
         match = False
         while match == False:
-            for numero_match, match in self.championnat[calendrier][f"{self.championnat[journee_championnat]}"].items():
+            for numero_match, match in self.championnat.calendrier[f"{self.championnat.journee_championnat}"].items():
                 
                 if match["domicile"] == self.equipe_joueur:
-                    match_trouve = str(numero_match)
+                    match = str(numero_match)
                     
                 if match["extérieur"] == self.equipe_joueur:
-                    match_trouve = str(numero_match)
+                    match = str(numero_match)
         
         #on initialise le match du joueur
-        match_joueur = Match.Match(self.championnat[calendrier][f"{self.championnat[journee_championnat]}"][numero_match]["domicile"], self.championnat[calendrier][f"{self.championnat[journee_championnat]}"][numero_match]["extérieur"], self.equipe_joueur)
+        match_joueur = Match.Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][match]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][match]["extérieur"], self.equipe_joueur)
         
         #ici on fait tourner tout le match du joueur (c'est ici qu'il faudra intégrer la simulation de la triche)
         tour = 1
@@ -268,8 +268,8 @@ class Controlleur :
             tour += 1
         
         #but en or en cas d'égalité
-        if match_joueur["score"][0] == match_joueur["score"][1]
-            gagnant = random.randint(0, 1)
+        if match_joueur["score"][0] == match_joueur["score"][1]:
+            gagnant = rd.randint(0, 1)
             match_joueur["score"][gagnant] += 1
         
         #on détermine le vainqueur
@@ -292,5 +292,5 @@ class Controlleur :
 
     """
 
-"""   
+   
         

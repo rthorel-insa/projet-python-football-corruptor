@@ -207,8 +207,8 @@ class Controlleur :
         if self.action_joueur == 'achat joueur' :
             self.confirmation_transfert()
             
-        if self.action_joueur == None :
-            print("lancer le prochain mathc sans changer quoi que ce soit")
+        if self.action_joueur == "Non" :
+            print("lancer le prochain match sans changer quoi que ce soit")
       
     def test_fin_de_partie(self):
         fin = False

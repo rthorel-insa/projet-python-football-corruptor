@@ -177,9 +177,10 @@ class Controlleur :
     def execute_choix_action(self) : # A COMPLETER
         
         if self.action_joueur == ('Grosse marque' or 'Moyenne marque' or 'Petite marque') :
-            tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
+            #tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
             
             if self.action_joueur == 'Grosse marque' :
+                print('grosse marque')
                 self.confirmation_sponsors(0)
             
             if self.action_joueur == 'Moyenne marque' :
@@ -190,7 +191,7 @@ class Controlleur :
                 
         
         if self.action_joueur == ('arbitre' or 'sabotage' or 'blessure') :
-            tk.messagebox.showinfo('Triche', message = "Vous avez choisi de tricher.\nJ'espère que vous n'allez pas vous faire prendre.")
+            #tk.messagebox.showinfo('Triche', message = "Vous avez choisi de tricher.\nJ'espère que vous n'allez pas vous faire prendre.")
             
             if self.action_joueur == 'arbitre' :
                 #voir si la triche fonctionne

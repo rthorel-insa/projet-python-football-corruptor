@@ -17,51 +17,47 @@ class Championnat :
         
         self.calendrier = self.programmation_championnat()
         self.etablir_classement_init()
+        self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"]
         
     def etablir_classement_init(self) :
         for equipe in self.liste_equipes :
             self.classement.append([equipe.nom, 0]) #de la forme [nom equipe, nbr points]
-            
 
-  
   
     def programmation_championnat(self):
         #on définit toutes les journees de championnat à l'avance
         equipes = self.liste_equipes
         calendrier = dict()
-        matchs_journee = dict()
-        
+
+        #phase aller
         for journee in range(1, len(equipes)):
             
-            matchs_journee[f"{journee}"] = dict() #cree un sous dictionnaire pour chaque journee
-            #phase aller
+            calendrier[f"{journee}"] = dict() #cree un sous dictionnaire pour chaque journee
             
             for i in range(5):
-                matchs_journee[f"{journee}"][str(i)] = dict() #cree un sous-sous dictionnaire qui couple les equipes domiciles et extérieures
+                calendrier[f"{journee}"][str(i)] = dict() #cree un sous-sous dictionnaire qui couple les equipes domiciles et extérieures
                 
                 domicile = equipes[i]
                 extérieur = equipes[len(equipes) - i - 1]
-                matchs_journee[f"{journee}"][str(i)]["domicile"] = domicile
-                matchs_journee[f"{journee}"][str(i)]["extérieur"] = extérieur
-                matchs_journee[f"{journee}"][str(i)]["score"] = [0,0]
-                matchs_journee[f"{journee}"][str(i)]["vainqueur"] = 0
-                equipes = [equipes[0]] + [equipes[-1]] + equipes[1:-1]
-        #phase retour
-        
+                calendrier[f"{journee}"][str(i)]["domicile"] = domicile
+                calendrier[f"{journee}"][str(i)]["extérieur"] = extérieur
+                calendrier[f"{journee}"][str(i)]["score"] = [0,0]
+                calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
+                equipes = [equipes[0]] + [equipes[-1]] + equipes[1:-1]   
        
-        
+        #phase retour
         for journee in range(len(equipes), 2 * len(equipes) - 1):
     
-            matchs_journee[f"{journee}"] = dict() #cree un sous dictionnaire pour chaque journee
+            calendrier[f"{journee}"] = dict() #cree un sous dictionnaire pour chaque journee
             
             for i in range(5):
                 
-                matchs_journee[f"{journee}"][str(i)] = dict() #cree un sous-sous dictionnaire qui couple les equipes domiciles et extérieures
+                calendrier[f"{journee}"][str(i)] = dict() #cree un sous-sous dictionnaire qui couple les equipes domiciles et extérieures
                 
-                matchs_journee[f"{journee}"][str(i)]["domicile"] = matchs_journee[f"{journee - (len(equipes) - 1)}"][str(i)]["extérieur"]
-                matchs_journee[f"{journee}"][str(i)]["extérieur"] = matchs_journee[f"{journee - (len(equipes) - 1)}"][str(i)]["domicile"]
-                matchs_journee[f"{journee}"][str(i)]["score"] = [0,0]
-                matchs_journee[f"{journee}"][str(i)]["vainqueur"] = 0
+                calendrier[f"{journee}"][str(i)]["domicile"] = calendrier[f"{journee - (len(equipes) - 1)}"][str(i)]["extérieur"]
+                calendrier[f"{journee}"][str(i)]["extérieur"] = calendrier[f"{journee - (len(equipes) - 1)}"][str(i)]["domicile"]
+                calendrier[f"{journee}"][str(i)]["score"] = [0,0]
+                calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
         return calendrier
     
     def simule_journee_match(self, vainqueur_match_joueur, score_match_joueur):
@@ -94,7 +90,20 @@ class Championnat :
             self.classement.append(equipes.pop(meilleur_reste))
         
         self.journee_championnat += 1
+        
+        adversaire_trouve = False
+        while adversaire_trouve == False:
             
+            for match in self.calendrier[f"{self.journee_championnat}"].items:
+                
+                if match["domicile"] == self.equipe_joueur:
+                    self.adversaire_suivant = match["extérieur"]
+                    adversaire_trouve = True
+                    
+                if match["extérieur"] == self.equipe_joueur:
+                    self.adversaire_suivant = match["domicile"]
+                    adversaire_trouve = True
+        
         
     
                 

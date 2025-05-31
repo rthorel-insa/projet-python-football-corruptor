@@ -185,7 +185,7 @@ class FenetreEquipe(tk.Tk):
         
         txt_classement=""
         for i in range(len(self.controlleur.championnat.classement)):
-            txt_classement += f"   {i} : {self.controlleur.championnat.classement[i][0]}\n        Points : {self.controlleur.championnat.classement[i][1]} \n\n"
+            txt_classement += f"   {i+1} : {self.controlleur.championnat.classement[i][0]}\n        Points : {self.controlleur.championnat.classement[i][1]} \n\n"
             
         
         self.scrolled_classement_ordre = scrolledtext.ScrolledText(self.frame_droite, width=30,font=("Helvetica", 10), bg="lightgrey")

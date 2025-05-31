@@ -232,9 +232,9 @@ class FenetreEquipe(tk.Tk):
         
         # RadioButtons du choix des actions
         self.choix_action = tk.StringVar()
-        self.choix_action.set("None")
+        self.choix_action.set("Non")
 
-        self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 12), variable=self.choix_action, value=None)
+        self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 12), variable=self.choix_action, value= "Non")
         self.radio1.pack(pady=10)
         self.radio2 = tk.Radiobutton(self.root, text="Sponsoring", font=("Helvetica", 12), variable=self.choix_action, value="Sponsoring")
         self.radio2.pack(pady=10)
@@ -265,7 +265,7 @@ class FenetreEquipe(tk.Tk):
         #Doit reuperer le choix d'action
         choix = self.choix_action.get() #choix de l'action (triche, sponso, etc)
         
-        if choix != None :
+        if choix != "Non" :
             
             fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
             fenetre_secondaire.mainloop()

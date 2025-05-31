@@ -268,7 +268,7 @@ class Controlleur :
             tour += 1
         
         #but en or en cas d'égalité
-        if match_joueur["score"][0] == match_joueur["score"][1]
+        if match_joueur["score"][0] == match_joueur["score"][1]:
             gagnant = random.randint(0, 1)
             match_joueur["score"][gagnant] += 1
         
@@ -290,7 +290,6 @@ class Controlleur :
     
 
 
-    """
 
 """   
         

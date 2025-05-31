@@ -77,7 +77,6 @@ class FenetreEquipe(tk.Tk):
         self.controlleur.valeur_selon_diff(nom)
         
         
-        #nom_next_equipe_adverse  = #A COMPLETER
         
         #Recuperation des informations :
         argent = self.controlleur.argent
@@ -85,6 +84,9 @@ class FenetreEquipe(tk.Tk):
         attaque = self.controlleur.attaque_equipe
         defense = self.controlleur.defense_equipe
         niveau_equipe=self.controlleur.niveau_equipe
+        #recuperation du prochain match pour l'affichage des logos :
+        nom_adversaire_suivant  = self.controlleur.championnat.adversaire_suivant
+
         
 
         ##### Suppression des anciens widgets (de la fenetre de depart)
@@ -196,7 +198,7 @@ class FenetreEquipe(tk.Tk):
         
         #######################  Widgets du frame du milieu haut (logos equipes)
         
-        self.label_prochain_match = tk.Label(self.frame_milieu_haut, text="Prochain match : ", font=("Helvetica", 15, "bold"), bg="white")
+        self.label_prochain_match = tk.Label(self.frame_milieu_haut, text=f"Prochain match : {nom_adversaire_suivant} ", font=("Helvetica", 15, "bold"), bg="white")
         self.label_prochain_match.pack(side="top", pady=20, padx=40)
         
         #logo de notre equipe
@@ -207,7 +209,8 @@ class FenetreEquipe(tk.Tk):
         self.label_image.pack(side="left", pady=5, padx=30)
         
         #logo equipe adverse
-        self.image_adverse = Image.open("Images/OM.png")
+        txt_adverse="Images/" + str(nom_adversaire_suivant) + ".png"
+        self.image_adverse = Image.open(txt_adverse)#a remplacer par txt_adverse
         self.image_adverse = self.image_adverse.resize((150, 150))  
         self.photo_adverse = ImageTk.PhotoImage(self.image_adverse)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_adverse, bg="white")

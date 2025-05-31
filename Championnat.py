@@ -17,7 +17,7 @@ class Championnat :
         
         self.calendrier = self.programmation_championnat()
         self.etablir_classement_init()
-        self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"]
+        self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"].nom
         
     def etablir_classement_init(self) :
         for equipe in self.liste_equipes :

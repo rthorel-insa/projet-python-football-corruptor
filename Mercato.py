@@ -34,8 +34,22 @@ class Mercato :
             rd_prenom = rd.randint(0, len(liste_prenoms)-1)
             rd_nom    = rd.randint(0, len(liste_noms)-1)
             prenom_nom = liste_prenoms[rd_prenom] + " " + liste_noms[rd_nom]
-            joueur = Footballer(prenom_nom, rd.randint(0, 100), rd.randint(0, 100))
+            attaque = rd.randint(0,100)
+            if attaque < 20:
+                defense = rd.randint(0,50)
+            elif attaque < 40:
+                defense = rd.randint(20, 70)
+            elif attaque < 60:
+                defense = rd.randint(30, 80)
+            elif attaque < 80:
+                defense = rd.randint(30, 100)
+            else:
+                defense = rd.randint(50, 100)
+            
+            joueur = Footballer(prenom_nom, attaque, defense)
             self.liste_joueurs.append(joueur)
+            
+        self.liste_joueurs = self.tri(self.liste_joueurs, "j")
                 
     def recup_liste_equipes(self):
         while self.test_base_de_donnees() != True:
@@ -45,11 +59,11 @@ class Mercato :
         # Création de l'équipe des joueurs
         attribut = "offensif"
         if self.choix_difficulte == "facile":
-            budget_equipe = 15000000
+            budget_equipe = 800000
         elif self.choix_difficulte == "moyen":
-            budget_equipe = 10000000
+            budget_equipe = 600000
         else:
-            budget_equipe = 500000
+            budget_equipe = 400000
             
         equipe_joueur = Equipe(self.nom_equipe_joueur, budget_equipe, attribut)
         self.liste_equipes.append(equipe_joueur)
@@ -59,6 +73,7 @@ class Mercato :
             for row in csvReader:
                 equipe = Equipe(row[0], int(row[1]), row[2])
                 self.liste_equipes.append(equipe)
+
         
 
     def test_base_de_donnees(self):
@@ -263,15 +278,15 @@ class Mercato :
             valeur += joueur.valeur
         return valeur
         
-"""
-mercato = Mercato(5)
+
+mercato = Mercato(5, "facile", "joueur")
 for equipe in mercato.liste_equipes:
     print(equipe.nom)
     print(equipe.budget)
     for joueur in equipe.dico_equipe.values():
         print(f'{joueur.nom}, attaque : {joueur.attaque}, défense : {joueur.defense}')
     print()
-"""  
+
 
 
 

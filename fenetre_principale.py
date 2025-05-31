@@ -257,7 +257,7 @@ class FenetreEquipe(tk.Tk):
                                    "A droite s'affiche le classement du championnat en cours\nAu centre en haut vous trouverez les logos de votre équipe (a gauche) et celui de votre prochaine equipe adverse (a droite).\n"
                                    "Au centre en bas vous pouvez choisir l'action à effectuer pour le prochain tour.\n"
                                    "Enfin, vous pouvez passer au prochain tour avec le bouton dédié en bas à droite !\n\n"
-                                   "Besoin de plus d'aide ? Appelez Romain Thorel au 07 67 08 87 41 (il sait pas que j'ai mit son numero ici, il sera content de vous répondre :)\n\n"
+                                   "Besoin de plus d'aide ? Appelez Romain Thorel au 07 67 ** ** ** (il sait pas que j'ai mit son numero ici, il sera content de vous répondre :)\n\n et si j'ai vu Nathan, donc allez le voir plutôt lui, il habite en face du ishop 69 ;)"
                                    "\n\nBon jeu !")
         
       

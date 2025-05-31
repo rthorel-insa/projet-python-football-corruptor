@@ -34,6 +34,7 @@ class Controlleur :
     
     def valeur_selon_diff(self, nom_equipe_joueur) : # A COMPLETER
         
+        self.nom_equipe_joueur = nom_equipe_joueur
         if self.difficulte == 'facile' :
             print('a')
             self.argent = 150000 # défini par le niveau de difficulté
@@ -222,7 +223,7 @@ class Controlleur :
         pts_niveau = self.niveau_equipe * 0.1
         pts_argent = (self.argent + self.mercato.valeur_equipe_du_joueur()) * 1e-5
         pts_fame = self.fame * 0.1
-        pts_championnat =  1* 0.7 # A COMPLETER Comment avoir les points de l'équipe
+        pts_championnat =  self.championnat.points[self.nom_equipe_joueur] * 0.7 # A COMPLETER Comment avoir les points de l'équipe
         smm_points = pts_niveau + pts_argent + pts_fame + pts_championnat
         
         # BONUS

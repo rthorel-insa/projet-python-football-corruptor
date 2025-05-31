@@ -47,12 +47,19 @@ class Match:
 
     def simulation_match(self):  #!!!!!sert uniquement pour les match n'incluant pas l'équipe du joueur!!!!!
         nb_tour = 0
-        while nb_tour < 10:
+        while nb_tour < 6:
             self.match.tour()
                 
         if self.score[0] == self.score[1]:
-            vainqueur = random.randint(0, 1)
-            self.score[vainqueur] += 1
+            gagnant = random.randint(0, 1)
+            self.score[gagnant] += 1
+        
+        else:
+            if self.score[0] > self.score[1]:
+                self.vainqueur = self.domicile
+            else:
+                self.vainqueur = self.exterieur
             
-        return self.score
+            
+        return self.score, self.vainqueur
                 

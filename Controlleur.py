@@ -7,6 +7,7 @@ import random as rd
 from Sponsoring import Sponsoring
 from Championnat import Championnat
 import csv
+import Match
 # Ici la définition de la classe
 
 
@@ -244,11 +245,44 @@ class Controlleur :
             writer.writerows(resultats) 
         
         
-
-"""
-    def lance_match(self) : # A COMPLETER
+    def lance_match(self) : # il reste juste à intégrer la triche
     
-    
+        #on cherche d'abord le match exact à simuler pour le joueur dans calendrier
+        match = False
+        while match == False:
+            for numero_match, match in self.championnat[calendrier][f"{self.championnat[journee_championnat]}"].items():
+                
+                if match["domicile"] == self.equipe_joueur:
+                    match_trouve = str(numero_match)
+                    
+                if match["extérieur"] == self.equipe_joueur:
+                    match_trouve = str(numero_match)
+        
+        #on initialise le match du joueur
+        match_joueur = Match.Match(self.championnat[calendrier][f"{self.championnat[journee_championnat]}"][numero_match]["domicile"], self.championnat[calendrier][f"{self.championnat[journee_championnat]}"][numero_match]["extérieur"], self.equipe_joueur)
+        
+        #ici on fait tourner tout le match du joueur (c'est ici qu'il faudra intégrer la simulation de la triche)
+        tour = 1
+        while tour < 6:
+            match_joueur.tour(self.action_joueur)  #!!!! ATTENTION ICI FAUT METTRE LA TRICHE SI Y EN A MAIS JSP OU ELLE EST
+            tour += 1
+        
+        #but en or en cas d'égalité
+        if match_joueur["score"][0] == match_joueur["score"][1]
+            gagnant = random.randint(0, 1)
+            match_joueur["score"][gagnant] += 1
+        
+        #on détermine le vainqueur
+        if match_joueur["score"][0] > match_joueur["score"][1]: 
+            match_joueur["vainqueur"] = match_joueur["domicile"]
+        else:
+            match_joueur["vainqueur"] = match_joueur["extérieur"]
+        
+        #ici on fait tourner tout le championnat
+        self.championnat.simule_journee_match(match_joueur["vainqueur"], match_joueur["score"])
+        
+        
+"""  
     def test_fin_de_partie(self) : # A COMPLETER
     
     def tour_suivant(self):
@@ -258,5 +292,5 @@ class Controlleur :
 
     """
 
-    
+"""   
         

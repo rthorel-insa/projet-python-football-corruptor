@@ -94,7 +94,7 @@ class Championnat :
         adversaire_trouve = False
         while adversaire_trouve == False:
             
-            for match in self.calendrier[f"{self.journee_championnat}"].items:
+            for match in self.calendrier[f"{self.journee_championnat}"].values():
                 
                 if match["domicile"] == self.equipe_joueur:
                     self.adversaire_suivant = match["extérieur"]

@@ -21,7 +21,7 @@ class Controlleur :
         self.gestion_sponsors = Sponsoring()
          # Pour pouvoir l'afficher sur l'interface
         
-        self.action_joueur = None
+        self.action_joueur = "Non"
         self.difficulte = None
         self.argent = None # défini par le niveau de difficulté
         self.fame = None     # défini par le niveau de difficulté

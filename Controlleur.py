@@ -141,6 +141,7 @@ class Controlleur :
         """
         self.liste_joueurs_achat, self.liste_indice_achat = self.mercato.recup_liste_achat()
         # fonction qui ouvre la fenêtre avec les données
+        return self.liste_joueurs_achat
         
     def confirmation_transfert(self, i_choix_joueurs): # A COMPLETER
         """

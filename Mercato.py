@@ -159,16 +159,18 @@ class Mercato :
         else:
             return i_min_att
         
-    def cherche_max(self, liste, profil):
+    def cherche_max(self, dico, profil):
         maxi_def = -float('inf')
         maxi_att = -float('inf')
-        for i in range(len(liste)):
-            if liste[i].defense > maxi_def:
-                maxi_def = liste[i].defense
+        i = 0
+        for joueur in dico.values():
+            if joueur.defense > maxi_def:
+                maxi_def = joueur.defense
                 i_max_def = i
-            if liste[i].attaque > maxi_att:
-                maxi_att = liste[i].attaque
+            if joueur.attaque > maxi_att:
+                maxi_att = joueur.attaque
                 i_max_att = i
+            i += 1
         
         if profil == "défensif":
             return i_max_def
@@ -227,8 +229,8 @@ class Mercato :
         self.l_choix_joueurs = []
         liste_indice = []
         equipe_joueur = self.liste_equipes[0]
-        defense_max = equipe_joueur.cherche_max(equipe_joueur, "défensif")
-        attaque_max = equipe_joueur.cherche_max(equipe_joueur, "offensif")
+        defense_max = self.cherche_max(equipe_joueur.dico_equipe, "défensif")
+        attaque_max = self.cherche_max(equipe_joueur.dico_equipe, "offensif")
         
         i_joueur = 0
         joueur_offensif_trouve = False

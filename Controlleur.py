@@ -135,12 +135,11 @@ class Controlleur :
             a = "a completer"
 
 
-    def donnees_fenetre_achat_joueur(self): # A COMPLETER
+    def donnees_fenetre_achat_joueur(self): 
         """
         récupère les données pour que la fenêtre puisse afficher
         """
         self.liste_joueurs_achat, self.liste_indice_achat = self.mercato.recup_liste_achat()
-        # fonction qui ouvre la fenêtre avec les données
         return self.liste_joueurs_achat
         
     def confirmation_transfert(self, i_choix_joueurs): # A COMPLETER
@@ -152,28 +151,18 @@ class Controlleur :
         if self.liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.budget:
             transfert_accepte = True
         
-        if transfert_accepte:
-            # fonction qui envoie vers une fenêtre (peut-être la même que précedemment) où tu choisis le numéro du joueur avec lequel tu veux échanger
-            a = "a completer"
+        return transfert_accepte
     
-    
-    def remplacement_joueur(self, joueur, i_joueur): # A COMPLETER
+    def remplacement_joueur(self, joueur, i_changement): # A COMPLETER
         """
         Remplace le joueur d'une équipe par celui acheté
         
         Le paramètre joueur est un objet de la classe Footballeur qui correspond à celui acheté
         i_joueur est l'indice du nouveau joueur dans liste_joueurs
-        
-        pb comment avoir i_joueur
 
-        """
-        # fonction qui recup le choix du joueur entre 0 et 4 à échanger dans une variable i_changement
-        i_changement = 0
-        while i_changement != "0" or i_changement != "1" or i_changement != "2" or i_changement != "3" or i_changement != "4":
-            # renvoie la fonction où on demande un numéro
-            
-            self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
-            self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
+        """         
+        self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
+        self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
 
     
     def execute_choix_action(self) : # A COMPLETER

@@ -253,9 +253,15 @@ class Mercato :
             
         return self.l_choix_joueurs, liste_indice
     
-    def transfert(self, i_change, nv_joueur, i_joueur_dans_liste):
-        self.liste_joueurs.append(self.liste_equipes[0][i_change]) # On retire le joueur de notre l'équipe et on l'envoie dans la liste des joueurs libres
-        self.liste_equipes[0].append(nv_joueur) # On met le nouveau joueur dans l'équipe
+    def transfert(self, nv_joueur, nom_joueur_actuel, i_joueur_dans_liste):
+        """
+        je crois nv_joueur est un objet de la classe joueur
+        et nom_joueur_actuel juste le nom
+        i_joueur_dans_liste est l'indice du nouveau joueur dans la liste liste_joueurs
+        """
+        self.liste_joueurs.append(self.liste_equipes[0].dico_equipe[nom_joueur_actuel]) # On retire le joueur de notre l'équipe et on l'envoie dans la liste des joueurs libres
+        del self.liste_equipes[0].dico_equipe[nom_joueur_actuel]
+        self.liste_equipes[0].dico_equipe[nv_joueur.nom] = nv_joueur # On met le nouveau joueur dans l'équipe
         self.liste_joueurs.pop(i_joueur_dans_liste) # On retire le nouveau joueur de la liste des joueurs libres
         
         return self.liste_equipes[0]

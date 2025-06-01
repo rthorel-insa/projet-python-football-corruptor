@@ -148,20 +148,20 @@ class Controlleur :
         """
         transfert_accepte = False        
 
-        if self.liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.budget:
+        if self.liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.argent:
             transfert_accepte = True
         
         return transfert_accepte
     
-    def remplacement_joueur(self, joueur, i_changement): # A COMPLETER
+    def remplacement_joueur(self, nv_joueur, nom_joueur_actuel, i_joueur_dans_liste_achat): # A COMPLETER
         """
         Remplace le joueur d'une équipe par celui acheté
         
         Le paramètre joueur est un objet de la classe Footballeur qui correspond à celui acheté
-        i_joueur est l'indice du nouveau joueur dans liste_joueurs
+        
 
         """         
-        self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
+        self.equipe_joueur = self.mercato.transfert(nv_joueur, nom_joueur_actuel, self.liste_indice_achat[i_joueur_dans_liste_achat])
         self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
 
     
@@ -195,9 +195,7 @@ class Controlleur :
             if self.action_joueur == 'blessure' :
                 #baisser les perfs d'un joueur
                 print('Modif de triche a faire')
-                
-        if self.action_joueur == 'achat joueur' :
-            self.confirmation_transfert()
+            
             
         if self.action_joueur == "Non" :
             print("lancer le prochain match sans changer quoi que ce soit")
@@ -236,6 +234,18 @@ class Controlleur :
             writer = csv.writer(f)
             writer.writerows(resultats) 
         
+    def get_liste_attrib_eq(self):
+        nom_joueurs = []
+        att_joueurs = []
+        def_joueurs = []
+        val_joueurs = []
+        for joueur in self.equipe_joueur.dico_equipe.values():
+            nom_joueurs.append(joueur.nom)
+            att_joueurs.append(joueur.attaque)
+            def_joueurs.append(joueur.defense)
+            val_joueurs.append(joueur.valeur)
+        
+        return nom_joueurs, att_joueurs, def_joueurs, val_joueurs
         
     def lance_match(self) : # il reste juste à intégrer la triche
     

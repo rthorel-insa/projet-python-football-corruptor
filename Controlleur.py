@@ -139,16 +139,16 @@ class Controlleur :
         """
         récupère les données pour que la fenêtre puisse afficher
         """
-        liste_joueurs_achat, self.liste_indice_achat = self.mercato.recup_liste_achat()
+        self.liste_joueurs_achat, self.liste_indice_achat = self.mercato.recup_liste_achat()
         # fonction qui ouvre la fenêtre avec les données
         
-    def confirmation_transfert(self): # A COMPLETER
+    def confirmation_transfert(self, i_choix_joueurs): # A COMPLETER
         """
         vérifie si le transfert est possible
         """
         transfert_accepte = False        
-        #recup un choix entre 1, 2 ou 3 dans i_choix_joueurs
-        if liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.budget:
+
+        if self.liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.budget:
             transfert_accepte = True
         
         if transfert_accepte:

@@ -85,7 +85,7 @@ class FenetreEquipe(tk.Tk):
         defense = self.controlleur.defense_equipe
         niveau_equipe=self.controlleur.niveau_equipe
         #recuperation du prochain match pour l'affichage des logos :
-        nom_adversaire_suivant  = self.controlleur.championnat.adversaire_suivant
+        nom_adversaire_suivant  = self.controlleur.championnat.adversaire_suivant.nom
 
         
 
@@ -208,7 +208,7 @@ class FenetreEquipe(tk.Tk):
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_equipe)
         self.label_image.pack(side="left", pady=5, padx=30)
         
-        #logo equipe adverse
+        #logo equipe adverse 
         txt_adverse="Images/" + str(nom_adversaire_suivant) + ".png"
         self.image_adverse = Image.open(txt_adverse)
         self.image_adverse = self.image_adverse.resize((150, 150))  

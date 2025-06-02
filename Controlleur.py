@@ -36,14 +36,14 @@ class Controlleur :
         
         self.nom_equipe_joueur = nom_equipe_joueur
         if self.difficulte == 'facile' :
-            print('a')
+            #print('a')
             self.argent = 150000 # défini par le niveau de difficulté
             self.fame = 50
             self.mercato = Mercato(5, self.difficulte, nom_equipe_joueur)
             self.equipe_joueur = self.mercato.liste_equipes[0]
             self.championnat = Championnat(self.mercato.liste_equipes, self.mercato.liste_equipes[0])
             self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
-            print(self.championnat.classement)
+            #print(self.championnat.classement)
         
         if self.difficulte == 'moyen' :
             self.argent = 100000 # défini par le niveau de difficulté
@@ -171,7 +171,6 @@ class Controlleur :
             #tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
             
             if self.action_joueur == 'Grosse marque' :
-                print('grosse marque')
                 self.confirmation_sponsors(0)
             
             if self.action_joueur == 'Moyenne marque' :
@@ -180,25 +179,7 @@ class Controlleur :
             if self.action_joueur == 'Petite marque' :
                 self.confirmation_sponsors(2)
                 
-        
-        if self.action_joueur == ('arbitre' or 'sabotage' or 'blessure') :
-            #tk.messagebox.showinfo('Triche', message = "Vous avez choisi de tricher.\nJ'espère que vous n'allez pas vous faire prendre.")
-            
-            if self.action_joueur == 'arbitre' :
-                #voir si la triche fonctionne
-                print('Modif de triche a faire')
-            
-            if self.action_joueur == 'sabotage' :
-                #baisser les perfs de toute l'équipe
-                print('Modif de triche a faire')
-            
-            if self.action_joueur == 'blessure' :
-                #baisser les perfs d'un joueur
-                print('Modif de triche a faire')
-            
-            
-        if self.action_joueur == "Non" :
-            print("lancer le prochain match sans changer quoi que ce soit")
+        self.lance_match()
             
       
     def test_fin_de_partie(self):
@@ -251,23 +232,27 @@ class Controlleur :
     def lance_match(self) : # il reste juste à intégrer la triche
     
         #on cherche d'abord le match exact à simuler pour le joueur dans calendrier
-        match = False
-        while match == False:
+        n_match_joueur = False
+        while n_match_joueur == False:
             for numero_match, match in self.championnat.calendrier[f"{self.championnat.journee_championnat}"].items():
                 
                 if match["domicile"] == self.equipe_joueur:
-                    match = str(numero_match)
+                    n_match_joueur = str(numero_match)
                     
-                if match["extérieur"] == self.equipe_joueur:
-                    match = str(numero_match)
-        
+                elif match["extérieur"] == self.equipe_joueur:
+                    n_match_joueur = str(numero_match)
+           
         #on initialise le match du joueur
-        match_joueur = Match.Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][match]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][match]["extérieur"], self.equipe_joueur)
+        match_joueur = Match.Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
         
         #ici on fait tourner tout le match du joueur (c'est ici qu'il faudra intégrer la simulation de la triche)
         tour = 1
         while tour < 6:
-            match_joueur.tour(self.action_joueur)  #!!!! ATTENTION ICI FAUT METTRE LA TRICHE SI Y EN A MAIS JSP OU ELLE EST
+            match_joueur.tour(self.action_joueur, tour)
+            
+            #Ici il faut gere la nouvelle fenetre match qui se mettra à jour apres chaque maj du match du joueur, je vois comment faire
+            #Je vais m'en charger ce soir je pense (Ganjamaz)
+            
             tour += 1
 """        
         #but en or en cas d'égalité

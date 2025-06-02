@@ -13,7 +13,7 @@ class Match:
         domicile.calcul_perf()
         exterieur.calcul_perf()
         
-    def tour(self, action_joueur, nb_tour):
+    def tour(self, action_joueur, tour):
         
         perf_att_domicile = calcul_perf_aleatoires(self.domicile.perf_attaque, self.domicile.s_attaque, self.liste_joueurs_domicile) 
         perf_def_domicile = calcul_perf_aleatoires(self.domicile.perf_defense, self.domicile.s_defense, self.liste_joueurs_domicile) 
@@ -21,7 +21,7 @@ class Match:
         perf_att_exterieur = calcul_perf_aleatoires(self.exterieur.perf_attaque, self.exterieur.s_attaque, self.liste_joueurs_exterieur) 
         perf_def_exterieur = calcul_perf_aleatoires(self.exterieur.perf_defense, self.exterieur.s_defense, self.liste_joueurs_exterieur) 
         
-        if nb_tour == 0 : # Tout ça ne doit se faire qu'une fois, au premier tour
+        if tour == 1 : # Tout ça ne doit se faire qu'une fois, au premier tour
             if self.domicile == self.equipe_joueur:
                 if action_joueur == "arbitre":
                     self.score[0] += 1

@@ -17,7 +17,9 @@ class Championnat :
         
         self.calendrier = self.programmation_championnat()
         self.etablir_classement_init()
-        self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"].nom
+        self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"] #C'est mieux d'avoir l'objet
+        #self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"].nom
+        
         
     def etablir_classement_init(self) :
         for equipe in self.liste_equipes :
@@ -97,11 +99,11 @@ class Championnat :
             for match in self.calendrier[f"{self.journee_championnat}"].values():
                 
                 if match["domicile"] == self.equipe_joueur:
-                    self.adversaire_suivant = match["extérieur"]
+                    self.adversaire_suivant.nom = match["extérieur"]
                     adversaire_trouve = True
                     
                 if match["extérieur"] == self.equipe_joueur:
-                    self.adversaire_suivant = match["domicile"]
+                    self.adversaire_suivant.nom = match["domicile"]
                     adversaire_trouve = True
         
         

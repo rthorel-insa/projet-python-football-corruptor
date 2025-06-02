@@ -8,8 +8,10 @@ def calcul_perf_aleatoires(perf_moy, ecart_type, liste_joueur) :
     
     performances = np.random.normal(loc = perf_moy, scale = ecart_type, size=len(liste_joueur))
 
-    return performances    
+    return performances.mean()    
 
+
+"""
 # Liste des joueurs
 liste_joueur = ["Mbappé", "Messi", "Ronaldo", "Haaland", "De Bruyne"]
 
@@ -21,7 +23,8 @@ ecart_type = 10 #ecart type sigma
 
 performances = calcul_perf_aleatoires(perf_moy, ecart_type, liste_joueur)
 
+
 # Affichage arrondi des résultats
 for joueur, perf in zip(liste_joueur, performances):
     print(f"{joueur} : {round(perf, 2)} / 100")
-
+"""

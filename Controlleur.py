@@ -199,6 +199,7 @@ class Controlleur :
             
         if self.action_joueur == "Non" :
             print("lancer le prochain match sans changer quoi que ce soit")
+            
       
     def test_fin_de_partie(self):
         fin = False

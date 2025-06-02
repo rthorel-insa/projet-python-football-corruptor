@@ -248,17 +248,15 @@ class Controlleur :
         
         #ici on fait tourner tout le match du joueur (c'est ici qu'il faudra intégrer la simulation de la triche)
         
-        print('le match va se lancer et la fenetre doit s_ouvrir (lance_match controlleur)')
         
         fenetre_match = Fenetre_match(match_joueur, self) #on donne le controlleur à la fenetre
         #fenetre_match.mainloop()
         
         
     def simuler_les_matchs(self, nom_vainqueur, score) :
+        
         self.championnat.simule_journee_match(nom_vainqueur, score)
-            
-            #Ici il faut gere la nouvelle fenetre match qui se mettra à jour apres chaque maj du match du joueur, je vois comment faire
-            #Je vais m'en charger ce soir je pense (Ganjamaz)
+        #self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
             
             
 """        

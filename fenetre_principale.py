@@ -69,6 +69,8 @@ class FenetreEquipe(tk.Tk):
         """ recupere les choix de l'utilisateur quant au nom et au niveau et modifie la fenetre en supprimant
         les anciens widgets et ajoutant des nouveaux widgets de l'interface de jeu"""
         
+        print('lancer la vue')
+        
         ##### Récupération des choix de l'utilisateur
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
@@ -251,6 +253,8 @@ class FenetreEquipe(tk.Tk):
         self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
     
         
+        self.controlleur.championnat.afficher_match_journee()
+    
     def aide(self, event):
         tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la fenetre principale de FOOTBALL CORRUPTOR !\n\n"
                                    "A gauche vous avez vos variables de jeu (argent, popularité, niveaux).\n"
@@ -270,8 +274,8 @@ class FenetreEquipe(tk.Tk):
             fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
             fenetre_secondaire.mainloop()
         
-
-        self.controlleur.execute_choix_action()
+        else :
+            self.controlleur.execute_choix_action()
         
       
  

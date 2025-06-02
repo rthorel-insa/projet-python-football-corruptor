@@ -13,7 +13,10 @@ class Championnat :
     
         #on initialise les points de toutes les équipes à 0
         for i in range(len(liste_equipes)):
-            self.points[liste_equipes[i]] = 0
+            self.points[liste_equipes[i].nom] = 0
+        
+            print(self.liste_equipes[i].nom)
+        print()
         
         self.calendrier = self.programmation_championnat()
         self.etablir_classement_init()
@@ -45,7 +48,11 @@ class Championnat :
                 calendrier[f"{journee}"][str(i)]["extérieur"] = extérieur
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
-                equipes = [equipes[0]] + [equipes[-1]] + equipes[1:-1]   
+                equipes = [equipes[0]] + [equipes[-1]] + equipes[1:-1]
+                
+                if journee == 2 :
+                    print(f"{calendrier[str(journee)][str(i)]['domicile'].nom} et {calendrier[str(journee)][str(i)]['extérieur'].nom}")
+                    print()
        
         #phase retour
         for journee in range(len(equipes), 2 * len(equipes) - 1):
@@ -60,38 +67,48 @@ class Championnat :
                 calendrier[f"{journee}"][str(i)]["extérieur"] = calendrier[f"{journee - (len(equipes) - 1)}"][str(i)]["domicile"]
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
+                
+                #print(f"{calendrier[str(journee)][str(i)]['domicile'].nom} et {calendrier[str(journee)][str(i)]['extérieur'].nom}")
+                #print()
+                
+                
         return calendrier
     
     def simule_journee_match(self, vainqueur_match_joueur, score_match_joueur):
         self.classement = list()
         max_points = 0
         equipes = self.liste_equipes
-        print('on est laaaaa (simule journe dans championnat)')
         
         for i in range(5):
+            
             domicile = self.calendrier[f"{self.journee_championnat}"][str(i)]["domicile"]
             exterieur = self.calendrier[f"{self.journee_championnat}"][str(i)]["extérieur"]
             
             #on ne simule que les matchs dans lesquels le joueur n'intervient pas 
             if domicile != self.equipe_joueur and exterieur != self.equipe_joueur:
+                
                 match_rdm = Match(domicile, exterieur, self.equipe_joueur)
                 
                 self.calendrier[f"{self.journee_championnat}"][str(i)]["score"], self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"]  = match_rdm.simulation_match()
-                self.points[self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"]] += 3
+                
+                nom_vainqueur = self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"].nom
+                print(f'le vainqueur est {nom_vainqueur}')
+                
+                self.points[nom_vainqueur] += 3
+            
                 
             #on intègre les résultats du match du joueur
             else:
                 self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"] = vainqueur_match_joueur
-                
-                if vainqueur_match_joueur in self.points.keys() :
-                    self.points[vainqueur_match_joueur] += 3
-                else :
-                    self.points[vainqueur_match_joueur] = 3
+
+                self.points[vainqueur_match_joueur] += 3
+            
          
         while len(equipes) > 1:
+            
             meilleur_reste = 0
-            for i in range(equipes):
-                if self.points[equipes[i]] > max_points:
+            for i in range(len(equipes)):
+                if self.points[equipes[i].nom] > max_points:
                     meilleur_reste = i
             self.classement.append(equipes.pop(meilleur_reste))
         
@@ -109,7 +126,12 @@ class Championnat :
                 if match["extérieur"] == self.equipe_joueur:
                     self.adversaire_suivant.nom = match["domicile"]
                     adversaire_trouve = True
+        print('simulation de journée terminée')
+        print(self.points)
         
+    def afficher_match_journee(self) :
+        for numero_match in range(len(self.calendrier[str(self.journee_championnat)])) :
+            print(f"{numero_match} : dom => {self.calendrier[str(self.journee_championnat)][str(numero_match)]['domicile'].nom} ; ext => {self.calendrier[str(self.journee_championnat)][str(numero_match)]['extérieur'].nom} ")
         
     
                 

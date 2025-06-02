@@ -33,7 +33,7 @@ class Match:
                 if action_joueur == "blessure":
                     perf_def_exterieur -= 20
                     
-            else:
+            elif self.exterieur == self.equipe_joueur :
                 if action_joueur == "arbitre":
                     self.score[1] += 1
                 if action_joueur == "sabotage":
@@ -52,19 +52,25 @@ class Match:
 
     def simulation_match(self):  #!!!!!sert uniquement pour les match n'incluant pas l'équipe du joueur!!!!!
         nb_tour = 0
+    
         while nb_tour < 6:
-            self.tour("pas d_aciton")
-                
+            self.tour("pas d action")
+            nb_tour += 1
+            
         if self.score[0] == self.score[1]:
             gagnant = random.randint(0, 1)
             self.score[gagnant] += 1
+            
+            if gagnant :
+                self.vainqueur = self.exterieur
+            else :
+                self.vainqueur = self.domicile
         
         else:
             if self.score[0] > self.score[1]:
                 self.vainqueur = self.domicile
             else:
                 self.vainqueur = self.exterieur
-            
             
         return self.score, self.vainqueur
                 

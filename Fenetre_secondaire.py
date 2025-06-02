@@ -318,6 +318,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.controlleur.action_joueur = self.choix.get() #permet de donner au controlleur le résultat du choix
         
         self.destroy()
+        self.controlleur.execute_choix_action()
     
     def retour(self, event) :
         for widget in self.winfo_children() :

@@ -66,7 +66,7 @@ class Championnat :
         self.classement = list()
         max_points = 0
         equipes = self.liste_equipes
-        
+        print('on est laaaaa (simule journe dans championnat)')
         
         for i in range(5):
             domicile = self.calendrier[f"{self.journee_championnat}"][str(i)]["domicile"]
@@ -76,13 +76,17 @@ class Championnat :
             if domicile != self.equipe_joueur and exterieur != self.equipe_joueur:
                 match_rdm = Match(domicile, exterieur, self.equipe_joueur)
                 
-                self.calendrier[f"{self.journee_championnat}"][str(i)]["score"], self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"]  = match_rdm.simulation_match(domicile, exterieur)
+                self.calendrier[f"{self.journee_championnat}"][str(i)]["score"], self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"]  = match_rdm.simulation_match()
                 self.points[self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"]] += 3
                 
             #on intègre les résultats du match du joueur
             else:
                 self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"] = vainqueur_match_joueur
-                self.points[vainqueur_match_joueur] += 3
+                
+                if vainqueur_match_joueur in self.points.keys() :
+                    self.points[vainqueur_match_joueur] += 3
+                else :
+                    self.points[vainqueur_match_joueur] = 3
          
         while len(equipes) > 1:
             meilleur_reste = 0

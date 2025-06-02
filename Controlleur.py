@@ -8,6 +8,7 @@ from Sponsoring import Sponsoring
 from Championnat import Championnat
 import csv
 import Match
+from Fenetre_match import Fenetre_match
 # Ici la définition de la classe
 
 
@@ -246,14 +247,20 @@ class Controlleur :
         match_joueur = Match.Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
         
         #ici on fait tourner tout le match du joueur (c'est ici qu'il faudra intégrer la simulation de la triche)
-        tour = 1
-        while tour < 6:
-            match_joueur.tour(self.action_joueur, tour)
+        
+        print('le match va se lancer et la fenetre doit s_ouvrir (lance_match controlleur)')
+        
+        fenetre_match = Fenetre_match(match_joueur, self) #on donne le controlleur à la fenetre
+        #fenetre_match.mainloop()
+        
+        
+    def simuler_les_matchs(self, nom_vainqueur, score) :
+        self.championnat.simule_journee_match(nom_vainqueur, score)
             
             #Ici il faut gere la nouvelle fenetre match qui se mettra à jour apres chaque maj du match du joueur, je vois comment faire
             #Je vais m'en charger ce soir je pense (Ganjamaz)
             
-            tour += 1
+            
 """        
         #but en or en cas d'égalité
         if match_joueur["score"][0] == match_joueur["score"][1]:

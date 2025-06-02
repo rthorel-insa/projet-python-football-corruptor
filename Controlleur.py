@@ -21,7 +21,7 @@ class Controlleur :
         self.gestion_sponsors = Sponsoring()
          # Pour pouvoir l'afficher sur l'interface
         
-        self.action_joueur = None
+        self.action_joueur = "Non"
         self.difficulte = None
         self.argent = None # défini par le niveau de difficulté
         self.fame = None     # défini par le niveau de difficulté
@@ -34,6 +34,7 @@ class Controlleur :
     
     def valeur_selon_diff(self, nom_equipe_joueur) : # A COMPLETER
         
+        self.nom_equipe_joueur = nom_equipe_joueur
         if self.difficulte == 'facile' :
             print('a')
             self.argent = 150000 # défini par le niveau de difficulté
@@ -134,52 +135,43 @@ class Controlleur :
             a = "a completer"
 
 
-    def donnees_fenetre_achat_joueur(self): # A COMPLETER
+    def donnees_fenetre_achat_joueur(self): 
         """
         récupère les données pour que la fenêtre puisse afficher
         """
-        liste_joueurs_achat, self.liste_indice_achat = self.mercato.recup_liste_achat()
-        # fonction qui ouvre la fenêtre avec les données
+        self.liste_joueurs_achat, self.liste_indice_achat = self.mercato.recup_liste_achat()
+        return self.liste_joueurs_achat
         
-    def confirmation_transfert(self): # A COMPLETER
+    def confirmation_transfert(self, i_choix_joueurs): # A COMPLETER
         """
         vérifie si le transfert est possible
         """
         transfert_accepte = False        
-        #recup un choix entre 1, 2 ou 3 dans i_choix_joueurs
-        if liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.budget:
+
+        if self.liste_joueurs_achat[int(i_choix_joueurs)].valeur < self.argent:
             transfert_accepte = True
         
-        if transfert_accepte:
-            # fonction qui envoie vers une fenêtre (peut-être la même que précedemment) où tu choisis le numéro du joueur avec lequel tu veux échanger
-            a = "a completer"
+        return transfert_accepte
     
-    
-    def remplacement_joueur(self, joueur, i_joueur): # A COMPLETER
+    def remplacement_joueur(self, nv_joueur, nom_joueur_actuel, i_joueur_dans_liste_achat): # A COMPLETER
         """
         Remplace le joueur d'une équipe par celui acheté
         
         Le paramètre joueur est un objet de la classe Footballeur qui correspond à celui acheté
-        i_joueur est l'indice du nouveau joueur dans liste_joueurs
         
-        pb comment avoir i_joueur
 
-        """
-        # fonction qui recup le choix du joueur entre 0 et 4 à échanger dans une variable i_changement
-        i_changement = 0
-        while i_changement != "0" or i_changement != "1" or i_changement != "2" or i_changement != "3" or i_changement != "4":
-            # renvoie la fonction où on demande un numéro
-            
-            self.equipe_joueur = self.mercato.transfert(int(i_changement), joueur, self.liste_indice_achat[int(i_changement)])
-            self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
+        """         
+        self.equipe_joueur = self.mercato.transfert(nv_joueur, nom_joueur_actuel, self.liste_indice_achat[i_joueur_dans_liste_achat])
+        self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
 
     
     def execute_choix_action(self) : # A COMPLETER
         
         if self.action_joueur == ('Grosse marque' or 'Moyenne marque' or 'Petite marque') :
-            tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
+            #tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
             
             if self.action_joueur == 'Grosse marque' :
+                print('grosse marque')
                 self.confirmation_sponsors(0)
             
             if self.action_joueur == 'Moyenne marque' :
@@ -190,7 +182,7 @@ class Controlleur :
                 
         
         if self.action_joueur == ('arbitre' or 'sabotage' or 'blessure') :
-            tk.messagebox.showinfo('Triche', message = "Vous avez choisi de tricher.\nJ'espère que vous n'allez pas vous faire prendre.")
+            #tk.messagebox.showinfo('Triche', message = "Vous avez choisi de tricher.\nJ'espère que vous n'allez pas vous faire prendre.")
             
             if self.action_joueur == 'arbitre' :
                 #voir si la triche fonctionne
@@ -203,12 +195,10 @@ class Controlleur :
             if self.action_joueur == 'blessure' :
                 #baisser les perfs d'un joueur
                 print('Modif de triche a faire')
-                
-        if self.action_joueur == 'achat joueur' :
-            self.confirmation_transfert()
             
-        if self.action_joueur == None :
-            print("lancer le prochain mathc sans changer quoi que ce soit")
+            
+        if self.action_joueur == "Non" :
+            print("lancer le prochain match sans changer quoi que ce soit")
       
     def test_fin_de_partie(self):
         fin = False
@@ -221,7 +211,7 @@ class Controlleur :
         pts_niveau = self.niveau_equipe * 0.1
         pts_argent = (self.argent + self.mercato.valeur_equipe_du_joueur()) * 1e-5
         pts_fame = self.fame * 0.1
-        pts_championnat =  1* 0.7 # A COMPLETER Comment avoir les points de l'équipe
+        pts_championnat =  self.championnat.points[self.nom_equipe_joueur] * 0.7 # A COMPLETER Comment avoir les points de l'équipe
         smm_points = pts_niveau + pts_argent + pts_fame + pts_championnat
         
         # BONUS
@@ -244,6 +234,18 @@ class Controlleur :
             writer = csv.writer(f)
             writer.writerows(resultats) 
         
+    def get_liste_attrib_eq(self):
+        nom_joueurs = []
+        att_joueurs = []
+        def_joueurs = []
+        val_joueurs = []
+        for joueur in self.equipe_joueur.dico_equipe.values():
+            nom_joueurs.append(joueur.nom)
+            att_joueurs.append(joueur.attaque)
+            def_joueurs.append(joueur.defense)
+            val_joueurs.append(joueur.valeur)
+        
+        return nom_joueurs, att_joueurs, def_joueurs, val_joueurs
         
     def lance_match(self) : # il reste juste à intégrer la triche
     
@@ -266,7 +268,7 @@ class Controlleur :
         while tour < 6:
             match_joueur.tour(self.action_joueur)  #!!!! ATTENTION ICI FAUT METTRE LA TRICHE SI Y EN A MAIS JSP OU ELLE EST
             tour += 1
-        
+"""        
         #but en or en cas d'égalité
         if match_joueur["score"][0] == match_joueur["score"][1]:
 <<<<<<< HEAD
@@ -285,14 +287,14 @@ class Controlleur :
         #ici on fait tourner tout le championnat
         self.championnat.simule_journee_match(match_joueur["vainqueur"], match_joueur["score"])
         
-        
+"""      
 """  
     def test_fin_de_partie(self) : # A COMPLETER
     
     def tour_suivant(self):
         self.tours += 1
     
-
+"""
 
 
    

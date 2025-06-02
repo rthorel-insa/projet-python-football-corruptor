@@ -34,8 +34,22 @@ class Mercato :
             rd_prenom = rd.randint(0, len(liste_prenoms)-1)
             rd_nom    = rd.randint(0, len(liste_noms)-1)
             prenom_nom = liste_prenoms[rd_prenom] + " " + liste_noms[rd_nom]
-            joueur = Footballer(prenom_nom, rd.randint(0, 100), rd.randint(0, 100))
+            attaque = rd.randint(0,100)
+            if attaque < 20:
+                defense = rd.randint(0,50)
+            elif attaque < 40:
+                defense = rd.randint(20, 70)
+            elif attaque < 60:
+                defense = rd.randint(30, 80)
+            elif attaque < 80:
+                defense = rd.randint(30, 100)
+            else:
+                defense = rd.randint(50, 100)
+            
+            joueur = Footballer(prenom_nom, attaque, defense)
             self.liste_joueurs.append(joueur)
+            
+        self.liste_joueurs = self.tri(self.liste_joueurs, "j")
                 
     def recup_liste_equipes(self):
         while self.test_base_de_donnees() != True:
@@ -45,11 +59,11 @@ class Mercato :
         # Création de l'équipe des joueurs
         attribut = "offensif"
         if self.choix_difficulte == "facile":
-            budget_equipe = 15000000
+            budget_equipe = 800000
         elif self.choix_difficulte == "moyen":
-            budget_equipe = 10000000
+            budget_equipe = 600000
         else:
-            budget_equipe = 500000
+            budget_equipe = 400000
             
         equipe_joueur = Equipe(self.nom_equipe_joueur, budget_equipe, attribut)
         self.liste_equipes.append(equipe_joueur)
@@ -59,6 +73,7 @@ class Mercato :
             for row in csvReader:
                 equipe = Equipe(row[0], int(row[1]), row[2])
                 self.liste_equipes.append(equipe)
+
         
 
     def test_base_de_donnees(self):
@@ -144,16 +159,18 @@ class Mercato :
         else:
             return i_min_att
         
-    def cherche_max(self, liste, profil):
+    def cherche_max(self, dico, profil):
         maxi_def = -float('inf')
         maxi_att = -float('inf')
-        for i in range(len(liste)):
-            if liste[i].defense > maxi_def:
-                maxi_def = liste[i].defense
+        i = 0
+        for joueur in dico.values():
+            if joueur.defense > maxi_def:
+                maxi_def = joueur.defense
                 i_max_def = i
-            if liste[i].attaque > maxi_att:
-                maxi_att = liste[i].attaque
+            if joueur.attaque > maxi_att:
+                maxi_att = joueur.attaque
                 i_max_att = i
+            i += 1
         
         if profil == "défensif":
             return i_max_def
@@ -212,8 +229,8 @@ class Mercato :
         self.l_choix_joueurs = []
         liste_indice = []
         equipe_joueur = self.liste_equipes[0]
-        defense_max = equipe_joueur.cherche_max(equipe_joueur, "défensif")
-        attaque_max = equipe_joueur.cherche_max(equipe_joueur, "offensif")
+        defense_max = self.cherche_max(equipe_joueur.dico_equipe, "défensif")
+        attaque_max = self.cherche_max(equipe_joueur.dico_equipe, "offensif")
         
         i_joueur = 0
         joueur_offensif_trouve = False
@@ -236,9 +253,15 @@ class Mercato :
             
         return self.l_choix_joueurs, liste_indice
     
-    def transfert(self, i_change, nv_joueur, i_joueur_dans_liste):
-        self.liste_joueurs.append(self.liste_equipes[0][i_change]) # On retire le joueur de notre l'équipe et on l'envoie dans la liste des joueurs libres
-        self.liste_equipes[0].append(nv_joueur) # On met le nouveau joueur dans l'équipe
+    def transfert(self, nv_joueur, nom_joueur_actuel, i_joueur_dans_liste):
+        """
+        je crois nv_joueur est un objet de la classe joueur
+        et nom_joueur_actuel juste le nom
+        i_joueur_dans_liste est l'indice du nouveau joueur dans la liste liste_joueurs
+        """
+        self.liste_joueurs.append(self.liste_equipes[0].dico_equipe[nom_joueur_actuel]) # On retire le joueur de notre l'équipe et on l'envoie dans la liste des joueurs libres
+        del self.liste_equipes[0].dico_equipe[nom_joueur_actuel]
+        self.liste_equipes[0].dico_equipe[nv_joueur.nom] = nv_joueur # On met le nouveau joueur dans l'équipe
         self.liste_joueurs.pop(i_joueur_dans_liste) # On retire le nouveau joueur de la liste des joueurs libres
         
         return self.liste_equipes[0]
@@ -263,15 +286,15 @@ class Mercato :
             valeur += joueur.valeur
         return valeur
         
-"""
-mercato = Mercato(5)
+
+mercato = Mercato(5, "facile", "joueur")
 for equipe in mercato.liste_equipes:
     print(equipe.nom)
     print(equipe.budget)
     for joueur in equipe.dico_equipe.values():
         print(f'{joueur.nom}, attaque : {joueur.attaque}, défense : {joueur.defense}')
     print()
-"""  
+
 
 
 

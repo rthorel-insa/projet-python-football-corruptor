@@ -15,19 +15,3 @@ if __name__ == "__main__":
     
     root.mainloop()
     
-#%%
-matchs_journee = dict()
-journee = 1
-i = 0
-domicile = 'chien'
-journee_str = str(journee)
-i_str = str(i)
-
-print(journee_str)
-
-type(f'{journee}')
-
-
-matchs_journee["1"]["0"]["domicile"] = domicile
-
-#print(matchs_journee)

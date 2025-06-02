@@ -210,7 +210,7 @@ class FenetreEquipe(tk.Tk):
         
         #logo equipe adverse
         txt_adverse="Images/" + str(nom_adversaire_suivant) + ".png"
-        self.image_adverse = Image.open(txt_adverse)#a remplacer par txt_adverse
+        self.image_adverse = Image.open(txt_adverse)
         self.image_adverse = self.image_adverse.resize((150, 150))  
         self.photo_adverse = ImageTk.PhotoImage(self.image_adverse)
         self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_adverse, bg="white")
@@ -234,7 +234,7 @@ class FenetreEquipe(tk.Tk):
         self.choix_action = tk.StringVar()
         self.choix_action.set("Non")
 
-        self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 12), variable=self.choix_action, value=None)
+        self.radio1 = tk.Radiobutton(self.root, text="Pas d'action", font=("Helvetica", 12), variable=self.choix_action, value= "Non")
         self.radio1.pack(pady=10)
         self.radio2 = tk.Radiobutton(self.root, text="Sponsoring", font=("Helvetica", 12), variable=self.choix_action, value="Sponsoring")
         self.radio2.pack(pady=10)
@@ -257,7 +257,7 @@ class FenetreEquipe(tk.Tk):
                                    "A droite s'affiche le classement du championnat en cours\nAu centre en haut vous trouverez les logos de votre équipe (a gauche) et celui de votre prochaine equipe adverse (a droite).\n"
                                    "Au centre en bas vous pouvez choisir l'action à effectuer pour le prochain tour.\n"
                                    "Enfin, vous pouvez passer au prochain tour avec le bouton dédié en bas à droite !\n\n"
-                                   "Besoin de plus d'aide ? Appelez Romain Thorel au 07 67 08 87 41 (il sait pas que j'ai mit son numero ici, il sera content de vous répondre :)\n\n"
+                                   "Besoin de plus d'aide ? Appelez Romain Thorel au 07 67 ** ** ** (il sait pas que j'ai mit son numero ici, il sera content de vous répondre :)\n\n et si j'ai vu Nathan, donc allez le voir plutôt lui, il habite en face du ishop 69 ;)"
                                    "\n\nBon jeu !")
         
       
@@ -265,7 +265,7 @@ class FenetreEquipe(tk.Tk):
         #Doit reuperer le choix d'action
         choix = self.choix_action.get() #choix de l'action (triche, sponso, etc)
         
-        if choix != None :
+        if choix != "Non" :
             
             fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
             fenetre_secondaire.mainloop()

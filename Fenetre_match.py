@@ -19,11 +19,11 @@ class Fenetre_match(tk.Toplevel):
         self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
         self.frame_haut.pack(side="top", fill="x")
         #Frame separation haut
-        self.frame_separation_haut = tk.Frame(self.root, bg="black", height=5)
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
         self.frame_separation_haut.pack(side="top", fill="x")
         
         #Titre page
-        self.label_nom = tk.Label(self.framz_haut, text="Football Corruptor", font=("Georgia", 23, "bold"),bg="lightblue")
+        self.label_nom = tk.Label(self.frame_haut, text="Football Corruptor", font=("Georgia", 23, "bold"),bg="lightblue")
         self.label_nom.pack(side=tk.TOP, pady=20)
     
     

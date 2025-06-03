@@ -72,7 +72,7 @@ class Championnat :
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
             
-            equipes = equipes[1:] + [equipes[0]] #la on décale les equipes
+            equipes = equipes[2:] + equipes[0:2] #la on décale les equipes
             
         #phase retour
         for journee in range(len(equipes), 2 * len(equipes) - 1):
@@ -95,7 +95,7 @@ class Championnat :
     def simule_journee_match(self, vainqueur_match_joueur, score_match_joueur):
         self.classement = list()
         max_points = 0
-        equipes = self.liste_equipes
+        equipes = self.liste_equipes.copy()
         
         self.afficher_match_journee()
         
@@ -112,10 +112,9 @@ class Championnat :
                 self.calendrier[f"{self.journee_championnat}"][str(i)]["score"], self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"]  = match_rdm.simulation_match()
                 
                 nom_vainqueur = self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"].nom
-                print(f'le vainqueur est {nom_vainqueur}')
                 
+                #print(f'le vainqueur est {nom_vainqueur}')
                 
-               
                 self.points[nom_vainqueur] += 3
               
                 
@@ -125,16 +124,28 @@ class Championnat :
                 
                 self.points[vainqueur_match_joueur] += 3
             
-            print()
-         
+            #print()
+        print('DANS CHAMPIONNAT')
         while len(equipes) > 1:
             
-            meilleur_reste = 0
+            max_points = 0
+            indice_meilleur = 0
+            
             for i in range(len(equipes)):
                 if self.points[equipes[i].nom] > max_points:
-                    meilleur_reste = i
-            self.classement.append(equipes.pop(meilleur_reste))
-        
+                    
+                    indice_meilleur = i
+                    max_points = self.points[equipes[i].nom]
+            
+            nom_meilleur = equipes.pop(indice_meilleur).nom
+            
+            print(nom_meilleur)
+            
+            self.classement.append((nom_meilleur, self.points[nom_meilleur]))
+            
+            print(self.classement)
+            print()
+        print('FIN DE DANS CHAMPIONNAT')
         self.journee_championnat += 1
         
         adversaire_trouve = False
@@ -143,11 +154,11 @@ class Championnat :
             for match in self.calendrier[f"{self.journee_championnat}"].values():
                 
                 if match["domicile"] == self.equipe_joueur:
-                    self.adversaire_suivant.nom = match["extérieur"].nom
+                    self.adversaire_suivant = match["extérieur"]
                     adversaire_trouve = True
                     
                 if match["extérieur"] == self.equipe_joueur:
-                    self.adversaire_suivant.nom = match["domicile"].nom
+                    self.adversaire_suivant = match["domicile"]
                     adversaire_trouve = True
         """
         print('simulation de journée terminée')

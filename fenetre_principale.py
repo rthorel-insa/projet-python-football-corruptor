@@ -69,8 +69,6 @@ class FenetreEquipe(tk.Tk):
         """ recupere les choix de l'utilisateur quant au nom et au niveau et modifie la fenetre en supprimant
         les anciens widgets et ajoutant des nouveaux widgets de l'interface de jeu"""
         
-        print('lancer la vue')
-        
         ##### Récupération des choix de l'utilisateur
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
@@ -88,9 +86,7 @@ class FenetreEquipe(tk.Tk):
         niveau_equipe=self.controlleur.niveau_equipe
         #recuperation du prochain match pour l'affichage des logos :
         nom_adversaire_suivant  = self.controlleur.championnat.adversaire_suivant.nom
-
         
-
         ##### Suppression des anciens widgets (de la fenetre de depart)
         for widget in self.root.winfo_children() :
             widget.destroy()
@@ -178,8 +174,8 @@ class FenetreEquipe(tk.Tk):
         self.label_defense = tk.Label(self.frame_gauche, text=f"Points de défense : \n{defense} %", font=("Helvetica", 12), bg="lightgrey")
         self.label_defense.pack(pady=15, padx=25)
         
-        self.label_defense = tk.Label(self.frame_gauche, text=f"Niveau d'équipe : \n{niveau_equipe} %", font=("Helvetica", 12), bg="lightgrey")
-        self.label_defense.pack(pady=15, padx=25)
+        self.label_niveau_equipe = tk.Label(self.frame_gauche, text=f"Niveau d'équipe : \n{niveau_equipe} %", font=("Helvetica", 12), bg="lightgrey")
+        self.label_niveau_equipe.pack(pady=15, padx=25)
 
         #######################  Widgets du frame de droite
         
@@ -278,6 +274,7 @@ class FenetreEquipe(tk.Tk):
             
             
     def mise_a_jour(self):
+
         #récupération des variables qui ont varié
         argent = self.controlleur.argent
         fame = self.controlleur.fame
@@ -295,25 +292,36 @@ class FenetreEquipe(tk.Tk):
         self.label_niveau_equipe.config(text=f"Niveau d'équipe : \n{niveau_equipe} %")
         self.label_prochain_match.config(text=f"Prochain match : {nom_adversaire_suivant} ")
         
+        
         #mise à jour de l'image de l'adversaire
-        chemin_image = f"Images/{nom_adversaire_suivant}.png"
+        
+        print(nom_adversaire_suivant)
+        
+        chemin_image = "Images/" + str(nom_adversaire_suivant) + ".png"
         image = Image.open(chemin_image)
         image = image.resize((150, 150))
         self.photo_adverse = ImageTk.PhotoImage(image)
         self.label_image.config(image=self.photo_adverse)
-        
+
+    
         #mise à jour du classement
         self.scrolled_classement_ordre.config(state='normal')
         self.scrolled_classement_ordre.delete("1.0", tk.END)   # Supprimer l'ancien texte
-
-        txt_classement = ""
-        for i, (nom, points) in enumerate(self.controlleur.championnat.classement):
-            txt_classement += f"   {i+1} : {nom}\n        Points : {points} \n\n"
+        
+        print(self.controlleur.championnat.classement)
+        print()
+        
+        txt_classement=""
+        for i in range(len(self.controlleur.championnat.classement)):
+            #print(self.controlleur.championnat.classement[i])
+            txt_classement += f"   {i+1} : {self.controlleur.championnat.classement[i][0]}\n        Points : {self.controlleur.championnat.classement[i][1]} \n\n"
+            
 
         self.scrolled_classement_ordre.insert(tk.INSERT, txt_classement)  # Insérer le nouveau classement
         self.scrolled_classement_ordre.config(state='disabled')
+        
 
-
+    
       
  
   

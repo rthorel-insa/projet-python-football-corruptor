@@ -31,21 +31,21 @@ class Fenetre_match(tk.Toplevel):
         self.frame_bas = tk.Frame(self, bg="lightblue",height=150)
         self.frame_bas.pack(side="bottom", fill="x")        
         #Frame separation bas
-        self.frame_separation_bas = tk.Frame(self.root, bg="black", height=5)
+        self.frame_separation_bas = tk.Frame(self, bg="black", height=5)
         self.frame_separation_bas.pack(side="bottom", fill="x")
 
         #Frame gauche
-        self.frame_gauche = tk.Frame(self.root, bg="lightgrey", width=350)
+        self.frame_gauche = tk.Frame(self, bg="lightgrey", width=350)
         self.frame_gauche.pack(side="left", fill="y")
         #Frame separation gauche
-        self.frame_separation_gauche = tk.Frame(self.root, bg="black", width=5)
+        self.frame_separation_gauche = tk.Frame(self, bg="black", width=5)
         self.frame_separation_gauche.pack(side="left", fill="y")
 
         #Frame droite
-        self.frame_droite = tk.Frame(self.root, bg="lightgrey",width=350)
+        self.frame_droite = tk.Frame(self, bg="lightgrey",width=350)
         self.frame_droite.pack(side="right", fill="y")
         #Frame separation droite
-        self.frame_separation_droite = tk.Frame(self.root, bg="black", width=5)
+        self.frame_separation_droite = tk.Frame(self, bg="black", width=5)
         self.frame_separation_droite.pack(side="right", fill="y")
         
         
@@ -53,34 +53,47 @@ class Fenetre_match(tk.Toplevel):
 
         #Titre page
         self.label_nom = tk.Label(self.frame_haut, text="Football Corruptor", font=("Georgia", 23, "bold"),bg="lightblue")
-        self.label_nom.pack(side=tk.TOP, pady=20)
+        self.label_nom.pack(side=tk.TOP, padx=20, pady=20)
     
     
         self.nb_tour = tk.Label(self, text = f'Nous sommes au tour : {self.match.tour_passe}', font=("Helvetica", 15, "bold"))
-        self.nb_tour.pack(side = tk.TOP)
+        self.nb_tour.pack(side = tk.TOP, pady=50)
     
         #### Equipe domicile
     
-        self.lab_domicile = tk.Label(self.frame_gauche, text = f"Equipe domicile :\n{self.match.domicile.nom}", font=("Helvetica", 13, "bold"))
-        self.lab_domicile.pack()
+        self.lab_domicile = tk.Label(self.frame_gauche, text = f"Equipe domicile :\n{self.match.domicile.nom}", font=("Helvetica", 13, "bold"), bg="lightgrey")
+        self.lab_domicile.pack(padx=20, pady=40)
         
-        self.perf_att_dom = tk.Label(self.frame_gauche, text = f"Points d'attaque : {self.match.domicile.perf_attaque}", font=("Helvetica", 12, "bold")) #voir ou le placer
-        self.perf_att_dom.pack()
+        self.perf_att_dom = tk.Label(self.frame_gauche, text = f"Points d'attaque : {self.match.domicile.perf_attaque}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_att_dom.pack(padx=20, pady=20)
         
-        self.score_dom = tk.Label(self.frame_gauche, text = f"Nombre de buts : {self.match.score[0]}", font=("Helvetica", 13, "bold"))
-        self.score_dom.pack()
+        self.perf_def_dom = tk.Label(self.frame_gauche, text = f"Points de defense : {self.match.domicile.perf_defense}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_def_dom.pack(padx=20, pady=20)
+        
+        
+        
+        
+        
+        self.score_dom = tk.Label(self.frame_gauche, text = f"{self.match.score[0]}", font=("Helvetica", 16, "bold"), bg="lightgrey")
+        self.score_dom.pack(side = tk.BOTTOM, padx=20, pady=60)
+        
+        self.nb_buts_dom = tk.Label(self.frame_gauche, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
+        self.nb_buts_dom.pack(side = tk.BOTTOM, padx=20)
         
         
         #### Equipe extérieur
     
-        self.lab_exterieur = tk.Label(self.frame_droite, text = f"Equipe exterieure :\n{self.match.exterieur.nom}", font=("Helvetica", 13, "bold"))
-        self.lab_exterieur.pack()
+        self.lab_exterieur = tk.Label(self.frame_droite, text = f"Equipe exterieure :\n{self.match.exterieur.nom}", font=("Helvetica", 13, "bold"), bg="lightgrey")
+        self.lab_exterieur.pack(padx=20, pady=40)
         
-        self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {self.match.exterieur.perf_attaque}", font=("Helvetica", 12, "bold")) #voir ou le placer
-        self.perf_att_ext.pack()
+        self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {self.match.exterieur.perf_attaque}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_att_ext.pack(padx=20, pady=20)
         
-        self.score_ext = tk.Label(self.frame_droite, text = f"Nombre de buts : {self.match.score[1]}", font=("Helvetica", 13, "bold"))
-        self.score_ext.pack()
+        self.score_ext = tk.Label(self.frame_droite, text = f"{self.match.score[1]}", font=("Helvetica", 16, "bold"), bg="lightgrey")
+        self.score_ext.pack(side = tk.BOTTOM, padx=20, pady=60)
+        
+        self.nb_buts_ext = tk.Label(self.frame_droite, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
+        self.nb_buts_ext.pack(side = tk.BOTTOM, padx=20)
         
         
         

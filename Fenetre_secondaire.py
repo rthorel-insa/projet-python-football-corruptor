@@ -285,6 +285,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         
     def accepter_sans_choix(self, event):
         self.controlleur.lance_match()
+        self.destroy()
     
     def retour(self, event) :
         for widget in self.winfo_children() :

@@ -117,7 +117,6 @@ class Fenetre_match(tk.Toplevel):
             
         else :
             
-            
             if self.match.score[0] == self.match.score[1] :
                 gagnant = randint(0,1)
                 

@@ -381,8 +381,19 @@ class Fenetre_secondaire(tk.Toplevel) :
         """
         fenetre qui se lance quand le joueur fais une action qu'il n'a pas le droit de faire
         """
-        self.msg_erreur = tk.Label(self, text = "Tu as déjà un sponsor, ferme la fenêtre et choisis une autre option... ")
-        self.msg_erreur.pack(side = tk.TOP)
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
+
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Erreur sponsor", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        
+        self.msg_erreur = tk.Label(self, text = "Tu as déjà un sponsor, ferme la fenêtre et choisis une autre option... ", font=("Helvetica", 12, "bold"))
+        self.msg_erreur.pack(side = tk.TOP, padx=50, pady=50)
 
     def accepter(self, event) : #A COMPLETER
         

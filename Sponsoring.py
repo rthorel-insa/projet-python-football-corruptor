@@ -51,7 +51,8 @@ class Sponsoring :
                 sign = True
         return sign
             
-        
+
+    
         
         
                     

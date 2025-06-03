@@ -114,9 +114,9 @@ class Controlleur :
         """
         grande_m, moy_m, petite_m = self.gestion_sponsors.get_sponsors()
         self.liste_sponsors = [grande_m, moy_m, petite_m]
-        # fonction qui ouvre la fenêtre avec les données
+        return self.liste_sponsors
         
-    def confirmation_sponsors(self, i_sponsor):
+    def confirmation_sponsors(self, choix):
         """
         On avait dit que le sponsor pouvait refuser donc on va s'en occuper dans cette fonction
 
@@ -125,15 +125,21 @@ class Controlleur :
         None.
 
         """
+        
+        if choix == "Grosse marque":
+            i_sponsor = 0
+        elif choix == "Moyenne marque":
+            i_sponsor = 1
+        elif choix == "Petite marque":
+            i_sponsor = 2
+            
         sponso = self.liste_sponsors[i_sponsor]
         sponsor_signe = self.gestion_sponsors.signature(self.fame, sponso.note)
         if sponsor_signe:
-            # Afficher Bravo
             self.argent += sponso.argent
             self.fame += sponso.fame
-        else:
-            # Afficher que non pas de sponso
-            a = "a completer"
+        
+        return sponsor_signe
 
 
     def donnees_fenetre_achat_joueur(self): 

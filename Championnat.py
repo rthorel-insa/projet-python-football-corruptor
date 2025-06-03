@@ -22,7 +22,11 @@ class Championnat :
         self.etablir_classement_init()
         self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"] #C'est mieux d'avoir l'objet
         #self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"].nom
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> main
         #self.afficher_calendrier()
         
     def afficher_calendrier(self) :
@@ -45,6 +49,10 @@ class Championnat :
                 
             journee += 1
     
+<<<<<<< HEAD
+=======
+    
+>>>>>>> main
 
     def etablir_classement_init(self) :
         for equipe in self.liste_equipes :
@@ -71,9 +79,15 @@ class Championnat :
                 calendrier[f"{journee}"][str(i)]["extérieur"] = extérieur
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
+<<<<<<< HEAD
                 
             
        
+=======
+            
+            equipes = equipes[1:-1] + [equipes[0]] #la on décale les equipes
+
+>>>>>>> main
         #phase retour
         for journee in range(len(equipes), 2 * len(equipes) - 1):
     

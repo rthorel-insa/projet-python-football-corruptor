@@ -322,7 +322,8 @@ class FenetreEquipe(tk.Tk):
 
         self.scrolled_classement_ordre.insert(tk.INSERT, txt_classement)  # Insérer le nouveau classement
         self.scrolled_classement_ordre.config(state='disabled')
-        
+
+
       
  
   

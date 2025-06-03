@@ -286,7 +286,7 @@ class Mercato :
             valeur += joueur.valeur
         return valeur
         
-
+"""
 mercato = Mercato(5, "facile", "joueur")
 for equipe in mercato.liste_equipes:
     print(equipe.nom)
@@ -294,7 +294,7 @@ for equipe in mercato.liste_equipes:
     for joueur in equipe.dico_equipe.values():
         print(f'{joueur.nom}, attaque : {joueur.attaque}, défense : {joueur.defense}')
     print()
-
+"""
 
 
 

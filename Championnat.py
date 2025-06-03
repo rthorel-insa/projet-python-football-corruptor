@@ -1,4 +1,5 @@
 from Match import Match
+from Mercato import Mercato
 
 class Championnat :
 
@@ -14,9 +15,6 @@ class Championnat :
         #on initialise les points de toutes les équipes à 0
         for i in range(len(liste_equipes)):
             self.points[liste_equipes[i].nom] = 0
-        
-            print(self.liste_equipes[i].nom)
-        print()
         
         self.calendrier = self.programmation_championnat()
         self.etablir_classement_init()
@@ -42,17 +40,14 @@ class Championnat :
             for i in range(5):
                 calendrier[f"{journee}"][str(i)] = dict() #cree un sous-sous dictionnaire qui couple les equipes domiciles et extérieures
                 
-                domicile = equipes[i]
-                extérieur = equipes[len(equipes) - i - 1]
+                domicile = equipes[i].nom
+                extérieur = equipes[len(equipes) - i - 1].nom
                 calendrier[f"{journee}"][str(i)]["domicile"] = domicile
                 calendrier[f"{journee}"][str(i)]["extérieur"] = extérieur
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
-                equipes = [equipes[0]] + [equipes[-1]] + equipes[1:-1]
-                
-                if journee == 2 :
-                    print(f"{calendrier[str(journee)][str(i)]['domicile'].nom} et {calendrier[str(journee)][str(i)]['extérieur'].nom}")
-                    print()
+
+               
        
         #phase retour
         for journee in range(len(equipes), 2 * len(equipes) - 1):
@@ -67,10 +62,6 @@ class Championnat :
                 calendrier[f"{journee}"][str(i)]["extérieur"] = calendrier[f"{journee - (len(equipes) - 1)}"][str(i)]["domicile"]
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
-                
-                #print(f"{calendrier[str(journee)][str(i)]['domicile'].nom} et {calendrier[str(journee)][str(i)]['extérieur'].nom}")
-                #print()
-                
                 
         return calendrier
     
@@ -133,11 +124,13 @@ class Championnat :
         for numero_match in range(len(self.calendrier[str(self.journee_championnat)])) :
             print(f"{numero_match} : dom => {self.calendrier[str(self.journee_championnat)][str(numero_match)]['domicile'].nom} ; ext => {self.calendrier[str(self.journee_championnat)][str(numero_match)]['extérieur'].nom} ")
         
-    
-                
-                
-            
-            
+        
+"""
+mercato = Mercato(5, "facile", "joueur")
+championnat = Championnat(mercato.liste_equipes, mercato.liste_equipes[0])
+ 
+print(championnat.calendrier["2"])       
+"""           
         
         
       

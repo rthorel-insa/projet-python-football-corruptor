@@ -28,5 +28,3 @@ fen_match = Fenetre_match(match_joueur, vue_principale)
 
 vue_principale.mainloop()
 
-    
-

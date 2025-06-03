@@ -365,10 +365,11 @@ class Fenetre_secondaire(tk.Toplevel) :
             self.refus.pack(side = tk.TOP, pady=30)
             self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 15, "bold"), bg="dodger blue3", fg="white")
             self.oui.pack(anchor = tk.CENTER, pady=30)
-            self.oui.bind('<Button-1>', self.accepter)
+            self.oui.bind('<Button-1>', self.accepter_sans_choix)
       
     def gestion_fin_achat(self, event):
         self.controlleur.remplacement_joueur(self.liste_joueur_achat[self.choix_ach.get()], self.choix_rpl.get(), self.choix_ach.get())
+        self.controlleur.lance_match()
         self.destroy()
 
     def accepter(self, event) : #A COMPLETER

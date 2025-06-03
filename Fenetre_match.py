@@ -79,21 +79,15 @@ class Fenetre_match(tk.Toplevel):
         
         self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {self.match.exterieur.perf_attaque}", font=("Helvetica", 12, "bold")) #voir ou le placer
         self.perf_att_ext.pack()
-<<<<<<< HEAD
+        
+        self.score_ext = tk.Label(self.frame_droite, text = f"Nombre de buts : {self.match.score[1]}", font=("Helvetica", 13, "bold"))
+        self.score_ext.pack()
         
         self.score_ext = tk.Label(self.frame_droite, text = f"Nombre de buts : {self.match.score[1]}", font=("Helvetica", 13, "bold"))
         self.score_ext.pack()
         
         
-        
-=======
-        
-        self.score_ext = tk.Label(self.frame_droite, text = f"Nombre de buts : {self.match.score[1]}", font=("Helvetica", 13, "bold"))
-        self.score_ext.pack()
-        
-        
-        
->>>>>>> main
+
         #### Bouton prochain tour
         self.lancer_tour = tk.Button(self.frame_bas, text = 'Lancer le tour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
         self.lancer_tour.pack(pady=20)

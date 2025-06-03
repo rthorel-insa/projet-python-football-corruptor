@@ -236,15 +236,19 @@ class Mercato :
         joueur_offensif_trouve = False
         joueur_defensif_trouve = False
         while i_joueur < len(self.liste_joueurs) and not joueur_offensif_trouve and not joueur_defensif_trouve:
+            
             print(f"attaque : {attaque_max} et défense : {defense_max}")
+            
             if self.liste_joueurs[i_joueur].attaque > attaque_max and not joueur_offensif_trouve:
                 self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])
                 joueur_offensif_trouve = True
                 liste_indice.append(i_joueur)
+                
             elif self.liste_joueurs[i_joueur].defense > defense_max and not joueur_defensif_trouve:
                 self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])
                 joueur_defensif_trouve = True
                 liste_indice.append(i_joueur)
+                
             i_joueur += 1
             
         for i in range(3-len(self.l_choix_joueurs)):
@@ -286,17 +290,19 @@ class Mercato :
         for joueur in self.liste_equipes[0].dico_equipe.values():
             valeur += joueur.valeur
         return valeur
-        
-"""
-mercato = Mercato(5, "facile", "joueur")
+ 
 
-for equipe in mercato.liste_equipes:
-    print(equipe.nom)
-    print(equipe.budget)
-    for joueur in equipe.dico_equipe.values():
-        print(f'{joueur.nom}, attaque : {joueur.attaque}, défense : {joueur.defense}')
-    print()
-"""
+       
+if __name__ == '__main__' :
+    mercato = Mercato(5, "facile", "joueur")
+    
+    for equipe in mercato.liste_equipes:
+        print(equipe.nom)
+        print(equipe.budget)
+        for joueur in equipe.dico_equipe.values():
+            print(f'{joueur.nom}, attaque : {joueur.attaque}, défense : {joueur.defense}')
+        print()
+
 
 
 

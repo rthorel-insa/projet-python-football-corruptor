@@ -214,7 +214,8 @@ class Fenetre_secondaire(tk.Toplevel) :
         
         choix = self.choix.get()
         signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
-
+        self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+        
         for widget in self.winfo_children() :
             widget.destroy()
         
@@ -233,6 +234,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         if signature:
             self.signature_reussie = tk.Label(self, text = f"Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours", font=("Helvetica", 13, "bold"), wraplength=500)
             self.signature_reussie.pack(anchor = tk.CENTER, pady=40)
+            self.controlleur.nb_tours_sponsors = nb_tours_sponsors
         else:
             self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...", font=("Helvetica", 13, "bold"), wraplength=500)
             self.signature_rate.pack(anchor = tk.CENTER, pady=40)

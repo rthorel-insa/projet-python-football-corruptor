@@ -75,9 +75,7 @@ class FenetreEquipe(tk.Tk):
         
         self.controlleur.difficulte = niveau
         self.controlleur.valeur_selon_diff(nom)
-        
-        
-        
+
         #Recuperation des informations :
         argent = self.controlleur.argent
         fame = self.controlleur.fame
@@ -91,7 +89,7 @@ class FenetreEquipe(tk.Tk):
         for widget in self.root.winfo_children() :
             widget.destroy()
 
-        ####################### Affichage de la nouvelle interface ##################################"
+        ####################### Affichage de la nouvelle interface ##################################
         
         #######################  Decomposition en frames
         
@@ -203,8 +201,8 @@ class FenetreEquipe(tk.Tk):
         self.image_equipe = Image.open("Images/logo_insa.png")
         self.image_equipe = self.image_equipe.resize((150, 150))  
         self.photo_equipe = ImageTk.PhotoImage(self.image_equipe)
-        self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_equipe)
-        self.label_image.pack(side="left", pady=5, padx=30)
+        self.label_image_equipe = tk.Label(self.frame_milieu_haut, image=self.photo_equipe)
+        self.label_image_equipe.pack(side="left", pady=5, padx=30)
         
         #logo equipe adverse 
         txt_adverse="Images/" + str(nom_adversaire_suivant) + ".png"
@@ -218,8 +216,8 @@ class FenetreEquipe(tk.Tk):
         self.image_vs = Image.open("Images/vs.png")
         self.image_vs = self.image_vs.resize((70, 70))  
         self.photo_vs = ImageTk.PhotoImage(self.image_vs)
-        self.label_image = tk.Label(self.frame_milieu_haut, image=self.photo_vs, bg="white")
-        self.label_image.pack(pady=30, padx=30)
+        self.label_image_vs = tk.Label(self.frame_milieu_haut, image=self.photo_vs, bg="white")
+        self.label_image_vs.pack(pady=30, padx=30)
         
         
         #######################  Widgets du frame du milieu bas (action)
@@ -292,12 +290,12 @@ class FenetreEquipe(tk.Tk):
         self.label_niveau_equipe.config(text=f"Niveau d'équipe : \n{niveau_equipe} %")
         self.label_prochain_match.config(text=f"Prochain match : {nom_adversaire_suivant} ")
         
-        
         #mise à jour de l'image de l'adversaire
-        
-        print(nom_adversaire_suivant)
-        
         chemin_image = "Images/" + str(nom_adversaire_suivant) + ".png"
+        
+        if chemin_image == 'Images/\ufeffOGC Nice.png': # On gruge le problème parce qu'on a pas le temps de solutionner celui là
+            chemin_image = 'Images/OGC Nice.png'
+        
         image = Image.open(chemin_image)
         image = image.resize((150, 150))
         self.photo_adverse = ImageTk.PhotoImage(image)
@@ -308,12 +306,9 @@ class FenetreEquipe(tk.Tk):
         self.scrolled_classement_ordre.config(state='normal')
         self.scrolled_classement_ordre.delete("1.0", tk.END)   # Supprimer l'ancien texte
         
-        print(self.controlleur.championnat.classement)
-        print()
-        
+    
         txt_classement=""
         for i in range(len(self.controlleur.championnat.classement)):
-            #print(self.controlleur.championnat.classement[i])
             txt_classement += f"   {i+1} : {self.controlleur.championnat.classement[i][0]}\n        Points : {self.controlleur.championnat.classement[i][1]} \n\n"
             
 

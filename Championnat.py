@@ -72,7 +72,7 @@ class Championnat :
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
             
-            equipes = equipes[2:] + equipes[0:2] #la on décale les equipes
+            equipes = equipes[1:] + equipes[0:1] #la on décale les equipes
             
         #phase retour
         for journee in range(len(equipes), 2 * len(equipes) - 1):
@@ -97,7 +97,7 @@ class Championnat :
         max_points = 0
         equipes = self.liste_equipes.copy()
         
-        self.afficher_match_journee()
+        #self.afficher_match_journee()
         
         for i in range(5):
             
@@ -125,7 +125,7 @@ class Championnat :
                 self.points[vainqueur_match_joueur] += 3
             
             #print()
-        print('DANS CHAMPIONNAT')
+
         while len(equipes) > 1:
             
             max_points = 0
@@ -138,18 +138,12 @@ class Championnat :
                     max_points = self.points[equipes[i].nom]
             
             nom_meilleur = equipes.pop(indice_meilleur).nom
-            
-            print(nom_meilleur)
-            
             self.classement.append((nom_meilleur, self.points[nom_meilleur]))
-            
-            print(self.classement)
-            print()
-        print('FIN DE DANS CHAMPIONNAT')
+        
         self.journee_championnat += 1
         
         adversaire_trouve = False
-        while adversaire_trouve == False:
+        while adversaire_trouve == False and self.journee_championnat <= len(self.calendrier):
             
             for match in self.calendrier[f"{self.journee_championnat}"].values():
                 
@@ -160,17 +154,15 @@ class Championnat :
                 if match["extérieur"] == self.equipe_joueur:
                     self.adversaire_suivant = match["domicile"]
                     adversaire_trouve = True
-        """
-        print('simulation de journée terminée')
-        print(self.points)
-        print()
-        print()
-        """
+
     
     def afficher_match_journee(self) :
+        print('Dans championnat afficher_match_journee')
+        
         for numero_match in range(len(self.calendrier[str(self.journee_championnat)])) :
             print(f"{numero_match} : dom => {self.calendrier[str(self.journee_championnat)][str(numero_match)]['domicile'].nom} ; ext => {self.calendrier[str(self.journee_championnat)][str(numero_match)]['extérieur'].nom} ")
         
+        print('Fin de afficher_match_journee')
 
 if __name__ == '__main__' :
     mercato = Mercato(5, "facile", "joueur")

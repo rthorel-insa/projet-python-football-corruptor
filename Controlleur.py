@@ -29,7 +29,7 @@ class Controlleur :
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
         
         self.sponsor_actuel = None
-        self.nb_tours_sponsor = 0
+        self.nb_tours_sponsors = 0
         
         self.nb_triches = 0
         self.attaque_equipe = None
@@ -142,8 +142,8 @@ class Controlleur :
             self.argent += sponso.argent
             self.fame += sponso.fame
             self.sponsor_actuel = sponso.nom
-            self.nb_tours_sponsor = rd.randint(2,5)
-        return sponsor_signe, self.nb_tours_sponsor
+            self.nb_tours_sponsors = rd.randint(2,5)
+        return sponsor_signe, self.nb_tours_sponsors
 
 
     def donnees_fenetre_achat_joueur(self): 
@@ -182,10 +182,10 @@ class Controlleur :
             
       
     def test_fin_de_partie(self):
+        
         fin = False
-        if self.tours == 20: #Valeur au hasard à completer
-            fin = True
-        return fin
+        if (self.tours) > len(self.championnat.calendrier): #Valeur au hasard à completer
+            self.fin_de_partie()
     
     def fin_de_partie(self):
         smm_points = 0
@@ -213,7 +213,11 @@ class Controlleur :
         resultats.append([self.equipe_joueur, smm_points]) # A COMPLETER Faudra récupérer le nom de l'équipe quelque part
         with open("data/score.csv", "w", newline="") as f:
             writer = csv.writer(f)
-            writer.writerows(resultats) 
+            writer.writerows(resultats)
+        
+        
+        tk.messagebox.showinfo(title = 'Fin du jeu', message = f'Bravo vous avez fini votre partie.\nVoici votre score : {smm_points}')
+        self.vue.destroy()
         
     def get_liste_attrib_eq(self):
         nom_joueurs = []
@@ -254,10 +258,28 @@ class Controlleur :
     def simuler_les_matchs(self, nom_vainqueur, score) :
         
         self.championnat.simule_journee_match(nom_vainqueur, score)
-        self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
-            
+        self.tours = self.championnat.journee_championnat
         
-   
+        #print(self.tours)
+        
+        self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
+        
+        if self.nb_tours_sponsors == 0 :
+            print('le nombre de tour est a zero')
+            self.sponsor_actuel = None
+        else :
+            self.nb_tours_sponsors -=1
+            
+        self.test_fin_de_partie()
+        
+
+if __name__ == '__main__' :
+    controlleur = Controlleur(1500, 1200)
+    controlleur.championnat = ()
+    calendrier = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+    controlleur.tours = 19
+    controlleur.test_fin_de_partie()
+    
 
 
 

@@ -40,8 +40,8 @@ class Championnat :
             for i in range(5):
                 calendrier[f"{journee}"][str(i)] = dict() #cree un sous-sous dictionnaire qui couple les equipes domiciles et extérieures
                 
-                domicile = equipes[i].nom
-                extérieur = equipes[len(equipes) - i - 1].nom
+                domicile = equipes[i]
+                extérieur = equipes[len(equipes) - i - 1]
                 calendrier[f"{journee}"][str(i)]["domicile"] = domicile
                 calendrier[f"{journee}"][str(i)]["extérieur"] = extérieur
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]

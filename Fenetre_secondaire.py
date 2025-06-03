@@ -123,18 +123,29 @@ class Fenetre_secondaire(tk.Toplevel) :
 
         self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
         self.gros_titre.pack(side = tk.TOP)
+        
+        self.liste_sponsors = self.controlleur.donnees_fenetre_sponsors()
 
         self.choix = tk.StringVar()
         self.choix.set("Grosse marque")
 
-        self.grosse = tk.Radiobutton(self, text = "Grosse marque", variable = self.choix, value = "Grosse marque", font=("Helvetica", 10))
+        self.grosse = tk.Radiobutton(self, text = self.liste_sponsors[0].nom, variable = self.choix, value = "Grosse marque", font=("Helvetica", 10))
         self.grosse.pack(side = tk.TOP)
         
-        self.moyenne = tk.Radiobutton(self, text = 'Moyenne marque', variable = self.choix, value = "Moyenne marque", font=("Helvetica", 10))
+        self.infos_grosse = tk.Label(self, text = f"Argent : {self.liste_sponsors[0].argent}$, Fame : {self.liste_sponsors[0].fame}")
+        self.infos_grosse.pack(side = tk.TOP)
+        
+        self.moyenne = tk.Radiobutton(self, text = self.liste_sponsors[1].nom, variable = self.choix, value = "Moyenne marque", font=("Helvetica", 10))
         self.moyenne.pack()
+        
+        self.infos_moyenne = tk.Label(self, text = f"Argent : {self.liste_sponsors[1].argent}$, Fame : {self.liste_sponsors[1].fame}")
+        self.infos_moyenne.pack(side = tk.TOP)
 
-        self.petite = tk.Radiobutton(self, text = 'Petite marque', variable = self.choix, value = 'Petite marque', font=("Helvetica", 10))
+        self.petite = tk.Radiobutton(self, text = self.liste_sponsors[2].nom, variable = self.choix, value = 'Petite marque', font=("Helvetica", 10))
         self.petite.pack(side = tk.TOP)
+        
+        self.infos_petite = tk.Label(self, text = f"Argent : {self.liste_sponsors[2].argent}$, Fame : {self.liste_sponsors[2].fame}")
+        self.infos_petite.pack(side = tk.TOP)
 
         self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 10))
         self.bout_choix.pack(side = tk.TOP)
@@ -143,69 +154,19 @@ class Fenetre_secondaire(tk.Toplevel) :
 
     def choix_sponsoring(self, event) :
         choix = self.choix.get()
+        signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
 
         for widget in self.winfo_children() :
             widget.destroy()
         
-        if choix == "Grosse marque" :
-            self.grosse_marque()
-
-        if choix == "Moyenne marque" :
-            self.moyenne_marque()
-
-        if choix == "Petite marque" :
-            self.petite_marque()
-
-    def grosse_marque(self) :
-
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Partenariat avec une grosse marque", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
-
-        self.explication = tk.Label(self, text = "Il s'agit d'une marque très populaire. Si votre niveau de popularité n'est pas suffisant, elle pourrait refuser le sponsoring. Si elle accepte, vous gagnerez beaucoup de popularité.\nVoulez vous continuer ?")
-        self.explication.pack(side = tk.TOP, pady = 100)
-
-        self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.W)
-        self.oui.bind('<Button-1>', self.accepter)
- 
-        self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.E)
-        self.non.bind('<Button-1>', self.retour)
-
-    
-    def moyenne_marque(self) :
-
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Partenariat avec une moyenne marque", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
-
-        self.explication = tk.Label(self, text = "Il s'agit d'une marque populaire. Si votre niveau de popularité n'est pas suffisant, elle pourrait refuser le sponsoring. Si elle accepte, vous gagnerez un peu de popularité et d'argent.\nVoulez vous continuer ?")
-        self.explication.pack(side = tk.TOP, pady = 100)
-
-        self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.W)
-        self.oui.bind('<Button-1>', self.accepter)
-
-        self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.E)
-        self.non.bind('<Button-1>', self.retour, )
-
-    
-    def petite_marque(self) :
-
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Partenariat avec une petite marque", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
-
-        self.explication = tk.Label(self, text = "Cette marque n'est pas populaire. Faire un partenariat avec elle vous ferait gagner de l'argent mais potentiellement perdre en popularité.\nVoulez vous continuer ?")
-        self.explication.pack(side = tk.TOP, pady = 100)
- 
-        self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.W)
-        self.oui.bind('<Button-1>', self.accepter)
- 
-        self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.E)
-        self.non.bind('<Button-1>', self.retour)
-
+        if signature:
+            self.signature_reussie = tk.Label(self, text = "Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours")
+        else:
+            self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...")
+            
+        self.bout_choix = tk.Button(self, text = "Accepter la décision", bg="dodger blue3", fg="white", font=("Helvetica", 10))
+        self.bout_choix.pack(side = tk.TOP)
+        self.bout_choix.bind('<Button-1>', self.accepter_sans_choix)
 
     def fenetre_achat(self) :
         self.geometry("750x600")
@@ -319,6 +280,9 @@ class Fenetre_secondaire(tk.Toplevel) :
         
         self.destroy()
         self.controlleur.execute_choix_action()
+        
+    def accepter_sans_choix(self, event):
+        self.controlleur.lance_match()
     
     def retour(self, event) :
         for widget in self.winfo_children() :

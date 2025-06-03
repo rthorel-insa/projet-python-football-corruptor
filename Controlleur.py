@@ -27,7 +27,10 @@ class Controlleur :
         self.argent = None # défini par le niveau de difficulté
         self.fame = None     # défini par le niveau de difficulté
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
-       
+        
+        self.sponsor_actuel = None
+        self.nb_tours_sponsor = 0
+        
         self.nb_triches = 0
         self.attaque_equipe = None
         self.defense_equipe = None
@@ -114,9 +117,9 @@ class Controlleur :
         """
         grande_m, moy_m, petite_m = self.gestion_sponsors.get_sponsors()
         self.liste_sponsors = [grande_m, moy_m, petite_m]
-        # fonction qui ouvre la fenêtre avec les données
+        return self.liste_sponsors
         
-    def confirmation_sponsors(self, i_sponsor):
+    def confirmation_sponsors(self, choix):
         """
         On avait dit que le sponsor pouvait refuser donc on va s'en occuper dans cette fonction
 
@@ -125,15 +128,22 @@ class Controlleur :
         None.
 
         """
+        
+        if choix == "Grosse marque":
+            i_sponsor = 0
+        elif choix == "Moyenne marque":
+            i_sponsor = 1
+        elif choix == "Petite marque":
+            i_sponsor = 2
+         
         sponso = self.liste_sponsors[i_sponsor]
         sponsor_signe = self.gestion_sponsors.signature(self.fame, sponso.note)
         if sponsor_signe:
-            # Afficher Bravo
             self.argent += sponso.argent
             self.fame += sponso.fame
-        else:
-            # Afficher que non pas de sponso
-            a = "a completer"
+            self.sponsor_actuel = sponso.nom
+            self.nb_tours_sponsor = rd.randint(2,5)
+        return sponsor_signe, self.nb_tours_sponsor
 
 
     def donnees_fenetre_achat_joueur(self): 
@@ -168,17 +178,7 @@ class Controlleur :
     
     def execute_choix_action(self) : # A COMPLETER
         
-        if self.action_joueur == ('Grosse marque' or 'Moyenne marque' or 'Petite marque') :
-            #tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
-            
-            if self.action_joueur == 'Grosse marque' :
-                self.confirmation_sponsors(0)
-            
-            if self.action_joueur == 'Moyenne marque' :
-                self.confirmation_sponsors(1)
-            
-            if self.action_joueur == 'Petite marque' :
-                self.confirmation_sponsors(2)
+        
                 
         self.lance_match()
             

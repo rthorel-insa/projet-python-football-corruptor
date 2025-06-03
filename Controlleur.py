@@ -177,6 +177,10 @@ class Controlleur :
 
     
     def execute_choix_action(self) : # A COMPLETER
+<<<<<<< HEAD
+=======
+        
+>>>>>>> main
         self.lance_match()
             
       
@@ -205,7 +209,7 @@ class Controlleur :
             smm_points += 5
         if self.difficulte == 'difficile':
             smm_points += 10
-        if """points de l'équipe == 54 le max je crois""": # A COMPLETER
+        if self.championnat.points[self.nom_equipe_joueur] == 54:
             smm_points += 20
         
         resultats = []
@@ -253,7 +257,7 @@ class Controlleur :
     def simuler_les_matchs(self, nom_vainqueur, score) :
         
         self.championnat.simule_journee_match(nom_vainqueur, score)
-        #self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
+        self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
             
         
    

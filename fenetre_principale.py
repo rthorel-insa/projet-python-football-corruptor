@@ -269,11 +269,59 @@ class FenetreEquipe(tk.Tk):
         
         if choix != "Non" :
             
-            fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
-            fenetre_secondaire.mainloop()
+            if choix == "Sponsoring":
+                if self.controlleur.sponsor_actuel == None:              
+                    fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
+                    fenetre_secondaire.mainloop()
+                else:
+                    print("a")
+            
+            else:
+                
+                fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
+                fenetre_secondaire.mainloop()
+                
         
         else :
             self.controlleur.execute_choix_action()
+            
+            
+            
+    def mise_a_jour(self):
+        #récupération des variables qui ont varié
+        argent = self.controlleur.argent
+        fame = self.controlleur.fame
+        attaque = self.controlleur.attaque_equipe
+        defense = self.controlleur.defense_equipe
+        niveau_equipe=self.controlleur.niveau_equipe
+        #recuperation du prochain match pour l'affichage des logos :
+        nom_adversaire_suivant  = self.controlleur.championnat.adversaire_suivant.nom
+        
+        #mise à jour des variables qui ont varié dans les labels (facile)
+        self.label_argent.config(text=f"Argent : \n{argent} €")
+        self.label_fame.config(text=f"Popularité : \n{fame} %")
+        self.label_attaque.config(text=f"Points d'attaque : \n{attaque} %")
+        self.label_defense.config(text=f"Points de défense : \n{defense} %")
+        self.label_niveau_equipe.config(text=f"Niveau d'équipe : \n{niveau_equipe} %")
+        self.label_prochain_match.config(text=f"Prochain match : {nom_adversaire_suivant} ")
+        
+        #mise à jour de l'image de l'adversaire
+        chemin_image = f"Images/{nom_adversaire_suivant}.png"
+        image = Image.open(chemin_image)
+        image = image.resize((150, 150))
+        self.photo_adverse = ImageTk.PhotoImage(image)
+        self.label_image.config(image=self.photo_adverse)
+        
+        #mise à jour du classement
+        self.scrolled_classement_ordre.config(state='normal')
+        self.scrolled_classement_ordre.delete("1.0", tk.END)   # Supprimer l'ancien texte
+
+        txt_classement = ""
+        for i, (nom, points) in enumerate(self.controlleur.championnat.classement):
+            txt_classement += f"   {i+1} : {nom}\n        Points : {points} \n\n"
+
+        self.scrolled_classement_ordre.insert(tk.INSERT, txt_classement)  # Insérer le nouveau classement
+        self.scrolled_classement_ordre.config(state='disabled')
         
       
  

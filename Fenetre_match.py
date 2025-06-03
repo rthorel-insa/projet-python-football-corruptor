@@ -53,7 +53,7 @@ class Fenetre_match(tk.Toplevel):
         #######################  Widgets
 
         #Titre page
-        self.label_nom = tk.Label(self.frame_haut, text="Football Corruptor", font=("Georgia", 23, "bold"),bg="lightblue")
+        self.label_nom = tk.Label(self.frame_haut, text="Football Corruptor - Match", font=("Georgia", 23, "bold"),bg="lightblue")
         self.label_nom.pack(side=tk.TOP, padx=20, pady=20)
     
     
@@ -66,17 +66,13 @@ class Fenetre_match(tk.Toplevel):
         self.lab_domicile.pack(padx=20, pady=40)
         
         self.perf_att_dom = tk.Label(self.frame_gauche, text = f"Points d'attaque : {self.match.domicile.perf_attaque}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
-        self.perf_att_dom.pack(padx=20, pady=20)
+        self.perf_att_dom.pack(padx=20, pady=10)
         
         self.perf_def_dom = tk.Label(self.frame_gauche, text = f"Points de defense : {self.match.domicile.perf_defense}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
-        self.perf_def_dom.pack(padx=20, pady=20)
-        
-        
-        
-        
+        self.perf_def_dom.pack(padx=20, pady=10)
         
         self.score_dom = tk.Label(self.frame_gauche, text = f"{self.match.score[0]}", font=("Helvetica", 16, "bold"), bg="lightgrey")
-        self.score_dom.pack(side = tk.BOTTOM, padx=20, pady=60)
+        self.score_dom.pack(side = tk.BOTTOM, padx=20, pady=30)
         
         self.nb_buts_dom = tk.Label(self.frame_gauche, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.nb_buts_dom.pack(side = tk.BOTTOM, padx=20)
@@ -88,17 +84,18 @@ class Fenetre_match(tk.Toplevel):
         self.lab_exterieur.pack(padx=20, pady=40)
         
         self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {self.match.exterieur.perf_attaque}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
-        self.perf_att_ext.pack(padx=20, pady=20)
+        self.perf_att_ext.pack(padx=20, pady=10)
+        
+        self.perf_def_ext = tk.Label(self.frame_droite, text = f"Points de defense : {self.match.exterieur.perf_defense}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_def_ext.pack(padx=20, pady=10)
         
         self.score_ext = tk.Label(self.frame_droite, text = f"{self.match.score[1]}", font=("Helvetica", 16, "bold"), bg="lightgrey")
-        self.score_ext.pack(side = tk.BOTTOM, padx=20, pady=60)
+        self.score_ext.pack(side = tk.BOTTOM, padx=20, pady=30)
         
         self.nb_buts_ext = tk.Label(self.frame_droite, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.nb_buts_ext.pack(side = tk.BOTTOM, padx=20)
         
-        self.score_ext = tk.Label(self.frame_droite, text = f"Nombre de buts : {self.match.score[1]}", font=("Helvetica", 13, "bold"))
-        self.score_ext.pack()
-        
+
         
 
         #### Bouton prochain tour

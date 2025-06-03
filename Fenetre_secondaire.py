@@ -120,54 +120,82 @@ class Fenetre_secondaire(tk.Toplevel) :
     def fenetre_sponsoring(self) : #A COMPLETER
 
         self.geometry("750x600")
+        
+        
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
 
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
+
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Sponsoring", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        
+        self.explications_sponso = tk.Label(self, text="Bienvenu dans la fenetre de sponsoring !\nVous avez le choix entre trois sponsors possible. Pour chaque sponsor vous est indiqué l'argent qu'ils vons donnerons et les points de fame que vous gagnerez.\nATTENTION : choisir un sponsor ne vous garanti pas son obtention, le sponsor peut accepter ou refuser votre offre en fonction de vos points de popularité !", font=("Helvetica", 12), wraplength=700)
+        self.explications_sponso.pack(pady=40)
+        
+        
         
         self.liste_sponsors = self.controlleur.donnees_fenetre_sponsors()
 
         self.choix = tk.StringVar()
         self.choix.set("Grosse marque")
 
-        self.grosse = tk.Radiobutton(self, text = self.liste_sponsors[0].nom, variable = self.choix, value = "Grosse marque", font=("Helvetica", 10))
+        self.grosse = tk.Radiobutton(self, text = self.liste_sponsors[0].nom, variable = self.choix, value = "Grosse marque", font=("Helvetica", 12, "bold"))
         self.grosse.pack(side = tk.TOP)
         
-        self.infos_grosse = tk.Label(self, text = f"Argent : {self.liste_sponsors[0].argent}$, Fame : {self.liste_sponsors[0].fame}")
+        self.infos_grosse = tk.Label(self, text = f"Argent : {self.liste_sponsors[0].argent}$, Fame : {self.liste_sponsors[0].fame}", font=("Helvetica", 12))
         self.infos_grosse.pack(side = tk.TOP)
         
-        self.moyenne = tk.Radiobutton(self, text = self.liste_sponsors[1].nom, variable = self.choix, value = "Moyenne marque", font=("Helvetica", 10))
+        self.moyenne = tk.Radiobutton(self, text = self.liste_sponsors[1].nom, variable = self.choix, value = "Moyenne marque", font=("Helvetica", 12, "bold"))
         self.moyenne.pack()
         
-        self.infos_moyenne = tk.Label(self, text = f"Argent : {self.liste_sponsors[1].argent}$, Fame : {self.liste_sponsors[1].fame}")
+        self.infos_moyenne = tk.Label(self, text = f"Argent : {self.liste_sponsors[1].argent}$, Fame : {self.liste_sponsors[1].fame}", font=("Helvetica", 12))
         self.infos_moyenne.pack(side = tk.TOP)
 
-        self.petite = tk.Radiobutton(self, text = self.liste_sponsors[2].nom, variable = self.choix, value = 'Petite marque', font=("Helvetica", 10))
+        self.petite = tk.Radiobutton(self, text = self.liste_sponsors[2].nom, variable = self.choix, value = 'Petite marque', font=("Helvetica", 12, "bold"))
         self.petite.pack(side = tk.TOP)
         
-        self.infos_petite = tk.Label(self, text = f"Argent : {self.liste_sponsors[2].argent}$, Fame : {self.liste_sponsors[2].fame}")
+        self.infos_petite = tk.Label(self, text = f"Argent : {self.liste_sponsors[2].argent}$, Fame : {self.liste_sponsors[2].fame}", font=("Helvetica", 12))
         self.infos_petite.pack(side = tk.TOP)
 
-        self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 10))
-        self.bout_choix.pack(side = tk.TOP)
+        self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 15))
+        self.bout_choix.pack(side = tk.TOP, pady=30)
         self.bout_choix.bind('<Button-1>', self.choix_sponsoring)
 
 
     def choix_sponsoring(self, event) :
+        
         choix = self.choix.get()
         signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
 
         for widget in self.winfo_children() :
             widget.destroy()
         
+        
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
+
+
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Sponsoring", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
         if signature:
-            self.signature_reussie = tk.Label(self, text = f"Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours", font=("Helvetica", 10))
-            self.signature_reussie.pack(anchor = tk.CENTER)
+            self.signature_reussie = tk.Label(self, text = f"Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours", font=("Helvetica", 13, "bold"), wraplength=500)
+            self.signature_reussie.pack(anchor = tk.CENTER, pady=40)
         else:
-            self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...", font=("Helvetica", 10))
-            self.signature_rate.pack(anchor = tk.CENTER)
+            self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...", font=("Helvetica", 13, "bold"), wraplength=500)
+            self.signature_rate.pack(anchor = tk.CENTER, pady=40)
             
-        self.bout_choix = tk.Button(self, text = "Accepter la décision", bg="dodger blue3", fg="white", font=("Helvetica", 10))
-        self.bout_choix.pack(side = tk.BOTTOM)
+        self.bout_choix = tk.Button(self, text = "Accepter la décision", bg="dodger blue3", fg="white", font=("Helvetica", 15))
+        self.bout_choix.pack(side = tk.BOTTOM, pady=30)
         self.bout_choix.bind('<Button-1>', self.accepter_sans_choix)
 
     def fenetre_achat(self) :

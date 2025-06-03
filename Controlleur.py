@@ -254,7 +254,7 @@ class Controlleur :
     def simuler_les_matchs(self, nom_vainqueur, score) :
         
         self.championnat.simule_journee_match(nom_vainqueur, score)
-        #self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
+        self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
             
         
    

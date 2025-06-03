@@ -173,9 +173,9 @@ class Mercato :
             i += 1
         
         if profil == "défensif":
-            return i_max_def
+            return maxi_def
         else:
-            return i_max_att
+            return maxi_att
         
     def attribution_joueurs_par_equipe(self):
         """
@@ -236,6 +236,7 @@ class Mercato :
         joueur_offensif_trouve = False
         joueur_defensif_trouve = False
         while i_joueur < len(self.liste_joueurs) and not joueur_offensif_trouve and not joueur_defensif_trouve:
+            print(f"attaque : {attaque_max} et défense : {defense_max}")
             if self.liste_joueurs[i_joueur].attaque > attaque_max and not joueur_offensif_trouve:
                 self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])
                 joueur_offensif_trouve = True
@@ -288,6 +289,7 @@ class Mercato :
         
 """
 mercato = Mercato(5, "facile", "joueur")
+
 for equipe in mercato.liste_equipes:
     print(equipe.nom)
     print(equipe.budget)
@@ -295,6 +297,7 @@ for equipe in mercato.liste_equipes:
         print(f'{joueur.nom}, attaque : {joueur.attaque}, défense : {joueur.defense}')
     print()
 """
+
 
 
 

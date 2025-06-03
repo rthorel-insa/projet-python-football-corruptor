@@ -71,6 +71,10 @@ class Match:
                 self.vainqueur = self.domicile
             else:
                 self.vainqueur = self.exterieur
+                
+        if type(self.vainqueur.nom) != type('') :
+            print(self.vainqueur.nom)
+            self.vainqueur = self.vainqueur.nom
             
         return self.score, self.vainqueur
                 

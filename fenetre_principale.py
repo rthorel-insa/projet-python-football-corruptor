@@ -252,8 +252,6 @@ class FenetreEquipe(tk.Tk):
         self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
         self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
     
-        
-        self.controlleur.championnat.afficher_match_journee()
     
     def aide(self, event):
         tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la fenetre principale de FOOTBALL CORRUPTOR !\n\n"

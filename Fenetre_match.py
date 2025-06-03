@@ -1,4 +1,5 @@
 import tkinter as tk 
+from random import randint
 
 
 class Fenetre_match(tk.Toplevel):
@@ -95,8 +96,11 @@ class Fenetre_match(tk.Toplevel):
         self.nb_buts_ext = tk.Label(self.frame_droite, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.nb_buts_ext.pack(side = tk.BOTTOM, padx=20)
         
+        self.score_ext = tk.Label(self.frame_droite, text = f"Nombre de buts : {self.match.score[1]}", font=("Helvetica", 13, "bold"))
+        self.score_ext.pack()
         
         
+
         #### Bouton prochain tour
         self.lancer_tour = tk.Button(self.frame_bas, text = 'Lancer le tour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
         self.lancer_tour.pack(pady=20)
@@ -115,7 +119,15 @@ class Fenetre_match(tk.Toplevel):
             self.initialiser_vue()
             
         else :
-            if self.match.score[0] < self.match.score[1] :
+            if self.match.score[0] == self.match.score[1] :
+                gagnant = randint(0,1)
+                
+                if gagnant :
+                    self.match.vainqueur = self.match.exterieur
+                else :
+                    self.match.vainqueur =  self.domicile
+            
+            elif self.match.score[0] < self.match.score[1] :
                 self.match.vainqueur = self.match.exterieur
                 
             else :

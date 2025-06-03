@@ -27,7 +27,10 @@ class Controlleur :
         self.argent = None # défini par le niveau de difficulté
         self.fame = None     # défini par le niveau de difficulté
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
-       
+        
+        self.sponsor_actuel = None
+        self.nb_tours_sponsor = 0
+        
         self.nb_triches = 0
         self.attaque_equipe = None
         self.defense_equipe = None
@@ -132,14 +135,15 @@ class Controlleur :
             i_sponsor = 1
         elif choix == "Petite marque":
             i_sponsor = 2
-            
+         
         sponso = self.liste_sponsors[i_sponsor]
         sponsor_signe = self.gestion_sponsors.signature(self.fame, sponso.note)
         if sponsor_signe:
             self.argent += sponso.argent
             self.fame += sponso.fame
-        
-        return sponsor_signe
+            self.sponsor_actuel = sponso.nom
+            self.nb_tours_sponsor = rd.randint(2,5)
+        return sponsor_signe, self.nb_tours_sponsor
 
 
     def donnees_fenetre_achat_joueur(self): 
@@ -174,17 +178,7 @@ class Controlleur :
     
     def execute_choix_action(self) : # A COMPLETER
         
-        if self.action_joueur == ('Grosse marque' or 'Moyenne marque' or 'Petite marque') :
-            #tk.messagebox.showinfo('Sponsoring', message = "Vous avez choisi de vous faire sponsoriser.\nLa marque va decider si elle accepte ou non.")
-            
-            if self.action_joueur == 'Grosse marque' :
-                self.confirmation_sponsors(0)
-            
-            if self.action_joueur == 'Moyenne marque' :
-                self.confirmation_sponsors(1)
-            
-            if self.action_joueur == 'Petite marque' :
-                self.confirmation_sponsors(2)
+        
                 
         self.lance_match()
             
@@ -264,34 +258,9 @@ class Controlleur :
         self.championnat.simule_journee_match(nom_vainqueur, score)
         #self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
             
-            
-"""        
-        #but en or en cas d'égalité
-        if match_joueur["score"][0] == match_joueur["score"][1]:
-<<<<<<< HEAD
-            gagnant = rd.randint(0, 1)
-=======
-            gagnant = random.randint(0, 1)
->>>>>>> main
-            match_joueur["score"][gagnant] += 1
         
-        #on détermine le vainqueur
-        if match_joueur["score"][0] > match_joueur["score"][1]: 
-            match_joueur["vainqueur"] = match_joueur["domicile"]
-        else:
-            match_joueur["vainqueur"] = match_joueur["extérieur"]
-        
-        #ici on fait tourner tout le championnat
-        self.championnat.simule_journee_match(match_joueur["vainqueur"], match_joueur["score"])
-        
-"""      
-"""  
-    def test_fin_de_partie(self) : # A COMPLETER
-    
-    def tour_suivant(self):
-        self.tours += 1
-    
-"""
+   
+
 
 
    

@@ -154,17 +154,19 @@ class Fenetre_secondaire(tk.Toplevel) :
 
     def choix_sponsoring(self, event) :
         choix = self.choix.get()
-        signature = self.controlleur.confirmation_sponsors(choix) # Booléen
+        signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
 
         for widget in self.winfo_children() :
             widget.destroy()
         
         if signature:
-            self.signature_reussie = tk.Label(self, text = "Félicitations, le sponsor est signé")
+            self.signature_reussie = tk.Label(self, text = "Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours")
         else:
             self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...")
-        
-        
+            
+        self.bout_choix = tk.Button(self, text = "Accepter la décision", bg="dodger blue3", fg="white", font=("Helvetica", 10))
+        self.bout_choix.pack(side = tk.TOP)
+        self.bout_choix.bind('<Button-1>', self.accepter_sans_choix)
 
     def fenetre_achat(self) :
         self.geometry("750x600")
@@ -278,6 +280,9 @@ class Fenetre_secondaire(tk.Toplevel) :
         
         self.destroy()
         self.controlleur.execute_choix_action()
+        
+    def accepter_sans_choix(self, event):
+        self.controlleur.lance_match()
     
     def retour(self, event) :
         for widget in self.winfo_children() :

@@ -5,7 +5,6 @@ from Championnat import Championnat
 from Match import Match
 from Fenetre_match import Fenetre_match
 
-#%%
 
 if __name__ == "__main__":
     controlleur = Controlleur(1500, 1200)

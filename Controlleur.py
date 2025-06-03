@@ -206,7 +206,7 @@ class Controlleur :
             smm_points += 5
         if self.difficulte == 'difficile':
             smm_points += 10
-        if """points de l'équipe == 54 le max je crois""": # A COMPLETER
+        if self.championnat.points[self.nom_equipe_joueur] == 54:
             smm_points += 20
         
         resultats = []

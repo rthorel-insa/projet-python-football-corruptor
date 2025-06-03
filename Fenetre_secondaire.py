@@ -160,12 +160,14 @@ class Fenetre_secondaire(tk.Toplevel) :
             widget.destroy()
         
         if signature:
-            self.signature_reussie = tk.Label(self, text = "Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours")
+            self.signature_reussie = tk.Label(self, text = f"Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours", font=("Helvetica", 10))
+            self.signature_reussie.pack(anchor = tk.CENTER)
         else:
-            self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...")
+            self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...", font=("Helvetica", 10))
+            self.signature_rate.pack(anchor = tk.CENTER)
             
         self.bout_choix = tk.Button(self, text = "Accepter la décision", bg="dodger blue3", fg="white", font=("Helvetica", 10))
-        self.bout_choix.pack(side = tk.TOP)
+        self.bout_choix.pack(side = tk.BOTTOM)
         self.bout_choix.bind('<Button-1>', self.accepter_sans_choix)
 
     def fenetre_achat(self) :

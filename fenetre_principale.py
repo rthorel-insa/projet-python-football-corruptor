@@ -269,8 +269,16 @@ class FenetreEquipe(tk.Tk):
         
         if choix != "Non" :
             
-            fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
-            fenetre_secondaire.mainloop()
+            if choix == "Sponsoring" and self.controlleur.sponsor_actuel == None:
+                
+                fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
+                fenetre_secondaire.mainloop()
+            
+            else:
+                
+                fenetre_secondaire = Fenetre_secondaire(self.controlleur, choix)
+                fenetre_secondaire.mainloop()
+                
         
         else :
             self.controlleur.execute_choix_action()

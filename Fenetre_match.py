@@ -119,13 +119,15 @@ class Fenetre_match(tk.Toplevel):
             self.initialiser_vue()
             
         else :
+            
+            
             if self.match.score[0] == self.match.score[1] :
                 gagnant = randint(0,1)
                 
                 if gagnant :
                     self.match.vainqueur = self.match.exterieur
                 else :
-                    self.match.vainqueur =  self.domicile
+                    self.match.vainqueur =  self.match.domicile
             
             elif self.match.score[0] < self.match.score[1] :
                 self.match.vainqueur = self.match.exterieur
@@ -134,6 +136,8 @@ class Fenetre_match(tk.Toplevel):
                 self.match.vainqueur = self.match.domicile
 
             self.destroy()
+            
+            nom_vainqueur = self.match.vainqueur.nom
             
             self.controlleur.simuler_les_matchs(self.match.vainqueur.nom, self.match.score)
         

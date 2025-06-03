@@ -7,7 +7,7 @@ import random as rd
 from Sponsoring import Sponsoring
 from Championnat import Championnat
 import csv
-import Match
+from Match import Match
 from Fenetre_match import Fenetre_match
 # Ici la définition de la classe
 
@@ -177,9 +177,6 @@ class Controlleur :
 
     
     def execute_choix_action(self) : # A COMPLETER
-        
-        
-                
         self.lance_match()
             
       
@@ -244,7 +241,7 @@ class Controlleur :
                     n_match_joueur = str(numero_match)
            
         #on initialise le match du joueur
-        match_joueur = Match.Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
+        match_joueur = Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
         
         #ici on fait tourner tout le match du joueur (c'est ici qu'il faudra intégrer la simulation de la triche)
         

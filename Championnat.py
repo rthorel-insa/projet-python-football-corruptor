@@ -20,11 +20,7 @@ class Championnat :
         self.etablir_classement_init()
         self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"] #C'est mieux d'avoir l'objet
         #self.adversaire_suivant = self.calendrier["1"]["0"]["extérieur"].nom
-        
-        for e in self.liste_equipes:
-            print(type(e), e)
-        
-        
+              
     def etablir_classement_init(self) :
         for equipe in self.liste_equipes :
             self.classement.append([equipe.nom, 0]) #de la forme [nom equipe, nbr points]
@@ -45,6 +41,7 @@ class Championnat :
                 
                 domicile = equipes[i]
                 extérieur = equipes[len(equipes) - i - 1]
+                
                 calendrier[f"{journee}"][str(i)]["domicile"] = domicile
                 calendrier[f"{journee}"][str(i)]["extérieur"] = extérieur
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
@@ -141,6 +138,7 @@ class Championnat :
 
 mercato = Mercato(5, "facile", "joueur")
 championnat = Championnat(mercato.liste_equipes, mercato.liste_equipes[0])
+print(championnat.calendrier["1"]["0"]["extérieur"].nom)
  
  
           

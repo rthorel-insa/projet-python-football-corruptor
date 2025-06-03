@@ -200,9 +200,22 @@ class Fenetre_secondaire(tk.Toplevel) :
 
     def fenetre_achat(self) :
         self.geometry("750x600")
+        
+        
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
 
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Achat joueur", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
+
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Achat joueur", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        self.explications_sponso = tk.Label(self, text="Bienvenu dans la fenetre d'achat de joueur !\nVous avez le choix entre trois joueurs possibles. Pour chaque joueur vous est indiqué l'argent qu'ils coutent et leurs poins d'attaque et de defense.", font=("Helvetica", 12), wraplength=700)
+        self.explications_sponso.pack(pady=40)
+
         
         self.liste_joueur_achat = self.controlleur.donnees_fenetre_achat_joueur()
         
@@ -227,32 +240,32 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.espace0 = tk.Label(self, text = "")
         self.espace0.pack(side = tk.TOP)
         
-        self.joueur1 = tk.Radiobutton(self, text = nom_joueur1, variable = self.choix_ach, value = 0, font=("Helvetica", 10))
+        self.joueur1 = tk.Radiobutton(self, text = nom_joueur1, variable = self.choix_ach, value = 0, font=("Helvetica", 12, "bold"))
         self.joueur1.pack(side = tk.TOP)
-        self.infos_joueur1 = tk.Label(self, text=f"Attaque : {attaque_joueur1}, Défense : {defense_joueur1}, Valeur : {valeur_joueur1}")
+        self.infos_joueur1 = tk.Label(self, text=f"Attaque : {attaque_joueur1}, Défense : {defense_joueur1}, Valeur : {valeur_joueur1}", font=("Helvetica", 12))
         self.infos_joueur1.pack(side = tk.TOP)
         
         self.espace1 = tk.Label(self, text = "")
         self.espace1.pack(side = tk.TOP)
         
-        self.joueur2 = tk.Radiobutton(self, text = nom_joueur2, variable = self.choix_ach, value = 1, font=("Helvetica", 10))
+        self.joueur2 = tk.Radiobutton(self, text = nom_joueur2, variable = self.choix_ach, value = 1, font=("Helvetica", 12, "bold"))
         self.joueur2.pack(side = tk.TOP)
-        self.infos_joueur2 = tk.Label(self, text=f"Attaque : {attaque_joueur2}, Défense : {defense_joueur2}, Valeur : {valeur_joueur2}")
+        self.infos_joueur2 = tk.Label(self, text=f"Attaque : {attaque_joueur2}, Défense : {defense_joueur2}, Valeur : {valeur_joueur2}", font=("Helvetica", 12))
         self.infos_joueur2.pack(side = tk.TOP)
         
         self.espace2 = tk.Label(self, text = "")
         self.espace2.pack(side = tk.TOP)
 
-        self.joueur3 = tk.Radiobutton(self, text = nom_joueur3, variable = self.choix_ach, value = 2, font=("Helvetica", 10))
+        self.joueur3 = tk.Radiobutton(self, text = nom_joueur3, variable = self.choix_ach, value = 2, font=("Helvetica", 12, "bold"))
         self.joueur3.pack(side = tk.TOP)
-        self.infos_joueur3 = tk.Label(self, text=f"Attaque : {attaque_joueur3}, Défense : {defense_joueur3}, Valeur : {valeur_joueur3}")
+        self.infos_joueur3 = tk.Label(self, text=f"Attaque : {attaque_joueur3}, Défense : {defense_joueur3}, Valeur : {valeur_joueur3}", font=("Helvetica", 12))
         self.infos_joueur3.pack(side = tk.TOP)
         
         self.espace3 = tk.Label(self, text = "")
         self.espace3.pack(side = tk.TOP)
         
-        self.bout_choix2 = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 10))
-        self.bout_choix2.pack(side = tk.TOP)
+        self.bout_choix2 = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 15))
+        self.bout_choix2.pack(side = tk.TOP, pady=30)
         self.bout_choix2.bind('<Button-1>', self.choix_achat)
 
     def choix_achat(self, event):
@@ -260,6 +273,19 @@ class Fenetre_secondaire(tk.Toplevel) :
         for widget in self.winfo_children() :
             widget.destroy()
             
+            
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
+
+
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Achat joueur", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        
         transfert_accepte = self.controlleur.confirmation_transfert(self.choix_ach.get())
         
         if transfert_accepte:
@@ -267,37 +293,38 @@ class Fenetre_secondaire(tk.Toplevel) :
             nom_joueurs, att_joueurs, def_joueurs, val_joueurs = self.controlleur.get_liste_attrib_eq()
             print("o")
             
+            
             self.choix_rpl = tk.StringVar()
             self.choix_rpl.set(nom_joueurs[0])
             
-            self.equipe = tk.Label(self, text = "Votre équipe actuelle, choisissez avec quel(le) joueur(euse) vous allez changer")
-            self.equipe.pack(side = tk.TOP)
+            self.equipe = tk.Label(self, text = "Votre équipe actuelle, choisissez avec quel(le) joueur(euse) vous allez changer", font=("Helvetica", 12, "bold"))
+            self.equipe.pack(side = tk.TOP, pady=30)
             
-            self.joueur0 = tk.Radiobutton(self, text = f"{nom_joueurs[0]} : Attaque : {att_joueurs[0]}, Défense : {def_joueurs[0]}", variable = self.choix_rpl, value = nom_joueurs[0], font=("Helvetica", 10))
+            self.joueur0 = tk.Radiobutton(self, text = f"{nom_joueurs[0]} : Attaque : {att_joueurs[0]}, Défense : {def_joueurs[0]}", variable = self.choix_rpl, value = nom_joueurs[0], font=("Helvetica", 12))
             self.joueur0.pack(side = tk.TOP)
             
-            self.joueur1 = tk.Radiobutton(self, text = f"{nom_joueurs[1]} : Attaque : {att_joueurs[1]}, Défense : {def_joueurs[1]}", variable = self.choix_rpl, value = nom_joueurs[1], font=("Helvetica", 10))
+            self.joueur1 = tk.Radiobutton(self, text = f"{nom_joueurs[1]} : Attaque : {att_joueurs[1]}, Défense : {def_joueurs[1]}", variable = self.choix_rpl, value = nom_joueurs[1], font=("Helvetica", 12))
             self.joueur1.pack(side = tk.TOP)
             
-            self.joueur2 = tk.Radiobutton(self, text = f"{nom_joueurs[2]} : Attaque : {att_joueurs[2]}, Défense : {def_joueurs[2]}", variable = self.choix_rpl, value = nom_joueurs[2], font=("Helvetica", 10))
+            self.joueur2 = tk.Radiobutton(self, text = f"{nom_joueurs[2]} : Attaque : {att_joueurs[2]}, Défense : {def_joueurs[2]}", variable = self.choix_rpl, value = nom_joueurs[2], font=("Helvetica", 12))
             self.joueur2.pack(side = tk.TOP)
             
-            self.joueur3 = tk.Radiobutton(self, text = f"{nom_joueurs[3]} : Attaque : {att_joueurs[3]}, Défense : {def_joueurs[3]}", variable = self.choix_rpl, value = nom_joueurs[3], font=("Helvetica", 10))
+            self.joueur3 = tk.Radiobutton(self, text = f"{nom_joueurs[3]} : Attaque : {att_joueurs[3]}, Défense : {def_joueurs[3]}", variable = self.choix_rpl, value = nom_joueurs[3], font=("Helvetica", 12))
             self.joueur3.pack(side = tk.TOP)
             
-            self.joueur4 = tk.Radiobutton(self, text = f"{nom_joueurs[4]} : Attaque : {att_joueurs[4]}, Défense : {def_joueurs[4]}", variable = self.choix_rpl, value = nom_joueurs[4], font=("Helvetica", 10))
+            self.joueur4 = tk.Radiobutton(self, text = f"{nom_joueurs[4]} : Attaque : {att_joueurs[4]}, Défense : {def_joueurs[4]}", variable = self.choix_rpl, value = nom_joueurs[4], font=("Helvetica", 12))
             self.joueur4.pack(side = tk.TOP)
             
-            self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 10))
-            self.bout_choix.pack(side = tk.TOP)
+            self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 15))
+            self.bout_choix.pack(side = tk.TOP, pady=40)
             self.bout_choix.bind('<Button-1>', self.gestion_fin_achat)
        
         else:
             print("n")
-            self.refus = tk.Label(self, text = "Vous n'avez pas l'argent...")
-            self.refus.pack(side = tk.TOP)
-            self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-            self.oui.pack(anchor = tk.CENTER)
+            self.refus = tk.Label(self, text = "Vous n'avez pas l'argent...", font=("Helvetica", 12, "bold"))
+            self.refus.pack(side = tk.TOP, pady=30)
+            self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 15, "bold"), bg="dodger blue3", fg="white")
+            self.oui.pack(anchor = tk.CENTER, pady=30)
             self.oui.bind('<Button-1>', self.accepter)
       
     def gestion_fin_achat(self, event):

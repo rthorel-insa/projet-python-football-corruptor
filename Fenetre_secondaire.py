@@ -27,23 +27,34 @@ class Fenetre_secondaire(tk.Toplevel) :
     def fenetre_triche(self) : #A COMPLETER
         self.geometry("750x600")
 
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Triche", font=("Helvetica", 20, "bold"), bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
+
+
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Triche", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        self.explications_sponso = tk.Label(self, text="Bienvenu dans la fenetre de triche !\nChoisissez votre type de triche", font=("Helvetica", 12), wraplength=700)
+        self.explications_sponso.pack(pady=40)
         
         self.choix = tk.StringVar()
         self.choix.set("arbitre")
 
-        self.arbitre = tk.Radiobutton(self, text = "Corrompre les arbitres", variable = self.choix, value= "arbitre", font=("Helvetica", 10))
+        self.arbitre = tk.Radiobutton(self, text = "Corrompre les arbitres", variable = self.choix, value= "arbitre", font=("Helvetica", 12, "bold"))
         self.arbitre.pack(side = tk.TOP)
 
-        self.sabotage =  tk.Radiobutton(self, text = "Saboter les adversaires", variable = self.choix, value= "sabotage", font=("Helvetica", 10))
+        self.sabotage =  tk.Radiobutton(self, text = "Saboter les adversaires", variable = self.choix, value= "sabotage", font=("Helvetica", 12, "bold"))
         self.sabotage.pack()
 
-        self.blessure =  tk.Radiobutton(self, text = "Blesser un joueur adverse", variable = self.choix, value= "blessure", font=("Helvetica", 10))
+        self.blessure =  tk.Radiobutton(self, text = "Blesser un joueur adverse", variable = self.choix, value= "blessure", font=("Helvetica", 12, "bold"))
         self.blessure.pack(side = tk.TOP)
 
-        self.bout_triche = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 10))
-        self.bout_triche.pack(side = tk.TOP)
+        self.bout_triche = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 15))
+        self.bout_triche.pack(side = tk.TOP, pady=30)
         self.bout_triche.bind('<Button-1>', self.choix_triche)
         
     def choix_triche(self, event):
@@ -63,37 +74,56 @@ class Fenetre_secondaire(tk.Toplevel) :
         for widget in self.winfo_children() :
             widget.destroy()
 
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Triche", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
 
-        self.explication = tk.Label(self, text = "Vous allez corrompre les arbitres du prochain match. Il y  a un risque de se faire prendre et de perdre en popularité.\nVoulez vous continuer ?")
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Triche", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        
+
+        self.explication = tk.Label(self, text = "Vous allez corrompre les arbitres du prochain match. Il y  a un risque de se faire prendre et de perdre en popularité.\nVoulez vous continuer ?", font=("Helvetica", 12, "bold"), wraplength=500)
         self.explication.pack(side = tk.TOP, pady = 100)
 
         self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.W)
+        self.oui.pack(anchor = tk.E)
         self.oui.bind('<Button-1>', self.accepter)
 
         self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.E)
+        self.non.pack(anchor = tk.W)
         self.non.bind('<Button-1>', self.retour)
 
     def saboter_equipe(self) : #A COMPLETER
 
         for widget in self.winfo_children() :
                 widget.destroy()
+                
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
 
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Saboter une equipe", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
 
-        self.explication = tk.Label(self, text = "Vous allez saboter la prochaine équipe que vous affronterez. Il y des risques de se faire prendre.\nVoulez vous continuer ?")
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Triche", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+    
+
+        self.explication = tk.Label(self, text = "Vous allez saboter la prochaine équipe que vous affronterez. Il y des risques de se faire prendre.\nVoulez vous continuer ?", font=("Helvetica", 12, "bold"), wraplength=500)
         self.explication.pack(side = tk.TOP, pady = 100)
 
         self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.W)
+        self.oui.pack(anchor = tk.E)
         self.oui.bind('<Button-1>', self.accepter)
 
         self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.E)
+        self.non.pack(anchor = tk.W)
         self.non.bind('<Button-1>', self.retour)
 
 
@@ -101,19 +131,29 @@ class Fenetre_secondaire(tk.Toplevel) :
 
         for widget in self.winfo_children() :
                 widget.destroy()
+                
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
 
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Blesser un joueur", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
 
-        self.explication = tk.Label(self, text = "Vous allez volontairement blesser un joueur lors de la prochaine rencontre pour diminuer ses stats. Il y des risques de se faire prendre.\nVoulez vous continuer ?")
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Triche", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        
+
+        self.explication = tk.Label(self, text = "Vous allez volontairement blesser un joueur lors de la prochaine rencontre pour diminuer ses stats. Il y des risques de se faire prendre.\nVoulez vous continuer ?", font=("Helvetica", 12, "bold"), wraplength=500)
         self.explication.pack(side = tk.TOP, pady = 100)
 
         self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.W)
+        self.oui.pack(anchor = tk.E)
         self.oui.bind('<Button-1>', self.accepter)
 
         self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.E)
+        self.non.pack(anchor = tk.W)
         self.non.bind('<Button-1>', self.retour)
 
 

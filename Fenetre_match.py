@@ -1,4 +1,5 @@
 import tkinter as tk 
+from random import randint
 
 
 class Fenetre_match(tk.Toplevel):
@@ -69,7 +70,15 @@ class Fenetre_match(tk.Toplevel):
             self.initialiser_vue()
             
         else :
-            if self.match.score[0] < self.match.score[1] :
+            if self.match.score[0] == self.match.score[1] :
+                gagnant = randint(0,1)
+                
+                if gagnant :
+                    self.match.vainqueur = self.match.exterieur
+                else :
+                    self.match.vainqueur =  self.domicile
+            
+            elif self.match.score[0] < self.match.score[1] :
                 self.match.vainqueur = self.match.exterieur
                 
             else :

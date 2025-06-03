@@ -258,34 +258,9 @@ class Controlleur :
         self.championnat.simule_journee_match(nom_vainqueur, score)
         #self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
             
-            
-"""        
-        #but en or en cas d'égalité
-        if match_joueur["score"][0] == match_joueur["score"][1]:
-<<<<<<< HEAD
-            gagnant = rd.randint(0, 1)
-=======
-            gagnant = random.randint(0, 1)
->>>>>>> main
-            match_joueur["score"][gagnant] += 1
         
-        #on détermine le vainqueur
-        if match_joueur["score"][0] > match_joueur["score"][1]: 
-            match_joueur["vainqueur"] = match_joueur["domicile"]
-        else:
-            match_joueur["vainqueur"] = match_joueur["extérieur"]
-        
-        #ici on fait tourner tout le championnat
-        self.championnat.simule_journee_match(match_joueur["vainqueur"], match_joueur["score"])
-        
-"""      
-"""  
-    def test_fin_de_partie(self) : # A COMPLETER
-    
-    def tour_suivant(self):
-        self.tours += 1
-    
-"""
+   
+
 
 
    

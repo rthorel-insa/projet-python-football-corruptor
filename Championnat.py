@@ -70,6 +70,8 @@ class Championnat :
         max_points = 0
         equipes = self.liste_equipes
         
+        self.afficher_match_journee()
+        
         for i in range(5):
             
             domicile = self.calendrier[f"{self.journee_championnat}"][str(i)]["domicile"]
@@ -85,8 +87,14 @@ class Championnat :
                 nom_vainqueur = self.calendrier[f"{self.journee_championnat}"][str(i)]["vainqueur"].nom
                 print(f'le vainqueur est {nom_vainqueur}')
                 
-                self.points[nom_vainqueur] += 3
-            
+                
+                if type(nom_vainqueur) != type('') :
+                    print()
+                    print(nom_vainqueur.nom)
+                    print()
+                else :
+                    self.points[nom_vainqueur] += 3
+                
                 
             #on intègre les résultats du match du joueur
             else:
@@ -117,8 +125,11 @@ class Championnat :
                 if match["extérieur"] == self.equipe_joueur:
                     self.adversaire_suivant.nom = match["domicile"]
                     adversaire_trouve = True
+        
         print('simulation de journée terminée')
         print(self.points)
+        print()
+        print()
         
     def afficher_match_journee(self) :
         for numero_match in range(len(self.calendrier[str(self.journee_championnat)])) :

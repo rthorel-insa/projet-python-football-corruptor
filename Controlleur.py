@@ -177,16 +177,7 @@ class Controlleur :
 
     
     def execute_choix_action(self) : # A COMPLETER
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
->>>>>>> main
-=======
->>>>>>> main
-=======
->>>>>>> main
         self.lance_match()
             
       

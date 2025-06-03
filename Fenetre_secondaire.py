@@ -19,7 +19,10 @@ class Fenetre_secondaire(tk.Toplevel) :
             self.fenetre_triche()
             
         if self.titre == 'Sponsoring' :
-            self.fenetre_sponsoring()
+            if self.controlleur.sponsor_actuel == None:
+                self.fenetre_sponsoring()
+            else:
+                self.fenetre_erreur()
         
         if self.titre == 'Achat' :
             self.fenetre_achat()
@@ -371,6 +374,13 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.controlleur.remplacement_joueur(self.liste_joueur_achat[self.choix_ach.get()], self.choix_rpl.get(), self.choix_ach.get())
         self.controlleur.lance_match()
         self.destroy()
+        
+    def fenetre_erreur(self):
+        """
+        fenetre qui se lance quand le joueur fais une action qu'il n'a pas le droit de faire
+        """
+        self.msg_erreur = tk.Label(self, text = "Tu as déjà un sponsor, ferme la fenêtre et choisis une autre option... ")
+        self.msg_erreur.pack(side = tk.TOP)
 
     def accepter(self, event) : #A COMPLETER
         

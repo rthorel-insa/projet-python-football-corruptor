@@ -42,11 +42,15 @@ class Match:
                 if action_joueur == "blessure":
                     perf_def_domicile -= 20   
         
-        if random.random() < perf_att_domicile/(perf_att_domicile + perf_def_exterieur): 
-            self.score[0] += 1
+        if random.random() < perf_att_domicile/(perf_att_domicile + perf_def_exterieur):
+            chance = random.randint(1,10)
+            if chance > 5:
+                self.score[0] += 1
             
         if random.random() < perf_att_exterieur/(perf_att_exterieur + perf_def_domicile):
-            self.score[1] += 1
+            chance = random.randint(1,10)
+            if chance > 5:
+                self.score[1] += 1
             
         self.tour_passe += 1 #permet d'avoir l'avancée des tours
 

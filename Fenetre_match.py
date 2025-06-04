@@ -32,7 +32,6 @@ class Fenetre_match(tk.Toplevel):
         self.frame_bas = tk.Frame(self, bg="lightblue",height=150)
         self.frame_bas.pack(side="bottom", fill="x")        
         #Frame separation bas
-<<<<<<< Updated upstream
         self.frame_separation_bas = tk.Frame(self, bg="black", height=5)
         self.frame_separation_bas.pack(side="bottom", fill="x")
 
@@ -48,25 +47,8 @@ class Fenetre_match(tk.Toplevel):
         self.frame_droite.pack(side="right", fill="y")
         #Frame separation droite
         self.frame_separation_droite = tk.Frame(self, bg="black", width=5)
-=======
-        self.frame_separation_bas = tk.Frame(self.root, bg="black", height=5)
-        self.frame_separation_bas.pack(side="bottom", fill="x")
 
-        #Frame gauche
-        self.frame_gauche = tk.Frame(self.root, bg="lightgrey", width=350)
-        self.frame_gauche.pack(side="left", fill="y")
-        #Frame separation gauche
-        self.frame_separation_gauche = tk.Frame(self.root, bg="black", width=5)
-        self.frame_separation_gauche.pack(side="left", fill="y")
-
-        #Frame droite
-        self.frame_droite = tk.Frame(self.root, bg="lightgrey",width=350)
-        self.frame_droite.pack(side="right", fill="y")
-        #Frame separation droite
-        self.frame_separation_droite = tk.Frame(self.root, bg="black", width=5)
->>>>>>> Stashed changes
         self.frame_separation_droite.pack(side="right", fill="y")
-        
         
         #######################  Widgets
 
@@ -80,7 +62,6 @@ class Fenetre_match(tk.Toplevel):
     
         #### Equipe domicile
     
-<<<<<<< Updated upstream
         self.lab_domicile = tk.Label(self.frame_gauche, text = f"Equipe domicile :\n{self.match.domicile.nom}", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.lab_domicile.pack(padx=20, pady=40)
         
@@ -95,21 +76,11 @@ class Fenetre_match(tk.Toplevel):
         
         self.nb_buts_dom = tk.Label(self.frame_gauche, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.nb_buts_dom.pack(side = tk.BOTTOM, padx=20)
-=======
-        self.lab_domicile = tk.Label(self.frame_gauche, text = f"Equipe domicile :\n{self.match.domicile.nom}", font=("Helvetica", 13, "bold"))
-        self.lab_domicile.pack()
-        
-        self.perf_att_dom = tk.Label(self.frame_gauche, text = f"Points d'attaque : {self.match.domicile.perf_attaque}", font=("Helvetica", 12, "bold")) #voir ou le placer
-        self.perf_att_dom.pack()
-        
-        self.score_dom = tk.Label(self.frame_gauche, text = f"Nombre de buts : {self.match.score[0]}", font=("Helvetica", 13, "bold"))
-        self.score_dom.pack()
->>>>>>> Stashed changes
+
         
         
         #### Equipe extérieur
     
-<<<<<<< Updated upstream
         self.lab_exterieur = tk.Label(self.frame_droite, text = f"Equipe exterieure :\n{self.match.exterieur.nom}", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.lab_exterieur.pack(padx=20, pady=40)
         
@@ -128,19 +99,7 @@ class Fenetre_match(tk.Toplevel):
 
         
 
-=======
-        self.lab_exterieur = tk.Label(self.frame_droite, text = f"Equipe exterieure :\n{self.match.exterieur.nom}", font=("Helvetica", 13, "bold"))
-        self.lab_exterieur.pack()
-        
-        self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {self.match.exterieur.perf_attaque}", font=("Helvetica", 12, "bold")) #voir ou le placer
-        self.perf_att_ext.pack()
-        
-        self.score_ext = tk.Label(self.frame_droite, text = f"Nombre de buts : {self.match.score[1]}", font=("Helvetica", 13, "bold"))
-        self.score_ext.pack()
-        
-        
-        
->>>>>>> Stashed changes
+
         #### Bouton prochain tour
         self.lancer_tour = tk.Button(self.frame_bas, text = 'Lancer le tour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
         self.lancer_tour.pack(pady=20)

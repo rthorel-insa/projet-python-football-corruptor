@@ -48,8 +48,8 @@ class Fenetre_match(tk.Toplevel):
         self.frame_droite.pack(side="right", fill="y")
         #Frame separation droite
         self.frame_separation_droite = tk.Frame(self, bg="black", width=5)
+
         self.frame_separation_droite.pack(side="right", fill="y")
-        
         
         #######################  Widgets
 

@@ -217,10 +217,8 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.explications_sponso = tk.Label(self, text="Bienvenu dans la fenetre de sponsoring !\nVous avez le choix entre trois sponsors possible. Pour chaque sponsor vous est indiqué l'argent qu'ils vons donnerons et les points de fame que vous gagnerez.\nATTENTION : choisir un sponsor ne vous garanti pas son obtention, le sponsor peut accepter ou refuser votre offre en fonction de vos points de popularité !", font=("Helvetica", 12), wraplength=700)
         self.explications_sponso.pack(pady=40)
         
-        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
-        self.gros_titre.pack(side = tk.TOP)
 
-        
+
         self.liste_sponsors = self.controlleur.donnees_fenetre_sponsors()
 
         self.choix = tk.StringVar()
@@ -254,7 +252,9 @@ class Fenetre_secondaire(tk.Toplevel) :
         
         choix = self.choix.get()
         signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
-        self.controlleur.nb_tours_sponsor = nb_tours_sponsors
+
+        self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+
         
         for widget in self.winfo_children() :
             widget.destroy()

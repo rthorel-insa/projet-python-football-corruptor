@@ -35,6 +35,7 @@ class Controlleur :
         self.attaque_equipe = None
         self.defense_equipe = None
         self.niveau_equipe = None
+        self.points_equipe = 0
     
     def valeur_selon_diff(self, nom_equipe_joueur) : # A COMPLETER
         
@@ -69,7 +70,6 @@ class Controlleur :
         """
         Permet de lier la fenetre avec le controlleur
 
-        Parameters
         ----------
         vue : Fenetre tkinter
 
@@ -83,15 +83,6 @@ class Controlleur :
     def ajouter_equipe(self, equipe) :
         """
         Permet d'ajouter les équipes dans le controlleur
-
-        Parameters
-        ----------
-        equipe : TYPE
-            DESCRIPTION.
-
-        Returns
-        -------
-        None.
 
         """
         self.dico_equipes[equipe.nom] = equipe
@@ -247,11 +238,15 @@ class Controlleur :
            
         #on initialise le match du joueur
         match_joueur = Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
-
+        
     
         fenetre_match = Fenetre_match(match_joueur, self) #on donne le controlleur à la fenetre
 
-        
+        if match_joueur.vainqueur == self.equipe_joueur:
+            self.argent += 30000
+            self.fame += 3
+        else:
+            self.fame -= 1
         
     def simuler_les_matchs(self, nom_vainqueur, score) :
         

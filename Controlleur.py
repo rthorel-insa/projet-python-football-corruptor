@@ -177,7 +177,7 @@ class Controlleur :
     def test_fin_de_partie(self):
         
         fin = False
-        if (self.tours) > len(self.championnat.calendrier): #Valeur au hasard à completer
+        if (self.tours) == 19: #Valeur au hasard à completer
             self.fin_de_partie()
     
     def fin_de_partie(self):
@@ -203,17 +203,17 @@ class Controlleur :
             self.smm_points += 20
         
         resultats = []
-        resultats.append([self.equipe_joueur, self.smm_points]) 
-        with open("data/score.csv", "w", newline="") as f:
+        resultats.append([self.equipe_joueur.nom, self.smm_points]) 
+        with open("data/score.csv", "a", newline="") as f:
             writer = csv.writer(f)
             writer.writerows(resultats)
         
         self.top_5 = [("-----",0)]*5
         liste_score = []
-        with open("data/score.csv", "w", newline="") as f:
+        with open("data/score.csv", "r", newline="") as f:
             reader = csv.reader(f, delimiter=',')
             for row in reader:
-                liste_score.append((row[0], int(row[1])))
+                liste_score.append((row[0], float(row[1])))
         
         liste_score = self.mercato.tri(liste_score, "s")
         if len(liste_score) < 5:
@@ -224,9 +224,13 @@ class Controlleur :
                 self.top_5[i] = liste_score[i]
         
         fenetre_de_fin = Fenetre_secondaire(self, "fin")
+        fenetre_de_fin.fenetre_fin(self.smm_points, self.top_5)
+
         #tk.messagebox.showinfo(title = 'Fin du jeu', message = f'Bravo vous avez fini votre partie.\nVoici votre score : {smm_points}\n Voici le classement des joueurs : \n 1. {top_5[0][0]} : {top_5[0][1]} \n 2. {top_5[1][0]} : {top_5[1][1]} \n 3. {top_5[2][0]} : {top_5[2][1]} \n 4. {top_5[3][0]} : {top_5[3][1]} \n 5. {top_5[4][0]} : {top_5[4][1]}')
         self.vue.destroy()
+     
         
+     
     def get_liste_attrib_eq(self):
         nom_joueurs = []
         att_joueurs = []
@@ -254,24 +258,28 @@ class Controlleur :
                     n_match_joueur = str(numero_match)
            
         #on initialise le match du joueur
-        match_joueur = Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
+        self.match_joueur = Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
         
-    
-        fenetre_match = Fenetre_match(match_joueur, self) #on donne le controlleur à la fenetre
-
-        if match_joueur.vainqueur == self.equipe_joueur:
-            self.argent += 50000
-            self.fame += 5
-            print("vainqueur")
-        else:
-            self.fame -= 1
-            print("perdant")
+        fenetre_match = Fenetre_match(self.match_joueur, self) #on donne le controlleur à la fenetre
         
     def simuler_les_matchs(self, nom_vainqueur, score) :
         
         self.championnat.simule_journee_match(nom_vainqueur, score)
         self.tours = self.championnat.journee_championnat
         
+        if self.match_joueur.vainqueur == self.equipe_joueur:
+            if self.difficulte == 'difficile':               
+                self.argent += 50000
+                self.fame += 5     
+            elif self.difficulte == 'moyen':
+                self.argent += 30000
+                self.fame += 3
+            elif self.difficulte == 'facile':
+                self.fame += 1
+                self.argent += 20000
+        else:
+            self.fame -= 1
+           
 
         self.vue.mise_a_jour() 
         

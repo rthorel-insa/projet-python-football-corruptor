@@ -26,11 +26,11 @@ class Fenetre_secondaire(tk.Toplevel) :
         
         if self.titre == 'Achat' :
             self.fenetre_achat()
+
+        if self.titre == 'fin':
+            self.titre = 'fin'
     
-        if self.titre == "fin":
-            self.fenetre_fin()
-    
-    def fenetre_fin(self):
+    def fenetre_fin(self, smm_points, top_5):
         self.geometry("750x600")
 
         #Frame haut
@@ -43,8 +43,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Merci d'avoir joué", bg = 'lightblue', font=("Georgia", 23, "bold"))
         self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
         
-        top_5 = self.controlleur.top_5
-        self.felicit = tk.Label(self, "WOW, vous avez fait un score de {self.controlleur.smm_points} points !!!")
+        self.felicit = tk.Label(self, "WOW, vous avez fait un score de {smm_points} points !!!")
         self.felicit.pack(side = tk.TOP)
         
         self.annonce = tk.Label(self, text = "\n Voici le classement des joueurs de notre jeu :")

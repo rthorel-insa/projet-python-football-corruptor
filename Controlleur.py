@@ -284,14 +284,24 @@ class Controlleur :
 
         self.vue.mise_a_jour() 
         
+        print('###########')
+        print()
+        
         if self.nb_tours_sponsor == 0 :
-            print('le nombre de tour est a zero')
+            print('Vous pouvez vous faire sponsoriser')
             self.sponsor_actuel = None
         else :
+            print('Vous ne pouvez pas vous faire sponsoriser')
             self.nb_tours_sponsor -=1
             
         self.action_joueur = 'Non'
         self.test_fin_de_partie()
+        
+        print()
+        print(f"Nous sommes à la journée {self.tours} sur 18 \nLe jeu s'arretera à la journée 19")
+        print()
+        print('###########')
+        print()
         
 
 if __name__ == '__main__' :

@@ -105,7 +105,7 @@ class Fenetre_match(tk.Toplevel):
    
     def avancer_tour(self, event) :
         action_joueur = self.controlleur.action_joueur #juste pour le test et il faudra pas oublier de le modifier
-        print(self.controlleur.action_joueur)
+        #print(self.controlleur.action_joueur)
         
         if self.match.tour_passe < 6 :
             self.match.tour(action_joueur)

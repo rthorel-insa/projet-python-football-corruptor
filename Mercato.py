@@ -277,7 +277,7 @@ class Mercato :
         joueur_defensif_trouve = False
         while i_joueur < len(self.liste_joueurs) and not joueur_offensif_trouve and not joueur_defensif_trouve:
             
-            print(f"attaque : {attaque_max} et défense : {defense_max}")
+            #print(f"attaque : {attaque_max} et défense : {defense_max}")
             
             if self.liste_joueurs[i_joueur].attaque > attaque_max and not joueur_offensif_trouve:
                 self.l_choix_joueurs.append(self.liste_joueurs[i_joueur])

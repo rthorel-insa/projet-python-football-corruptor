@@ -290,6 +290,7 @@ class Controlleur :
         else :
             self.nb_tours_sponsor -=1
             
+        self.action_joueur = 'Non'
         self.test_fin_de_partie()
         
 

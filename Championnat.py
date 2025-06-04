@@ -176,8 +176,7 @@ class Championnat :
                 if match["extérieur"] == self.equipe_joueur:
                     self.adversaire_suivant = match["domicile"]
                     adversaire_trouve = True
-        
-        print(self.classement)
+
     
     def afficher_match_journee(self) :
         """

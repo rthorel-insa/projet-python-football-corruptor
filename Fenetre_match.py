@@ -66,10 +66,10 @@ class Fenetre_match(tk.Toplevel):
         self.lab_domicile = tk.Label(self.frame_gauche, text = f"Equipe domicile :\n{self.match.domicile.nom}", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.lab_domicile.pack(padx=20, pady=40)
         
-        self.perf_att_dom = tk.Label(self.frame_gauche, text = f"Points d'attaque : {self.match.domicile.perf_attaque}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_att_dom = tk.Label(self.frame_gauche, text = f"Points d'attaque : {round(self.match.domicile.perf_attaque, 2)}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
         self.perf_att_dom.pack(padx=20, pady=10)
         
-        self.perf_def_dom = tk.Label(self.frame_gauche, text = f"Points de defense : {self.match.domicile.perf_defense}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_def_dom = tk.Label(self.frame_gauche, text = f"Points de defense : {round(self.match.domicile.perf_defense, 2)}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
         self.perf_def_dom.pack(padx=20, pady=10)
         
         self.score_dom = tk.Label(self.frame_gauche, text = f"{self.match.score[0]}", font=("Helvetica", 16, "bold"), bg="lightgrey")
@@ -85,10 +85,10 @@ class Fenetre_match(tk.Toplevel):
         self.lab_exterieur = tk.Label(self.frame_droite, text = f"Equipe exterieure :\n{self.match.exterieur.nom}", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.lab_exterieur.pack(padx=20, pady=40)
         
-        self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {self.match.exterieur.perf_attaque}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {round(self.match.exterieur.perf_attaque, 2)}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
         self.perf_att_ext.pack(padx=20, pady=10)
         
-        self.perf_def_ext = tk.Label(self.frame_droite, text = f"Points de defense : {self.match.exterieur.perf_defense}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
+        self.perf_def_ext = tk.Label(self.frame_droite, text = f"Points de defense : {round(self.match.exterieur.perf_defense, 2)}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
         self.perf_def_ext.pack(padx=20, pady=10)
         
         self.score_ext = tk.Label(self.frame_droite, text = f"{self.match.score[1]}", font=("Helvetica", 16, "bold"), bg="lightgrey")
@@ -105,6 +105,7 @@ class Fenetre_match(tk.Toplevel):
    
     def avancer_tour(self, event) :
         action_joueur = self.controlleur.action_joueur #juste pour le test et il faudra pas oublier de le modifier
+        print(self.controlleur.action_joueur)
         
         if self.match.tour_passe < 6 :
             self.match.tour(action_joueur)

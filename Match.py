@@ -74,6 +74,27 @@ class Match:
                 self.score[1] += 1
             
         self.tour_passe += 1 #permet d'avoir l'avancée des tours
+        
+        if self.tour_passe == 6 :
+            if self.domicile == self.equipe_joueur:
+                #si corruption de l'arbitre, on commence avec un but en plus
+                if action_joueur == "arbitre":
+                    self.score[0] += 1
+                #si sabotage ou blessure, les statistiques de l'équipe adverse sont modifiées
+                if action_joueur == "sabotage":
+                    self.exterieur.perf_attaque += 10
+                    self.exterieur.perf_defense += 10
+                if action_joueur == "blessure":
+                    self.exterieur.perf_defense += 20
+                    
+            elif self.exterieur == self.equipe_joueur :
+                if action_joueur == "arbitre":
+                    self.score[1] += 1
+                if action_joueur == "sabotage":
+                    self.domicile.perf_attaque += 10
+                    self.domicile.perf_defense += 10
+                if action_joueur == "blessure":
+                    self.domicile.perf_defense += 20
 
     def simulation_match(self):  #!!!!!sert uniquement pour les match n'incluant pas l'équipe du joueur!!!!!
         nb_tour = 0

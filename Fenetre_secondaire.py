@@ -8,6 +8,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.title(titre)
         self.titre = titre
         self.controlleur = controlleur
+        self.choix = tk.StringVar()
         
         self.creer_selon_choix()
         
@@ -49,19 +50,19 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.annonce = tk.Label(self, text = "\n Voici le classement des joueurs de notre jeu :")
         self.annonce.pack(side = tk.TOP)
         
-        self.prem = tk.Label(self, text = "1. {top_5[0][0]} : {top_5[0][1]} points")
+        self.prem = tk.Label(self, text = f"1. {top_5[0][0]} : {round(top_5[0][1], 2)} points")
         self.prem.pack(side = tk.TOP)
         
-        self.deu = tk.Label(self, text = "2. {top_5[1][0]} : {top_5[1][1]} points")
+        self.deu = tk.Label(self, text = f"2. {top_5[1][0]} : {round(top_5[1][1], 2)} points")
         self.deu.pack(side = tk.TOP)
         
-        self.tre = tk.Label(self, text = "3. {top_5[2][0]} : {top_5[2][1]} points")
+        self.tre = tk.Label(self, text = f"3. {top_5[2][0]} : {round(top_5[2][1], 2)} points")
         self.tre.pack(side = tk.TOP)
         
-        self.qua = tk.Label(self, text = "4. {top_5[3][0]} : {top_5[3][1]} points")
+        self.qua = tk.Label(self, text = f"4. {top_5[3][0]} : {round(top_5[3][1], 2)} points")
         self.qua.pack(side = tk.TOP)
         
-        self.cin = tk.Label(self, text = "5. {top_5[4][0]} : {top_5[4][1]} points")
+        self.cin = tk.Label(self, text = f"5. {top_5[4][0]} : {round(top_5[4][1], 2)} points")
         self.cin.pack(side = tk.TOP)
     
     def fenetre_triche(self) : #A COMPLETER

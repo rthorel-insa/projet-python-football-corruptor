@@ -252,24 +252,22 @@ class Controlleur :
                     n_match_joueur = str(numero_match)
            
         #on initialise le match du joueur
-        match_joueur = Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
+        self.match_joueur = Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
         
-    
-        fenetre_match = Fenetre_match(match_joueur, self) #on donne le controlleur à la fenetre
-
-        if match_joueur.vainqueur == self.equipe_joueur:
-            self.argent += 50000
-            self.fame += 5
-            print("vainqueur")
-        else:
-            self.fame -= 1
-            print("perdant")
+        fenetre_match = Fenetre_match(self.match_joueur, self) #on donne le controlleur à la fenetre
         
     def simuler_les_matchs(self, nom_vainqueur, score) :
         
         self.championnat.simule_journee_match(nom_vainqueur, score)
         self.tours = self.championnat.journee_championnat
         
+        if self.match_joueur.vainqueur == self.equipe_joueur:
+            self.argent += 50000
+            self.fame += 5
+            print("vainqueur")
+        else:
+            self.fame -= 1
+            print("perdant")
 
         self.vue.mise_a_jour() 
         

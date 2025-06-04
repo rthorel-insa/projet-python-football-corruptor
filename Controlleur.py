@@ -174,7 +174,7 @@ class Controlleur :
         """         
         self.equipe_joueur = self.mercato.transfert(nv_joueur, nom_joueur_actuel, self.liste_indice_achat[i_joueur_dans_liste_achat])
         self.niveau_equipe, self.attaque_equipe, self.defense_equipe = self.mercato.infos_equipe_du_joueur()
-
+        self.argent -= nv_joueur.valeur
     
     def execute_choix_action(self) : # A COMPLETER
 

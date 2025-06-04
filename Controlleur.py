@@ -29,7 +29,8 @@ class Controlleur :
         self.tours = 0       # commence à zéro et fais +1 à chaque appui de tour prochain
         
         self.sponsor_actuel = None
-        self.nb_tours_sponsors = 0
+        self.nb_tours_sponsor = 0
+
         
         self.nb_triches = 0
         self.attaque_equipe = None
@@ -133,8 +134,9 @@ class Controlleur :
             self.argent += sponso.argent
             self.fame += sponso.fame
             self.sponsor_actuel = sponso.nom
-            self.nb_tours_sponsors = rd.randint(2,5)
-        return sponsor_signe, self.nb_tours_sponsors
+
+            self.nb_tours_sponsor = rd.randint(2,5)
+        return sponsor_signe, self.nb_tours_sponsor
 
 
     def donnees_fenetre_achat_joueur(self): 

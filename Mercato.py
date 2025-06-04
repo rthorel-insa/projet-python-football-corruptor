@@ -59,11 +59,11 @@ class Mercato :
         # Création de l'équipe des joueurs
         attribut = "offensif"
         if self.choix_difficulte == "facile":
-            budget_equipe = 800000
+            budget_equipe = 700000
         elif self.choix_difficulte == "moyen":
-            budget_equipe = 600000
+            budget_equipe = 500000
         else:
-            budget_equipe = 400000
+            budget_equipe = 300000
             
         equipe_joueur = Equipe(self.nom_equipe_joueur, budget_equipe, attribut)
         self.liste_equipes.append(equipe_joueur)

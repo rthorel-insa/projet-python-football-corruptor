@@ -10,7 +10,7 @@ if __name__ == "__main__":
     controlleur = Controlleur(1500, 1200)
 
     root = tk.Tk()
-    app = FenetreEquipe(root, controlleur)
+    app = FenetreEquipe(root, controlleur)  
     controlleur.lie_vue(app)
     
     

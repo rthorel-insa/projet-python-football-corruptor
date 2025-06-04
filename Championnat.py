@@ -55,21 +55,25 @@ class Championnat :
         """
         Cette fonction a pour but d'établir dès l'initialisation de championnat tout le programme, c'est à dire les matchs par journée.
         Le dictionnaire résultant stocke également les scores des matchs une fois qu'ils se sont déroulés, et le vainqueur
+        C'est un programmed de type round robin
         """
         
         equipes = self.liste_equipes #on récupère la liste d'objets équipes
         calendrier = dict() #on crée le dictionnaire calendrier
-
+        
+        equipe_fixe = equipes[:1] #la premiere equipe sera fixe
+        equipes_tournantes = equipes[1:] #les autres equipes tournent
+        
         #phase aller
         for journee in range(1, len(equipes)): #ici, on établit le programme des 9 premières journées (matchs allers)
             
             calendrier[f"{journee}"] = dict() #cree un sous dictionnaire pour chaque journee
+            liste_equipes_dynamique = equipe_fixe + equipes_tournantes #ce dictionnaire contient toutes les equipes et change à chaque journée
             
             for i in range(5): #il y a 10 équipes donc 5 matchs par journée
                 calendrier[f"{journee}"][str(i)] = dict() #cree un sous-sous dictionnaire qui couple les equipes domiciles et extérieures
-                
-                domicile = equipes[i] #on prend la première équipe de la liste pour jouer à domicile
-                extérieur = equipes[len(equipes) - i - 1] #on prend la dernière équipe de la liste pour jouer à l'extérieur
+                domicile = liste_equipes_dynamique[i]
+                extérieur = liste_equipes_dynamique[9 - i]
                 
                 #on rentre les deux équipes, ainsi que leur situation (domicile ou extérieur) dans le dictionnaire associé à leur match (numéro de 0 à 4)
                 calendrier[f"{journee}"][str(i)]["domicile"] = domicile
@@ -78,9 +82,10 @@ class Championnat :
                 #on initialise le score et le vainqueur à 0 pour pouvoir les stocker à l'issu du match
                 calendrier[f"{journee}"][str(i)]["score"] = [0,0]
                 calendrier[f"{journee}"][str(i)]["vainqueur"] = 0
-            
-            equipes = equipes[1:] + equipes[0:1] #à la fin de la journée, on décale toutes les équipes de un rang, 
-                                                 #la première équipe devient la dernière, la deuxième la première....
+                
+            #à la fin de la journée, on décale les équipes de la liste tournante de 1
+            equipes_tournantes = [equipes_tournantes[-1]] + equipes_tournantes[:-1]
+                                       
             
         #phase retour
         for journee in range(len(equipes), 2 * len(equipes) - 1): #ici, on simule les journées de 10 à 18
@@ -186,14 +191,14 @@ class Championnat :
         
         print('Fin de afficher_match_journee')
 
-"""
-Partie de test de génération de classement
+
 
 if __name__ == '__main__' :
     mercato = Mercato(5, "facile", "joueur")
     championnat = Championnat(mercato.liste_equipes, mercato.liste_equipes[0])
-    print(championnat.calendrier["1"]["0"]["extérieur"].nom)
-"""    
+    for i in range(5):
+        print(f'{championnat.calendrier["1"][str(i)]["domicile"].nom} contre {championnat.calendrier["1"][str(i)]["extérieur"].nom}')
+
      
           
         

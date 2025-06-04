@@ -210,7 +210,10 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.frame_separation_haut.pack(side="top", fill="x")
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> main
 
 >>>>>>> main
         self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Sponsoring", bg = 'lightblue', font=("Georgia", 23, "bold"))
@@ -220,7 +223,13 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.explications_sponso.pack(pady=40)
         
 <<<<<<< HEAD
+<<<<<<< HEAD
         
+=======
+        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
+        self.gros_titre.pack(side = tk.TOP)
+
+>>>>>>> main
 =======
         self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
         self.gros_titre.pack(side = tk.TOP)
@@ -233,6 +242,10 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.choix.set("Grosse marque")
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+>>>>>>> main
 =======
 
 >>>>>>> main
@@ -264,7 +277,11 @@ class Fenetre_secondaire(tk.Toplevel) :
         choix = self.choix.get()
         signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
 <<<<<<< HEAD
+<<<<<<< HEAD
         self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+=======
+        self.controlleur.nb_tours_sponsor = nb_tours_sponsors
+>>>>>>> main
 =======
         self.controlleur.nb_tours_sponsor = nb_tours_sponsors
 >>>>>>> main

@@ -179,34 +179,34 @@ class Controlleur :
             self.fin_de_partie()
     
     def fin_de_partie(self):
-        smm_points = 0
+        self.smm_points = 0
         pts_niveau = self.niveau_equipe * 0.1
         pts_argent = (self.argent + self.mercato.valeur_equipe_du_joueur()) * 1e-5
         pts_fame = self.fame * 0.1
         pts_championnat =  self.championnat.points[self.nom_equipe_joueur] * 0.7 
-        smm_points = pts_niveau + pts_argent + pts_fame + pts_championnat
+        self.smm_points = pts_niveau + pts_argent + pts_fame + pts_championnat
         
         # BONUS
         if self.championnat.classement[0] == self.mercato.liste_equipes[0]:
-            smm_points += 15
+            self.smm_points += 15
         if self.fame > 99:
-            smm_points += 15
+            self.smm_points += 15
         if self.nb_triches == 0:
-            smm_points += 10
+            self.smm_points += 10
         if self.difficulte == 'moyen':
-            smm_points += 5
+            self.smm_points += 5
         if self.difficulte == 'difficile':
-            smm_points += 10
+            self.smm_points += 10
         if self.championnat.points[self.nom_equipe_joueur] == 54:
-            smm_points += 20
+            self.smm_points += 20
         
         resultats = []
-        resultats.append([self.equipe_joueur, smm_points]) 
+        resultats.append([self.equipe_joueur, self.smm_points]) 
         with open("data/score.csv", "w", newline="") as f:
             writer = csv.writer(f)
             writer.writerows(resultats)
         
-        top_5 = [("-----",0)]*5
+        self.top_5 = [("-----",0)]*5
         liste_score = []
         with open("data/score.csv", "w", newline="") as f:
             reader = csv.reader(f, delimiter=',')
@@ -216,12 +216,13 @@ class Controlleur :
         liste_score = self.mercato.tri(liste_score, "s")
         if len(liste_score) < 5:
             for i in range(len(liste_score)):
-                top_5[i] = liste_score[i]
+                self.top_5[i] = liste_score[i]
         else:
             for i in range(5):
-                top_5[i] = liste_score[i]
-                   
-        tk.messagebox.showinfo(title = 'Fin du jeu', message = f'Bravo vous avez fini votre partie.\nVoici votre score : {smm_points}\n Voici le classement des joueurs : \n 1. {top_5[0][0]} : {top_5[0][1]} \n 2. {top_5[1][0]} : {top_5[1][1]} \n 3. {top_5[2][0]} : {top_5[2][1]} \n 4. {top_5[3][0]} : {top_5[3][1]} \n 5. {top_5[4][0]} : {top_5[4][1]}')
+                self.top_5[i] = liste_score[i]
+        
+        fenetre_de_fin = Fenetre_secondaire(self, "fin")
+        #tk.messagebox.showinfo(title = 'Fin du jeu', message = f'Bravo vous avez fini votre partie.\nVoici votre score : {smm_points}\n Voici le classement des joueurs : \n 1. {top_5[0][0]} : {top_5[0][1]} \n 2. {top_5[1][0]} : {top_5[1][1]} \n 3. {top_5[2][0]} : {top_5[2][1]} \n 4. {top_5[3][0]} : {top_5[3][1]} \n 5. {top_5[4][0]} : {top_5[4][1]}')
         self.vue.destroy()
         
     def get_liste_attrib_eq(self):
@@ -257,10 +258,12 @@ class Controlleur :
         fenetre_match = Fenetre_match(match_joueur, self) #on donne le controlleur à la fenetre
 
         if match_joueur.vainqueur == self.equipe_joueur:
-            self.argent += 30000
-            self.fame += 3
+            self.argent += 50000
+            self.fame += 5
+            print("vainqueur")
         else:
             self.fame -= 1
+            print("perdant")
         
     def simuler_les_matchs(self, nom_vainqueur, score) :
         

@@ -27,6 +27,44 @@ class Fenetre_secondaire(tk.Toplevel) :
         if self.titre == 'Achat' :
             self.fenetre_achat()
     
+        if self.titre == "fin":
+            self.fenetre_fin()
+    
+    def fenetre_fin(self):
+        self.geometry("750x600")
+
+        #Frame haut
+        self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
+        self.frame_haut.pack(side="top", fill="x")
+        #Frame separation haut
+        self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
+        self.frame_separation_haut.pack(side="top", fill="x")
+
+        self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Merci d'avoir joué", bg = 'lightblue', font=("Georgia", 23, "bold"))
+        self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
+        
+        top_5 = self.controlleur.top_5
+        self.felicit = tk.Label(self, "WOW, vous avez fait un score de {self.controlleur.smm_points} points !!!")
+        self.felicit.pack(side = tk.TOP)
+        
+        self.annonce = tk.Label(self, text = "\n Voici le classement des joueurs de notre jeu :")
+        self.annonce.pack(side = tk.TOP)
+        
+        self.prem = tk.Label(self, text = "1. {top_5[0][0]} : {top_5[0][1]} points")
+        self.prem.pack(side = tk.TOP)
+        
+        self.deu = tk.Label(self, text = "2. {top_5[1][0]} : {top_5[1][1]} points")
+        self.deu.pack(side = tk.TOP)
+        
+        self.tre = tk.Label(self, text = "3. {top_5[2][0]} : {top_5[2][1]} points")
+        self.tre.pack(side = tk.TOP)
+        
+        self.qua = tk.Label(self, text = "4. {top_5[3][0]} : {top_5[3][1]} points")
+        self.qua.pack(side = tk.TOP)
+        
+        self.cin = tk.Label(self, text = "5. {top_5[4][0]} : {top_5[4][1]} points")
+        self.cin.pack(side = tk.TOP)
+    
     def fenetre_triche(self) : #A COMPLETER
         self.geometry("750x600")
 

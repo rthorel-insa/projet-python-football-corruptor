@@ -262,12 +262,18 @@ class Controlleur :
         self.tours = self.championnat.journee_championnat
         
         if self.match_joueur.vainqueur == self.equipe_joueur:
-            self.argent += 50000
-            self.fame += 5
-            print("vainqueur")
+            if self.difficulte == 'difficile':               
+                self.argent += 50000
+                self.fame += 5     
+            elif self.difficulte == 'moyen':
+                self.argent += 30000
+                self.fame += 3
+            elif self.difficulte == 'facile':
+                self.fame += 1
+                self.argent += 20000
         else:
             self.fame -= 1
-            print("perdant")
+           
 
         self.vue.mise_a_jour() 
         

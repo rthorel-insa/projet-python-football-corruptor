@@ -206,8 +206,22 @@ class Controlleur :
             writer = csv.writer(f)
             writer.writerows(resultats)
         
+        top_5 = [("-----",0)]*5
+        liste_score = []
+        with open("data/score.csv", "w", newline="") as f:
+            reader = csv.reader(f, delimiter=',')
+            for row in reader:
+                liste_score.append((row[0], int(row[1])))
         
-        tk.messagebox.showinfo(title = 'Fin du jeu', message = f'Bravo vous avez fini votre partie.\nVoici votre score : {smm_points}')
+        liste_score = self.mercato.tri(liste_score, "s")
+        if len(liste_score) < 5:
+            for i in range(len(liste_score)):
+                top_5[i] = liste_score[i]
+        else:
+            for i in range(5):
+                top_5[i] = liste_score[i]
+                   
+        tk.messagebox.showinfo(title = 'Fin du jeu', message = f'Bravo vous avez fini votre partie.\nVoici votre score : {smm_points}\n Voici le classement des joueurs : \n 1. {top_5[0][0]} : {top_5[0][1]} \n 2. {top_5[1][0]} : {top_5[1][1]} \n 3. {top_5[2][0]} : {top_5[2][1]} \n 4. {top_5[3][0]} : {top_5[3][1]} \n 5. {top_5[4][0]} : {top_5[4][1]}')
         self.vue.destroy()
         
     def get_liste_attrib_eq(self):

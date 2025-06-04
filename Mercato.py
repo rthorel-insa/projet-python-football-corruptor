@@ -100,6 +100,9 @@ class Mercato :
             elif attribut == "j":
                 a = l1[i].valeur
                 b = l2[j].valeur
+            elif attribut == "s":
+                a = l1[i][1]
+                b = l2[j][1]
             else:
                 raise ValueError("Attribut inconnu")
 

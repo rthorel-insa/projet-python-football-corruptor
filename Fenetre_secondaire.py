@@ -43,7 +43,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Merci d'avoir joué", bg = 'lightblue', font=("Georgia", 23, "bold"))
         self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
         
-        self.felicit = tk.Label(self, "WOW, vous avez fait un score de {smm_points} points !!!")
+        self.felicit = tk.Label(self, text = f"WOW, vous avez fait un score de {smm_points} points !!!")
         self.felicit.pack(side = tk.TOP)
         
         self.annonce = tk.Label(self, text = "\n Voici le classement des joueurs de notre jeu :")
@@ -209,27 +209,23 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
         self.frame_separation_haut.pack(side="top", fill="x")
 
-<<<<<<< Updated upstream
 
         self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Sponsoring", bg = 'lightblue', font=("Georgia", 23, "bold"))
         self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
-        
-        
+           
         self.explications_sponso = tk.Label(self, text="Bienvenu dans la fenetre de sponsoring !\nVous avez le choix entre trois sponsors possible. Pour chaque sponsor vous est indiqué l'argent qu'ils vons donnerons et les points de fame que vous gagnerez.\nATTENTION : choisir un sponsor ne vous garanti pas son obtention, le sponsor peut accepter ou refuser votre offre en fonction de vos points de popularité !", font=("Helvetica", 12), wraplength=700)
         self.explications_sponso.pack(pady=40)
         
-        
-=======
         self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
         self.gros_titre.pack(side = tk.TOP)
->>>>>>> Stashed changes
+
         
         self.liste_sponsors = self.controlleur.donnees_fenetre_sponsors()
 
         self.choix = tk.StringVar()
         self.choix.set("Grosse marque")
 
-<<<<<<< Updated upstream
+
         self.grosse = tk.Radiobutton(self, text = self.liste_sponsors[0].nom, variable = self.choix, value = "Grosse marque", font=("Helvetica", 12, "bold"))
         self.grosse.pack(side = tk.TOP)
         
@@ -246,24 +242,6 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.petite.pack(side = tk.TOP)
         
         self.infos_petite = tk.Label(self, text = f"Argent : {self.liste_sponsors[2].argent}$, Fame : {self.liste_sponsors[2].fame}", font=("Helvetica", 12))
-=======
-        self.grosse = tk.Radiobutton(self, text = self.liste_sponsors[0].nom, variable = self.choix, value = "Grosse marque", font=("Helvetica", 10))
-        self.grosse.pack(side = tk.TOP)
-        
-        self.infos_grosse = tk.Label(self, text = f"Argent : {self.liste_sponsors[0].argent}$, Fame : {self.liste_sponsors[0].fame}")
-        self.infos_grosse.pack(side = tk.TOP)
-        
-        self.moyenne = tk.Radiobutton(self, text = self.liste_sponsors[1].nom, variable = self.choix, value = "Moyenne marque", font=("Helvetica", 10))
-        self.moyenne.pack()
-        
-        self.infos_moyenne = tk.Label(self, text = f"Argent : {self.liste_sponsors[1].argent}$, Fame : {self.liste_sponsors[1].fame}")
-        self.infos_moyenne.pack(side = tk.TOP)
-
-        self.petite = tk.Radiobutton(self, text = self.liste_sponsors[2].nom, variable = self.choix, value = 'Petite marque', font=("Helvetica", 10))
-        self.petite.pack(side = tk.TOP)
-        
-        self.infos_petite = tk.Label(self, text = f"Argent : {self.liste_sponsors[2].argent}$, Fame : {self.liste_sponsors[2].fame}")
->>>>>>> Stashed changes
         self.infos_petite.pack(side = tk.TOP)
 
         self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 15))
@@ -275,8 +253,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         
         choix = self.choix.get()
         signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
-<<<<<<< Updated upstream
-        self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+        self.controlleur.nb_tours_sponsor = nb_tours_sponsors
         
         for widget in self.winfo_children() :
             widget.destroy()
@@ -296,26 +273,14 @@ class Fenetre_secondaire(tk.Toplevel) :
         if signature:
             self.signature_reussie = tk.Label(self, text = f"Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours", font=("Helvetica", 13, "bold"), wraplength=500)
             self.signature_reussie.pack(anchor = tk.CENTER, pady=40)
-            self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+            self.controlleur.nb_tours_sponsor = nb_tours_sponsors
         else:
             self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...", font=("Helvetica", 13, "bold"), wraplength=500)
             self.signature_rate.pack(anchor = tk.CENTER, pady=40)
             
         self.bout_choix = tk.Button(self, text = "Accepter la décision", bg="dodger blue3", fg="white", font=("Helvetica", 15))
         self.bout_choix.pack(side = tk.BOTTOM, pady=30)
-=======
 
-        for widget in self.winfo_children() :
-            widget.destroy()
-        
-        if signature:
-            self.signature_reussie = tk.Label(self, text = "Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours")
-        else:
-            self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...")
-            
-        self.bout_choix = tk.Button(self, text = "Accepter la décision", bg="dodger blue3", fg="white", font=("Helvetica", 10))
-        self.bout_choix.pack(side = tk.TOP)
->>>>>>> Stashed changes
         self.bout_choix.bind('<Button-1>', self.accepter_sans_choix)
 
     def fenetre_achat(self) :
@@ -479,10 +444,8 @@ class Fenetre_secondaire(tk.Toplevel) :
         
     def accepter_sans_choix(self, event):
         self.controlleur.lance_match()
-<<<<<<< Updated upstream
         self.destroy()
-=======
->>>>>>> Stashed changes
+
     
     def retour(self, event) :
         for widget in self.winfo_children() :

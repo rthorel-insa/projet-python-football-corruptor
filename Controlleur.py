@@ -225,6 +225,7 @@ class Controlleur :
         
         fenetre_de_fin = Fenetre_secondaire(self, "fin")
         fenetre_de_fin.fenetre_fin(self.smm_points, self.top_5)
+        fenetre_de_fin.mainloop()
 
         #tk.messagebox.showinfo(title = 'Fin du jeu', message = f'Bravo vous avez fini votre partie.\nVoici votre score : {smm_points}\n Voici le classement des joueurs : \n 1. {top_5[0][0]} : {top_5[0][1]} \n 2. {top_5[1][0]} : {top_5[1][1]} \n 3. {top_5[2][0]} : {top_5[2][1]} \n 4. {top_5[3][0]} : {top_5[3][1]} \n 5. {top_5[4][0]} : {top_5[4][1]}')
         self.vue.destroy()
@@ -283,11 +284,11 @@ class Controlleur :
 
         self.vue.mise_a_jour() 
         
-        if self.nb_tours_sponsors == 0 :
+        if self.nb_tours_sponsor == 0 :
             print('le nombre de tour est a zero')
             self.sponsor_actuel = None
         else :
-            self.nb_tours_sponsors -=1
+            self.nb_tours_sponsor -=1
             
         self.test_fin_de_partie()
         

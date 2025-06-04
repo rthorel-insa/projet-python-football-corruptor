@@ -143,7 +143,7 @@ class Championnat :
                 self.points[vainqueur_match_joueur] += 3
     
         #ici on calcule le classement
-        while len(equipes) > 1:
+        while len(equipes) > 0:
             
             max_points = 0
             indice_meilleur = 0
@@ -176,7 +176,8 @@ class Championnat :
                 if match["extérieur"] == self.equipe_joueur:
                     self.adversaire_suivant = match["domicile"]
                     adversaire_trouve = True
-
+        
+        print(self.classement)
     
     def afficher_match_journee(self) :
         """

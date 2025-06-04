@@ -43,7 +43,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Merci d'avoir joué", bg = 'lightblue', font=("Georgia", 23, "bold"))
         self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
         
-        self.felicit = tk.Label(self, "WOW, vous avez fait un score de {smm_points} points !!!")
+        self.felicit = tk.Label(self, text = f"WOW, vous avez fait un score de {smm_points} points !!!")
         self.felicit.pack(side = tk.TOP)
         
         self.annonce = tk.Label(self, text = "\n Voici le classement des joueurs de notre jeu :")
@@ -209,20 +209,33 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
         self.frame_separation_haut.pack(side="top", fill="x")
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> main
         self.gros_titre = tk.Label(self.frame_haut, text = "Football Corrupteur - Sponsoring", bg = 'lightblue', font=("Georgia", 23, "bold"))
         self.gros_titre.pack(side=tk.TOP, padx=20, pady=20)
-        
-        
+           
         self.explications_sponso = tk.Label(self, text="Bienvenu dans la fenetre de sponsoring !\nVous avez le choix entre trois sponsors possible. Pour chaque sponsor vous est indiqué l'argent qu'ils vons donnerons et les points de fame que vous gagnerez.\nATTENTION : choisir un sponsor ne vous garanti pas son obtention, le sponsor peut accepter ou refuser votre offre en fonction de vos points de popularité !", font=("Helvetica", 12), wraplength=700)
         self.explications_sponso.pack(pady=40)
         
+<<<<<<< HEAD
         
+=======
+        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
+        self.gros_titre.pack(side = tk.TOP)
+
+>>>>>>> main
         
         self.liste_sponsors = self.controlleur.donnees_fenetre_sponsors()
 
         self.choix = tk.StringVar()
         self.choix.set("Grosse marque")
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> main
         self.grosse = tk.Radiobutton(self, text = self.liste_sponsors[0].nom, variable = self.choix, value = "Grosse marque", font=("Helvetica", 12, "bold"))
         self.grosse.pack(side = tk.TOP)
         
@@ -250,7 +263,11 @@ class Fenetre_secondaire(tk.Toplevel) :
         
         choix = self.choix.get()
         signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
+<<<<<<< HEAD
         self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+=======
+        self.controlleur.nb_tours_sponsor = nb_tours_sponsors
+>>>>>>> main
         
         for widget in self.winfo_children() :
             widget.destroy()
@@ -270,7 +287,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         if signature:
             self.signature_reussie = tk.Label(self, text = f"Félicitations, le sponsor est signé pendant un temps de {nb_tours_sponsors} tours", font=("Helvetica", 13, "bold"), wraplength=500)
             self.signature_reussie.pack(anchor = tk.CENTER, pady=40)
-            self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+            self.controlleur.nb_tours_sponsor = nb_tours_sponsors
         else:
             self.signature_rate = tk.Label(self, text = "Après plusieurs réunions, le sponsor a décidé de ne pas vous donner suite à votre requête...", font=("Helvetica", 13, "bold"), wraplength=500)
             self.signature_rate.pack(anchor = tk.CENTER, pady=40)

@@ -211,7 +211,10 @@ class Fenetre_secondaire(tk.Toplevel) :
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> main
 =======
 >>>>>>> main
 
@@ -224,7 +227,13 @@ class Fenetre_secondaire(tk.Toplevel) :
         
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         
+=======
+        self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
+        self.gros_titre.pack(side = tk.TOP)
+
+>>>>>>> main
 =======
         self.gros_titre = tk.Label(self, text = "Football Corrupteur - Sponsoring", bg = 'lightblue')
         self.gros_titre.pack(side = tk.TOP)
@@ -243,6 +252,10 @@ class Fenetre_secondaire(tk.Toplevel) :
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+>>>>>>> main
 =======
 
 >>>>>>> main
@@ -278,7 +291,11 @@ class Fenetre_secondaire(tk.Toplevel) :
         signature, nb_tours_sponsors = self.controlleur.confirmation_sponsors(choix) # Booléen
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         self.controlleur.nb_tours_sponsors = nb_tours_sponsors
+=======
+        self.controlleur.nb_tours_sponsor = nb_tours_sponsors
+>>>>>>> main
 =======
         self.controlleur.nb_tours_sponsor = nb_tours_sponsors
 >>>>>>> main

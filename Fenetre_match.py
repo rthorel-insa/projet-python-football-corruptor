@@ -34,6 +34,10 @@ class Fenetre_match(tk.Toplevel):
         #Frame separation bas
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+>>>>>>> main
 =======
 
 >>>>>>> main
@@ -57,7 +61,10 @@ class Fenetre_match(tk.Toplevel):
         self.frame_separation_droite = tk.Frame(self, bg="black", width=5)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
+=======
+>>>>>>> main
 =======
 >>>>>>> main
 =======
@@ -110,10 +117,14 @@ class Fenetre_match(tk.Toplevel):
         self.nb_buts_ext = tk.Label(self.frame_droite, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.nb_buts_ext.pack(side = tk.BOTTOM, padx=20)
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 <<<<<<< HEAD
 
 =======
+>>>>>>> main
+=======
+
 >>>>>>> main
 =======
 

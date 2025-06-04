@@ -192,7 +192,7 @@ class Controlleur :
         pts_niveau = self.niveau_equipe * 0.1
         pts_argent = (self.argent + self.mercato.valeur_equipe_du_joueur()) * 1e-5
         pts_fame = self.fame * 0.1
-        pts_championnat =  self.championnat.points[self.nom_equipe_joueur] * 0.7 # A COMPLETER Comment avoir les points de l'équipe
+        pts_championnat =  self.championnat.points[self.nom_equipe_joueur] * 0.7 
         smm_points = pts_niveau + pts_argent + pts_fame + pts_championnat
         
         # BONUS
@@ -210,7 +210,7 @@ class Controlleur :
             smm_points += 20
         
         resultats = []
-        resultats.append([self.equipe_joueur, smm_points]) # A COMPLETER Faudra récupérer le nom de l'équipe quelque part
+        resultats.append([self.equipe_joueur, smm_points]) 
         with open("data/score.csv", "w", newline="") as f:
             writer = csv.writer(f)
             writer.writerows(resultats)
@@ -247,12 +247,10 @@ class Controlleur :
            
         #on initialise le match du joueur
         match_joueur = Match(self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["domicile"], self.championnat.calendrier[f"{self.championnat.journee_championnat}"][n_match_joueur]["extérieur"], self.equipe_joueur)
-        
-        #ici on fait tourner tout le match du joueur (c'est ici qu'il faudra intégrer la simulation de la triche)
-        
-        
+
+    
         fenetre_match = Fenetre_match(match_joueur, self) #on donne le controlleur à la fenetre
-        #fenetre_match.mainloop()
+
         
         
     def simuler_les_matchs(self, nom_vainqueur, score) :
@@ -260,9 +258,8 @@ class Controlleur :
         self.championnat.simule_journee_match(nom_vainqueur, score)
         self.tours = self.championnat.journee_championnat
         
-        #print(self.tours)
-        
-        self.vue.mise_a_jour() #Il faut une methode mise à jour dans fenetre_principale qui permet de tout mettre à jour
+
+        self.vue.mise_a_jour() 
         
         if self.nb_tours_sponsors == 0 :
             print('le nombre de tour est a zero')

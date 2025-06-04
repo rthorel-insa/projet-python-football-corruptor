@@ -26,7 +26,7 @@ class Equipe :
     
     def calcul_perf(self) : # Une fois que l'équipe est entièrement constituée il faudra lancer cette fonction 
         """
-        Permet de calculer la perf moyenne d'attaque et de défense dans l'équipe
+        Permet de calculer la perf moyenne d'attaque et de défense dans l'équipe, ainsi que l'écart-type des performances
         Necessaire pour faire la loi binomiale pour generer les perfs aléatoires
 
         Returns

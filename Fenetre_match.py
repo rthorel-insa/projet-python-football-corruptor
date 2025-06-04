@@ -32,18 +32,7 @@ class Fenetre_match(tk.Toplevel):
         self.frame_bas = tk.Frame(self, bg="lightblue",height=150)
         self.frame_bas.pack(side="bottom", fill="x")        
         #Frame separation bas
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 
->>>>>>> main
-=======
-
->>>>>>> main
-=======
-
->>>>>>> main
         self.frame_separation_bas = tk.Frame(self, bg="black", height=5)
         self.frame_separation_bas.pack(side="bottom", fill="x")
 
@@ -59,16 +48,7 @@ class Fenetre_match(tk.Toplevel):
         self.frame_droite.pack(side="right", fill="y")
         #Frame separation droite
         self.frame_separation_droite = tk.Frame(self, bg="black", width=5)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
->>>>>>> main
-=======
->>>>>>> main
-=======
->>>>>>> main
         self.frame_separation_droite.pack(side="right", fill="y")
         
         #######################  Widgets
@@ -116,19 +96,7 @@ class Fenetre_match(tk.Toplevel):
         
         self.nb_buts_ext = tk.Label(self.frame_droite, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.nb_buts_ext.pack(side = tk.BOTTOM, padx=20)
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-<<<<<<< HEAD
-
-=======
->>>>>>> main
-=======
-
->>>>>>> main
-=======
-
->>>>>>> main
         #### Bouton prochain tour
         self.lancer_tour = tk.Button(self.frame_bas, text = 'Lancer le tour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
         self.lancer_tour.pack(pady=20)

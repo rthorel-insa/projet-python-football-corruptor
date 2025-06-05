@@ -131,11 +131,11 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.explication.pack(side = tk.TOP, pady = 100)
 
         self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.E)
+        self.oui.pack(side = tk.RIGHT)
         self.oui.bind('<Button-1>', self.accepter)
 
         self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.W)
+        self.non.pack(side = tk.LEFT)
         self.non.bind('<Button-1>', self.retour)
 
     def saboter_equipe(self) : #A COMPLETER
@@ -160,11 +160,11 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.explication.pack(side = tk.TOP, pady = 100)
 
         self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.E)
+        self.oui.pack(side = tk.RIGHT)
         self.oui.bind('<Button-1>', self.accepter)
 
         self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.W)
+        self.non.pack(side = tk.LEFT)
         self.non.bind('<Button-1>', self.retour)
 
 
@@ -190,11 +190,11 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.explication.pack(side = tk.TOP, pady = 100)
 
         self.oui = tk.Button(self, text = 'Accepter', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.oui.pack(anchor = tk.E)
+        self.oui.pack(side = tk.RIGHT)
         self.oui.bind('<Button-1>', self.accepter)
 
         self.non = tk.Button(self, text = 'Retour', font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
-        self.non.pack(anchor = tk.W)
+        self.non.pack(side = tk.LEFT)
         self.non.bind('<Button-1>', self.retour)
 
 

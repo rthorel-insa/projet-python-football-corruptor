@@ -17,7 +17,7 @@ if __name__ == "__main__":
     root.mainloop()
 
 
-#%%
+""""
 controlleur = Controlleur(1500, 1200)
 controlleur.difficulte = 'facile'
 controlleur.valeur_selon_diff('Equipe Joueur')
@@ -27,4 +27,4 @@ vue_principale = tk.Tk()
 fen_match = Fenetre_match(match_joueur, vue_principale)
 
 vue_principale.mainloop()
-
+"""

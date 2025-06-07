@@ -102,10 +102,10 @@ def attrib_aleatoire(liste_equipes, club, liste_joueur):
     
     Parameters
     ----------
-    equipe : TYPE
-        DESCRIPTION.
-    dico_joueur : TYPE
-        DESCRIPTION.
+    liste_equipes : liste
+        Contient des objets équipes.
+    liste_joueur : liste
+        Contient les joueurs disponibles à attribuer.
 
     Returns
     -------
@@ -126,9 +126,15 @@ def attrib_aleatoire(liste_equipes, club, liste_joueur):
 
 def attribution_adversaire(liste_equipes, liste_joueur):
     """
-    fais le truc du prof
-    à modifier, je penses que pour que chaque équipe se retrouve avec des joueurs il
-    faut que les équipes avec le moins de budget commencent
+    Attribue des joueurs à toutes les équipes adverses
+    
+    input : 
+    liste_equipes : liste de toutes les équipes du championnat
+    liste_joueur : liste des joueurs à dispositions
+
+    output :
+    liste_equipes :  liste des équipes mise à jour
+
     """
     nb_j_equipe = 2                                
     for club in liste_equipes:                  
@@ -173,7 +179,7 @@ def attribution_adversaire(liste_equipes, liste_joueur):
                 
     return liste_equipes
 
-
+"""
 j1 = Footballer("Jean Fred",90,15)
 j2 = Footballer("Albert O",15,90)
 j3 = Footballer("Valentin moyen",50,50)
@@ -213,4 +219,4 @@ for equipe in liste_equipes:
     print(equipe.budget)
     print()
 
- 
+"""

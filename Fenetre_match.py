@@ -4,7 +4,7 @@ from random import randint
 
 class Fenetre_match(tk.Toplevel):
     
-    def __init__(self, match, controlleur) : #On écrit juste match mais ça ne peut être que le match de celui qui joue
+    def __init__(self, match, controlleur) :
         super().__init__()
         self.title("Fenetre Match")
         self.geometry("700x600")
@@ -12,13 +12,12 @@ class Fenetre_match(tk.Toplevel):
         self.controlleur = controlleur
     
         self.initialiser_vue()
-       
         
-    def initialiser_vue(self) : # Dans l'idée il faudrait faire des frame et tout mais ça sera pour plus tard
-        
-    
+    def initialiser_vue(self) :
+        """
+        Création de la fenetre et des widgets qui vont avec.
+        """
         #######################  Decomposition en frames
-
 
         #Frame haut
         self.frame_haut = tk.Frame(self, bg="lightblue", height=100)
@@ -27,12 +26,10 @@ class Fenetre_match(tk.Toplevel):
         self.frame_separation_haut = tk.Frame(self, bg="black", height=5)
         self.frame_separation_haut.pack(side="top", fill="x")
         
-        
         #Frame bas
         self.frame_bas = tk.Frame(self, bg="lightblue",height=150)
         self.frame_bas.pack(side="bottom", fill="x")        
         #Frame separation bas
-
         self.frame_separation_bas = tk.Frame(self, bg="black", height=5)
         self.frame_separation_bas.pack(side="bottom", fill="x")
 
@@ -48,7 +45,6 @@ class Fenetre_match(tk.Toplevel):
         self.frame_droite.pack(side="right", fill="y")
         #Frame separation droite
         self.frame_separation_droite = tk.Frame(self, bg="black", width=5)
-
         self.frame_separation_droite.pack(side="right", fill="y")
         
         #######################  Widgets
@@ -56,7 +52,6 @@ class Fenetre_match(tk.Toplevel):
         #Titre page
         self.label_nom = tk.Label(self.frame_haut, text="Football Corruptor - Match", font=("Georgia", 23, "bold"),bg="lightblue")
         self.label_nom.pack(side=tk.TOP, padx=20, pady=20)
-    
     
         self.nb_tour = tk.Label(self, text = f'Nous sommes au tour : {self.match.tour_passe}', font=("Helvetica", 15, "bold"))
         self.nb_tour.pack(side = tk.TOP, pady=50)
@@ -77,14 +72,12 @@ class Fenetre_match(tk.Toplevel):
         
         self.nb_buts_dom = tk.Label(self.frame_gauche, text = "Nombre de buts :", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.nb_buts_dom.pack(side = tk.BOTTOM, padx=20)
-
-        
         
         #### Equipe extérieur
     
         self.lab_exterieur = tk.Label(self.frame_droite, text = f"Equipe exterieure :\n{self.match.exterieur.nom}", font=("Helvetica", 13, "bold"), bg="lightgrey")
         self.lab_exterieur.pack(padx=20, pady=40)
-        
+
         self.perf_att_ext = tk.Label(self.frame_droite, text = f"Points d'attaque : {round(self.match.exterieur.perf_attaque, 2)}", font=("Helvetica", 12), bg="lightgrey") #voir ou le placer
         self.perf_att_ext.pack(padx=20, pady=10)
         
@@ -102,10 +95,12 @@ class Fenetre_match(tk.Toplevel):
         self.lancer_tour.pack(pady=20)
         self.lancer_tour.bind('<Button-1>', self.avancer_tour)
         
-   
     def avancer_tour(self, event) :
+        """
+        Cette méthode permet passer d'un tour à l'autre en lançant les méthodes qui gèrent la logique de jeu.
+        Elle applique aussi au premier tour les effets des actions de triche du joueur.
+        """
         action_joueur = self.controlleur.action_joueur #juste pour le test et il faudra pas oublier de le modifier
-        #print(self.controlleur.action_joueur)
         
         if self.match.tour_passe < 6 :
             self.match.tour(action_joueur)
@@ -137,26 +132,3 @@ class Fenetre_match(tk.Toplevel):
             self.nom_vainqueur = self.match.vainqueur.nom
             
             self.controlleur.simuler_les_matchs(self.match.vainqueur.nom, self.match.score)
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-    
-    
-
-       

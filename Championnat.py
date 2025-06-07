@@ -56,6 +56,10 @@ class Championnat :
         Cette fonction a pour but d'établir dès l'initialisation de championnat tout le programme, c'est à dire les matchs par journée.
         Le dictionnaire résultant stocke également les scores des matchs une fois qu'ils se sont déroulés, et le vainqueur
         C'est un programmed de type round robin
+
+        input : self
+        output : le calendrier du chamionnat qui a été établi
+
         """
         
         equipes = self.liste_equipes #on récupère la liste d'objets équipes
@@ -110,6 +114,16 @@ class Championnat :
         sera pris en compte grâce au paramètre.
         
         On calcule ici les scores et les vainqueurs des quatre autres matchs, avant de mettre à jour les points des équipes et le classement
+
+        input :
+        vainqueur_match_joueur : str
+                                Le nom du vaiqueur du match simulé par le joueur, permet de mettre à jour les points de l'équipe gagnante.
+        score_match_joueur : liste
+                            Contient le score du match du joueur sous forme [pts_domicile, pts_exterieur]
+
+        output : 
+        None
+
         """
         
         self.classement = list()

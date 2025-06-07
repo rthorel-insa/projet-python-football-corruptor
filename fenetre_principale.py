@@ -1,16 +1,8 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu Apr 17 09:06:12 2025
-
-@author: natha
-"""
-
 import tkinter as tk
 from PIL import Image, ImageTk
 from tkinter import scrolledtext
 
 from Fenetre_secondaire import Fenetre_secondaire
-
 
 class FenetreEquipe(tk.Tk):
     def __init__(self, root, controlleur):
@@ -28,13 +20,12 @@ class FenetreEquipe(tk.Tk):
 
         self.creer_widgets_depart()
         
-
     def creer_widgets_depart(self):
         """ Implemente les widgets de debut de jeu pour que l'utilisateur choissise le 
         nom de son equipe et le niveau du jeu (facile/moyen/difficile)"""
         
         # Mot de bienvenue
-        self.label_bienvenu = tk.Label(self.root, text="Bienvenu dans Football Corruptor ! ", font=("Georgia", 23, "bold"), bg="lightblue")
+        self.label_bienvenu = tk.Label(self.root, text="Bienvenue dans Football Corruptor ! ", font=("Georgia", 23, "bold"), bg="lightblue")
         self.label_bienvenu.pack(pady=20,side=tk.TOP,fill=tk.X)
         self.label_intro = tk.Label(self.root, text="Dans ce jeu, vous incarnerez une équie de foot qui affrontera de nombreuses équipes adverses lors d'un championnat. Pour cela, choisissez d'abord un nom d'équipe et un niveau de jeu, puis lancer le jeu !", font=("Helvetica", 12), wraplength=800)
         self.label_intro.pack(pady=30,side=tk.TOP)
@@ -64,11 +55,11 @@ class FenetreEquipe(tk.Tk):
         self.bouton_lancer.pack(pady=30)
         self.bouton_lancer.bind('<Button-1>', self.lancer)
 
-
     def lancer(self, event):
-        """ recupere les choix de l'utilisateur quant au nom et au niveau et modifie la fenetre en supprimant
-        les anciens widgets et ajoutant des nouveaux widgets de l'interface de jeu"""
-        
+        """ 
+        Recupere les choix de l'utilisateur quant au nom et au niveau et modifie la fenetre en supprimant
+        les anciens widgets et ajoutant des nouveaux widgets de l'interface de jeu
+        """
         ##### Récupération des choix de l'utilisateur
         nom = self.nom_equipe.get()
         niveau = self.niveau.get()
@@ -245,8 +236,7 @@ class FenetreEquipe(tk.Tk):
         self.bouton_prochain_tour = tk.Button(self.frame_bas,text="Prochain tour",font=("Helvetica", 16, "bold"), bg="dodger blue3", fg="white")
         self.bouton_prochain_tour.pack(side="right", pady=20, padx=30)
         self.bouton_prochain_tour.bind('<Button-1>', self.lancer_tour)
-    
-    
+      
     def aide(self, event):
         tk.messagebox.showinfo("Besoin d'aide ?" , "Bienvenu dans la fenetre principale de FOOTBALL CORRUPTOR !\n\n"
                                    "A gauche vous avez vos variables de jeu (argent, popularité, niveaux).\n"
@@ -255,8 +245,7 @@ class FenetreEquipe(tk.Tk):
                                    "Enfin, vous pouvez passer au prochain tour avec le bouton dédié en bas à droite !\n\n"
                                    "Besoin de plus d'aide ? Appelez Romain Thorel au 07 67 ** ** ** (il sait pas que j'ai mit son numero ici, il sera content de vous répondre :)\n\n et si j'ai vu Nathan, donc allez le voir plutôt lui, il habite en face du ishop 69 ;)"
                                    "\n\nBon jeu !")
-        
-      
+           
     def lancer_tour(self,event):
         #Doit reuperer le choix d'action
         choix = self.choix_action.get() #choix de l'action (triche, sponso, etc)
@@ -268,11 +257,11 @@ class FenetreEquipe(tk.Tk):
 
         else :
             self.controlleur.execute_choix_action()
-            
-            
-            
+                      
     def mise_a_jour(self):
-
+        """
+        Methode qui met à jour l'affichage de la fenetre principale après que tous les matchs aient été joués.
+        """
         #récupération des variables qui ont varié
         argent = self.controlleur.argent
         fame = self.controlleur.fame
@@ -314,16 +303,3 @@ class FenetreEquipe(tk.Tk):
 
         self.scrolled_classement_ordre.insert(tk.INSERT, txt_classement)  # Insérer le nouveau classement
         self.scrolled_classement_ordre.config(state='disabled')
-        
-
-    
-      
- 
-  
-    
-    
-    
-    
-    
-    
-    

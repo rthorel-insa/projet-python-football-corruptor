@@ -7,9 +7,7 @@ class Mercato :
     """
     Cette classe gère toutes les choses relatives aux joueurs et aux équipes
     que ce soit la gestion des transferts ou l'attribution des joueurs aux équipes
-    """
-    
-    
+    """   
     def __init__(self, nb_j_equipe, choix_difficulte, nom_equipe_joueur) :
         
         self.liste_equipes = []
@@ -87,8 +85,6 @@ class Mercato :
                 equipe = Equipe(row[0], int(row[1]), row[2])
                 self.liste_equipes.append(equipe)
 
-        
-
     def test_base_de_donnees(self):
         """
         vérifie que la base de données (liste_joueurs) fonctionne (que chaque équipe puisse acheter assez de joueurs avec son budget)
@@ -105,7 +101,6 @@ class Mercato :
         """
         voir tri, la fonction prend 2 listes et prend un attribut pour savoir ce qu'elle
         doit trier
-
         """
         i = 0
         j = 0
@@ -168,7 +163,6 @@ class Mercato :
     def tri(self, l, attribut):
         """
         La fonction commande les autres fonctions de tri
-
         """
         return self.tri_fusion(l, 0, len(l) - 1, attribut)
     
@@ -217,6 +211,8 @@ class Mercato :
     def attribution_joueurs_par_equipe(self):
         """
         chaque équipe se voit attribuer 5 joueurs en fonction de leur budget
+        Input : None
+        Output : Renvoie la liste des equipes complétées
         """                              
         for club in self.liste_equipes:                  
             if club.dico_equipe == {}:
@@ -301,6 +297,11 @@ class Mercato :
     def transfert(self, nv_joueur, nom_joueur_actuel, i_joueur_dans_liste):
         """
         s'occupe du transfert et donc de rendre libre le joueur remplacé
+
+        Input :
+        nv_joueur : Objet joueur
+        nom_joueur_actuel : str
+        i_joueur_dans_liste : int; indice dans lequel se situe le joueur à changer
         """
         self.liste_joueurs.append(self.liste_equipes[0].dico_equipe[nom_joueur_actuel]) # On retire le joueur de notre l'équipe et on l'envoie dans la liste des joueurs libres
         del self.liste_equipes[0].dico_equipe[nom_joueur_actuel]
@@ -329,14 +330,12 @@ class Mercato :
     def valeur_equipe_du_joueur(self):
         """
         retourne la valeur totale de l'équipe du joueur pour le calcul des points en fin de partie
-
         """
         valeur = 0
         for joueur in self.liste_equipes[0].dico_equipe.values():
             valeur += joueur.valeur
         return valeur
  
-
        
 if __name__ == '__main__' :
     mercato = Mercato(5, "facile", "joueur")

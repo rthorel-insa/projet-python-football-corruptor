@@ -27,8 +27,12 @@ class Match:
         """
         Cette fonction a pour but de simuler un tour du match. Au cours de ce tour, on calcule une performance aléatoire à l'aide d'une gaussienne
         pour la défense et pour l'attaque de chaque équipe
+
+        Input :
+            action_joueur : str; determine le choix qu'a fait le joueur
+        Output :
+            None
         """
-        
         #ici on appelle pour chaque aspect du jeu de chaque équipe la fonction issue de performance aléatoire
         #c'est à dire qu'on obtient un score sur un gaussienne ayant pour moyenne la performance de base de l'équipe dans le secteur
         #dont il est question, avec un écart type calculé à partir des performances individuelles des joueurs
@@ -96,7 +100,14 @@ class Match:
                 if action_joueur == "blessure":
                     self.domicile.perf_defense += 20
 
-    def simulation_match(self):  #!!!!!sert uniquement pour les match n'incluant pas l'équipe du joueur!!!!!
+    def simulation_match(self):
+        """
+        Methode qui ne sert qu'a simuler les matchs des equipes non joueur.
+        
+        Output :
+            self.score : list; liste contenant le score du match
+            self.vainqueur : Objet Equipe; permet de connaitre le vainqueur des matchs simulés
+        """
         nb_tour = 0
         
         #on fait défiler les 6 tours du matchs, sans actions extérieurs (pas de corruption dans les matchs externes)

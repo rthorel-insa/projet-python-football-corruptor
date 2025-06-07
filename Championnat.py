@@ -9,7 +9,7 @@ class Championnat :
         self.equipe_joueur = equipe_joueur
         self.liste_equipes = liste_equipes
         self.points = dict() #le dictionnaire stockera les points de chaque équipe avec le nom en clé et les points en valeur
-        
+
         #on initialise le classement qui sera une liste de la forme [nom equipe, nbr points]
         self.classement = list()
         for equipe in self.liste_equipes :
@@ -48,9 +48,7 @@ class Championnat :
                 print("################")
                 
             journee += 1
-    
 
-  
     def programmation_championnat(self):
         """
         Cette fonction a pour but d'établir dès l'initialisation de championnat tout le programme, c'est à dire les matchs par journée.
@@ -59,7 +57,6 @@ class Championnat :
 
         input : self
         output : le calendrier du chamionnat qui a été établi
-
         """
         
         equipes = self.liste_equipes #on récupère la liste d'objets équipes
@@ -190,8 +187,7 @@ class Championnat :
                 if match["extérieur"] == self.equipe_joueur:
                     self.adversaire_suivant = match["domicile"]
                     adversaire_trouve = True
-
-    
+   
     def afficher_match_journee(self) :
         """
         Ceci est une fonction de test qui n'est pas utilisée lors du déroulé du jeu

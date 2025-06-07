@@ -23,7 +23,6 @@ class Sponsoring :
         """
         Cette fonction a pour but de récupérer dans un csv les attributs nécéssaires à la création d'un objet de classe sponsor, puis de créer cet
         objet. Une fois le sponsor crée, il est ajouté dans une liste adéquate (en fonction de sa taille)
-
         """
         with open("data/Marque.csv", 'r', encoding= 'utf-8') as f:
             csvReader = csv.reader(f, delimiter=',') #interprête le fichier comme un csv avec délimiteur
@@ -52,6 +51,11 @@ class Sponsoring :
         """ 
         Cette fonction a pour but de valider ou non le partenariat entre un sponsor et l'équipe du joueur, en fonction de la réputation du club
         et de celle de la marque
+        Input :
+            fame_joueur : note en pourcentage de la popularité de l'equipe du joueur
+            note : int; note qui determine la popularite d'une marque
+        Output :
+            sign : bool; permet de savoir si la marque a accepter de signer ou non
         """
         sign = False
         if fame_joueur > note: #si la réputation du club est supérieure à celle exigée par le sponsor, le partenariat est validé

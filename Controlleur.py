@@ -203,7 +203,7 @@ class Controlleur :
         Le nombre de tours dépend de la taille du dictionnaire calendrier.
         """
 
-        if (self.tours) == 19:
+        if (self.tours) == len(self.championnat.calendrier) +1 :
             self.fin_de_partie()
     
     def fin_de_partie(self):
@@ -246,12 +246,12 @@ class Controlleur :
                 liste_score.append((row[0], float(row[1])))
         
         liste_score = self.mercato.tri(liste_score, "s")
-        if len(liste_score) < 5:
-            for i in range(len(liste_score)):
-                self.top_5[i] = liste_score[i]
-        else:
-            for i in range(5):
-                self.top_5[i] = liste_score[i]
+        i = -1
+        j = 0
+        while j < 5 :
+            self.top_5[j] = liste_score[i]
+            i -= 1
+            j +=1
         
         fenetre_de_fin = Fenetre_secondaire(self, "fin")
         fenetre_de_fin.fenetre_fin(self.smm_points, self.top_5)

@@ -15,7 +15,9 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.action_joueur = None # variable que l'on renverra au controlleur pour qu'il effectue le choix demandé
         
     def creer_selon_choix(self) :
-    
+        """
+        Créer la fenetre ou le joueur va éxecuter son choix en fonction de l'action qu'il a decidé de faire
+        """
         if self.titre == 'Triche' :
             self.fenetre_triche()
             
@@ -32,6 +34,13 @@ class Fenetre_secondaire(tk.Toplevel) :
             self.titre = 'fin'
     
     def fenetre_fin(self, smm_points, top_5):
+        """
+        Fenetre de fin de jeu avec affichage des meilleurs scores enregistré dans un csv
+
+        Input : 
+            smm_points : float; points que le joueur a obtenu
+            top_5 : list; liste contenant le top 5 des meilleurs équipes de joueurs enregistrée
+        """
         self.geometry("750x600")
 
         #Frame haut
@@ -65,7 +74,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.cin = tk.Label(self, text = f"5. {top_5[4][0]} : {round(top_5[4][1], 2)} points")
         self.cin.pack(side = tk.TOP)
     
-    def fenetre_triche(self) : #A COMPLETER
+    def fenetre_triche(self) :
         self.geometry("750x600")
 
         #Frame haut
@@ -110,7 +119,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         if choix == 'blessure' :
             self.blesser_joueur()
 
-    def corrompre_arbitre(self) : #A COMPLETER
+    def corrompre_arbitre(self) :
         
         for widget in self.winfo_children() :
             widget.destroy()
@@ -138,7 +147,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.non.pack(side = tk.LEFT)
         self.non.bind('<Button-1>', self.retour)
 
-    def saboter_equipe(self) : #A COMPLETER
+    def saboter_equipe(self) :
 
         for widget in self.winfo_children() :
                 widget.destroy()
@@ -167,8 +176,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.non.pack(side = tk.LEFT)
         self.non.bind('<Button-1>', self.retour)
 
-
-    def blesser_joueur(self) : #A COMPLETER
+    def blesser_joueur(self) :
 
         for widget in self.winfo_children() :
                 widget.destroy()
@@ -197,8 +205,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.non.pack(side = tk.LEFT)
         self.non.bind('<Button-1>', self.retour)
 
-
-    def fenetre_sponsoring(self) : #A COMPLETER
+    def fenetre_sponsoring(self) :
 
         self.geometry("750x600")
         
@@ -246,7 +253,6 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.bout_choix = tk.Button(self, text = 'Choix', bg="dodger blue3", fg="white", font=("Helvetica", 15))
         self.bout_choix.pack(side = tk.TOP, pady=30)
         self.bout_choix.bind('<Button-1>', self.choix_sponsoring)
-
 
     def choix_sponsoring(self, event) :
         
@@ -436,7 +442,7 @@ class Fenetre_secondaire(tk.Toplevel) :
         self.msg_erreur = tk.Label(self, text = "Tu as déjà un sponsor, ferme la fenêtre et choisis une autre option... ", font=("Helvetica", 12, "bold"))
         self.msg_erreur.pack(side = tk.TOP, padx=50, pady=50)
 
-    def accepter(self, event) : #A COMPLETER
+    def accepter(self, event) :
         
         self.controlleur.action_joueur = self.choix.get() #permet de donner au controlleur le résultat du choix
         
@@ -446,21 +452,9 @@ class Fenetre_secondaire(tk.Toplevel) :
     def accepter_sans_choix(self, event):
         self.controlleur.lance_match()
         self.destroy()
-
     
     def retour(self, event) :
         for widget in self.winfo_children() :
             widget.destroy()
         
         self.creer_selon_choix()
-
-        
-
-"""
-fen = Fenetre_secondaire('Sponsoring')
-fen.mainloop()
-"""
-
-
-
-

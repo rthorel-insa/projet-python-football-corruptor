@@ -1,11 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu Apr 17 09:03:40 2025
-
-@author: thore
-"""
-
-
 import random as rd
 from Equipe import Equipe
 from Footballer import Footballer
@@ -22,7 +14,6 @@ def test_base_de_donnees(liste_equipes, liste_joueur):
             base_correcte = False 
     return base_correcte
  
-    
 def fusion_triee(l1, l2, attribut):
     i = 0
     j = 0
@@ -56,8 +47,7 @@ def fusion_triee(l1, l2, attribut):
         j += 1
 
     return l
-    
-  
+      
 def tri_fusion(l, debut, fin, attribut):
     # Par défaut, la liste résultat contient l’unique élément T[debut]
     resultat = [l[debut]]
@@ -95,7 +85,6 @@ def cherche_min(liste, profil):
     else:
         return i_min_att
     
-
 def attrib_aleatoire(liste_equipes, club, liste_joueur):
     """
     J'attribue juste des joueurs aléatoires à la première équipe
@@ -179,44 +168,43 @@ def attribution_adversaire(liste_equipes, liste_joueur):
                 
     return liste_equipes
 
-"""
-j1 = Footballer("Jean Fred",90,15)
-j2 = Footballer("Albert O",15,90)
-j3 = Footballer("Valentin moyen",50,50)
-j4 = Footballer("Lil Ganjamaz",90,30)
-j5 = Footballer("Robert Robert",25,90)
-j6 = Footballer("Titouan Dony",69,40)
-j7 = Footballer("Iuiuiui ljfiebfe",94,10)
-j8 = Footballer("Lucas Stassin",90,50)
-j9 = Footballer("Gabin Claude", 95, 70)
 
-Nantes = Equipe("Fc Nantes", 10e5, "défensif")
-Montpellier = Equipe("Montpellier SHC", 7e5, "offensif")
-Caen = Equipe("Sm Caen", 3e5, "défensif")
-Foudre_2000 = Equipe("Foudre 2000", 2e5, "offensif")
+if __name__ == '__main__' :
+    j1 = Footballer("Jean Fred",90,15)
+    j2 = Footballer("Albert O",15,90)
+    j3 = Footballer("Valentin moyen",50,50)
+    j4 = Footballer("Lil Ganjamaz",90,30)
+    j5 = Footballer("Robert Robert",25,90)
+    j6 = Footballer("Titouan Dony",69,40)
+    j7 = Footballer("Iuiuiui ljfiebfe",94,10)
+    j8 = Footballer("Lucas Stassin",90,50)
+    j9 = Footballer("Gabin Claude", 95, 70)
 
-liste_joueur = [j1, j2, j3, j4, j5, j6, j7, j8, j9]
-liste_equipes = [Montpellier, Caen, Foudre_2000, Nantes]
+    Nantes = Equipe("Fc Nantes", 10e5, "défensif")
+    Montpellier = Equipe("Montpellier SHC", 7e5, "offensif")
+    Caen = Equipe("Sm Caen", 3e5, "défensif")
+    Foudre_2000 = Equipe("Foudre 2000", 2e5, "offensif")
+
+    liste_joueur = [j1, j2, j3, j4, j5, j6, j7, j8, j9]
+    liste_equipes = [Montpellier, Caen, Foudre_2000, Nantes]
 
 
-liste_equipes = tri(liste_equipes, "eq")
-liste_joueur = tri(liste_joueur, "j")
+    liste_equipes = tri(liste_equipes, "eq")
+    liste_joueur = tri(liste_joueur, "j")
 
-for i in range(len(liste_equipes)):
-    print(liste_equipes[i].nom)
-    print(liste_equipes[i].budget)
+    for i in range(len(liste_equipes)):
+        print(liste_equipes[i].nom)
+        print(liste_equipes[i].budget)
 
-correct = test_base_de_donnees(liste_equipes, liste_joueur)
+    correct = test_base_de_donnees(liste_equipes, liste_joueur)
 
-#liste_equipes = attrib_aleatoire(liste_equipes, Nantes, liste_joueur)
+    #liste_equipes = attrib_aleatoire(liste_equipes, Nantes, liste_joueur)
 
-if correct:
- liste_equipes = attribution_adversaire(liste_equipes, liste_joueur)
+    if correct:
+        liste_equipes = attribution_adversaire(liste_equipes, liste_joueur)
 
-for equipe in liste_equipes:
-    print(equipe.nom)
-    print(equipe.dico_equipe)
-    print(equipe.budget)
-    print()
-
-"""
+    for equipe in liste_equipes:
+        print(equipe.nom)
+        print(equipe.dico_equipe)
+        print(equipe.budget)
+        print()

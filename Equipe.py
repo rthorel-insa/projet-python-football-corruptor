@@ -1,7 +1,6 @@
 
 class Equipe :
-    
-    #coucou la team
+
     def __init__(self, nom_equipe, budget, profil) :
         
         self.nom = nom_equipe
@@ -24,7 +23,7 @@ class Equipe :
         
         self.dico_equipe[footballer.nom] = footballer
     
-    def calcul_perf(self) : # Une fois que l'équipe est entièrement constituée il faudra lancer cette fonction 
+    def calcul_perf(self) :
         """
         Permet de calculer la perf moyenne d'attaque et de défense dans l'équipe, ainsi que l'écart-type des performances
         Necessaire pour faire la loi binomiale pour generer les perfs aléatoires
@@ -70,22 +69,4 @@ class Equipe :
             
         self.s_attaque = (som_ecart_att / len(self.dico_equipe)) ** (1/2) # Ecart type sur l'attaque
         self.s_defense = (som_ecart_def / len(self.dico_equipe)) ** (1/2) # Ecart type sur la défense
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
         

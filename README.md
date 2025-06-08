@@ -8,7 +8,7 @@ Nous avons implémenté de nombreuses fonctionnalités pour rendre le jeu vivant
 
 ### Lancer le jeu :
 
-Pour lancer le jeu, il faut ouvrir le fichier "0_test.py" à l'aide de votre IDE préféré et lancer le code. Un premier affichage apparait : vous pouvez commencer  jouer !
+Pour lancer le jeu, il faut ouvrir le fichier "main.py" à l'aide de votre IDE préféré et lancer le code. Un premier affichage apparait : vous pouvez commencer  jouer !
 
 
 ### Explication du jeu

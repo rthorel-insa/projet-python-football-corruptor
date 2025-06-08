@@ -21,7 +21,7 @@ class FenetreEquipe(tk.Tk):
         self.creer_widgets_depart()
         
     def creer_widgets_depart(self):
-        """ Implemente les widgets de debut de jeu pour que l'utilisateur choissise le 
+        """ Implemente les widgets de debut de jeu pour que l'utilisateur choisisse le 
         nom de son equipe et le niveau du jeu (facile/moyen/difficile)"""
         
         # Mot de bienvenue
@@ -247,8 +247,11 @@ class FenetreEquipe(tk.Tk):
                                    "\n\nBon jeu !")
            
     def lancer_tour(self,event):
+        """
+        Recupere le choix d'action de l'utilisateur et lance l'interface action
+        """
         #Doit reuperer le choix d'action
-        choix = self.choix_action.get() #choix de l'action (triche, sponso, etc)
+        choix = self.choix_action.get() #choix de l'action (triche, sponso, achat, pas d'action)
         
         if choix != "Non" :
                       

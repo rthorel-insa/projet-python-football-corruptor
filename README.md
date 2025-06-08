@@ -1,7 +1,17 @@
-# Projet ISN
+# Projet ISN - FOOTBALL CORRUPTOR
+# Mandallaz - Thorel - Claude - Bonzom
+# Groupe 48
 
-Bienvenue dans notre super projet : Football Corrupter !
+Bienvenue dans notre super projet : Football Corruptor !
 Nous avons implémenté de nombreuses fonctionnalités pour rendre le jeu vivant. Vous aurez la possibilité d'effectuer des actions de triche comme de la corruption d'arbitre ou encore du sabotage d'adversaire.
+
+
+### Lancer le jeu :
+
+Pour lancer le jeu, il faut ouvrir le fichier "0_test.py" à l'aide de votre IDE préféré et lancer le code. Un premier affichage apparait : vous pouvez commencer  jouer !
+
+
+### Explication du jeu
 
 Au fil de l'aventure vous pourrez changer votre équipe pour acheter des meilleurs joueurs et finir au sommet du championnat.
 Le championnat se passe en 18 journées dans lesquelles chaque équipe auront l'occasion de s'affronter pour donner le meilleur d'elles-mêmes.
@@ -18,7 +28,7 @@ Par la suite un match en 6 tours se lance en prenant en compte le choix du joueu
 A l'issue de ce match, les ressources du joueur sont mises à jour et nous revenons à l'écran principal du jeu.
 
 
-## Algorithme non trivial
+### Algorithme non trivial
 
 Cette fonction doit permettre d’attribuer 5 joueurs par équipe tenant en compte de deux choses : le profil recherché par chaque club (c'est-à-dire défensif ou offensif) ainsi qu’une contrainte, le budget attribué. Ainsi, l’objectif est d’obtenir une liste d’équipes ayant chacune les 5 meilleurs joueurs possibles correspondant au profil demandé.
 
